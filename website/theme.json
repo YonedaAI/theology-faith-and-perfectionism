@@ -1,0 +1,29 @@
+{
+  "name": "Contemplative Theology",
+  "domain": "theology / spiritual formation",
+  "mood": "solemn, warm, restful — gravitas without gloom",
+  "palette": {
+    "--bg": "#0F1226",
+    "--surface": "#1A1D38",
+    "--surface-hover": "#232744",
+    "--accent": "#D4AF6A",
+    "--accent-hover": "#E5C285",
+    "--accent-glow": "rgba(212,175,106,0.18)",
+    "--accent-secondary": "#6E1F2C",
+    "--text": "#F2EFE2",
+    "--text-muted": "#BDB69E",
+    "--text-dim": "#8C886F",
+    "--border": "rgba(212,175,106,0.18)",
+    "--code-bg": "#0A0C1B",
+    "--success": "#7FB069",
+    "--warning": "#D4AF6A"
+  },
+  "typography": {
+    "body": "Crimson Pro",
+    "display": "Cormorant Garamond",
+    "mono": "JetBrains Mono"
+  },
+  "hero": "soft radial gradient from deep indigo #0F1226 to slightly warm indigo #1A1D38 with faint gold SVG cross-spark ornament",
+  "cardEffect": "slow gold-edge candle bloom — box-shadow with accent-glow, 2px lift, 300ms ease",
+  "backgroundTexture": "very faint diagonal cross-hatch SVG pattern at 1-2% opacity"
+}

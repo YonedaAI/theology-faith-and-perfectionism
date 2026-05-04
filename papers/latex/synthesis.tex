@@ -1,0 +1,1750 @@
+\documentclass[11pt]{article}
+
+% --- Core packages ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{csquotes}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!40!black,
+  citecolor=blue!40!black,
+  urlcolor=blue!40!black
+}
+
+% --- Theorem-style environments adapted for theology ---
+\newtheoremstyle{theology}%
+  {1.0em}% above
+  {1.0em}% below
+  {\itshape}% body font
+  {}% indent
+  {\bfseries}% head font
+  {.}% punctuation after head
+  { }% space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}%
+\theoremstyle{theology}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{citepassage}[proposition]{Citation}
+\newtheorem{thesis}[proposition]{Thesis}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+% --- GrokRxiv sidebar (page 1 only, rotated, like expectations.tex) ---
+\definecolor{grokgray}{RGB}{110,110,110}
+\AddToHook{shipout/background}{%
+  \ifnum\value{page}=1
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[
+        rotate=90,
+        anchor=south,
+        font=\large\sffamily\bfseries\color{grokgray},
+        inner sep=0pt
+      ] at ([xshift=38pt, yshift=0.52\paperheight]current page.south west)
+      {GrokRxiv:2026.05.synthesis\quad[\,theology.systematic\,]\quad 03 May 2026};
+    \end{tikzpicture}
+  \fi
+}
+
+\title{\textbf{The Triple Knot: Faith and Gratitude as the Untying\\
+of Pride, Expectation, and Perfectionism}\\[0.4em]
+{\large A Synthesis of Three Companion Papers in\\
+Christian Moral and Pastoral Theology}}
+
+\author{Matthew Long\\
+\textit{The YonedaAI Collaboration}\\
+\textit{YonedaAI Research Collective}\\
+Chicago, IL\\
+\texttt{matthew@yonedaai.com}\, $\cdot$\, \url{https://yonedaai.com}}
+
+\date{3 May 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Three companion papers, here gathered as Parts~I, II, and III of a single
+argument, have separately developed the Christian theological diagnosis of
+\emph{expectations}, \emph{perfectionism}, and \emph{pride}. This synthesis
+contends that the three are not three vices but one disorder seen from
+three angles, and that they form a closed loop: pride, the structural refusal
+of dependence on God, generates an entitlement-script which expresses
+itself as demand-expectation; demand-expectation, applied to the self,
+hardens into perfectionism; and perfectionism, in its most religious dress,
+is itself the chief form of \emph{spiritual pride}, returning the loop to its
+origin. We articulate this loop in the technical vocabulary of the historic
+tradition---Augustine on \emph{aversio a Deo} and \emph{conversio ad se},
+Aquinas on \emph{spes} and \emph{superbia}, Luther on \emph{simul iustus et
+peccator}, Calvin on the binding of hope to faith---and we develop a
+constructive thesis: \emph{faith} and \emph{gratitude} together constitute
+the dual antidote that unties the knot. Faith breaks pride at its root by
+relocating self-confidence onto the character of God and the imputed
+righteousness of Christ (Phil 3:8--9; Heb 11:1); gratitude breaks the
+demand-form of expectation at its root by treating life as gift rather
+than payout (James 1:17; Phil 4:6; 1 Thess 5:18). Where faith and
+gratitude operate, expectations soften into hope (Rom 5:3--5),
+perfectionism dissolves into the rest of Hebrews 4, and pride is replaced
+by what Keller, following Edwards, calls \emph{self-forgetfulness}. We
+develop the relational damage---how each disorder misascribes God's
+character, providence, and grace---and close with a constructive pastoral
+theology: practices, postures, and the gospel's structural answer in the
+kenosis of Christ (Phil 2:5--11). The synthesis aims neither to repeat the
+companion papers nor to summarize them, but to display the structural
+unity which the separate diagnoses presuppose and which makes a single
+gospel adequate to all three.
+
+\smallskip
+\noindent\textbf{Keywords:} pride, expectation, perfectionism, faith,
+gratitude, hope, rest, self-forgetfulness, kenosis, Augustine, Aquinas,
+Luther, Calvin, Lewis, Keller, Niebuhr, pastoral theology.
+\end{abstract}
+
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+
+% =====================================================================
+\section{Introduction: Three Vices, One Disorder}
+\label{sec:intro}
+% =====================================================================
+
+The Christian moral tradition is unusually candid about its enemies. It does
+not pretend that the Christian life is endangered chiefly by a roster of
+discrete misbehaviors; it teaches, rather, that beneath the visible
+catalogue of sins lies a deeper disorder of the heart from which the
+catalogue grows. Augustine names this deeper disorder \emph{superbia}.
+Calvin calls it the lack of self-knowledge. Pascal calls it \emph{le moi
+ha\"issable}. Kierkegaard locates it in despair; Niebuhr in spiritual pride;
+Lewis in ``The Great Sin''; Keller in self-regard.\footnote{See
+respectively Augustine, \emph{De Civitate Dei} XIV.13; Calvin,
+\emph{Institutes} I.1.1--3; Pascal, \emph{Pens\'ees} \S455 (Krailsheimer);
+Kierkegaard, \emph{The Sickness Unto Death}; Niebuhr, \emph{The Nature and
+Destiny of Man}, vol.\ 1, ch.\ 7; C.\ S.\ Lewis, \emph{Mere Christianity},
+III.8 (``The Great Sin''); Timothy Keller, \emph{The Freedom of
+Self-Forgetfulness}.} The wager of this paper is that three apparently
+distinct disorders---unmet expectations, perfectionism, and pride---are
+in fact this one disorder seen at three different focal lengths.
+
+The three companion papers \cite{long-expectations,long-perfectionism,long-pride},
+to which this synthesis refers throughout as Parts~I, II, and III, argue
+each in its own register. They are independent papers
+issued in the same series and are referenced here as the prior installments
+of a four-part project; readers who have not seen them can recover their
+core diagnoses from the summaries given below and in \cref{sec:reading},
+but the substantive lexical, exegetical, and historical argumentation in
+support of those diagnoses lives in the companion papers and is not
+reproduced here. Part~I (``Expectations: The Quiet Idolatry of
+\emph{Should}'') develops the distinction between biblical hope (NT
+\emph{elpis}) and demand-expectation, tracing the heart's shift from
+receiving a future to issuing a script. Part~II (``Perfectionism: The
+Refusal to Be Saved'') argues that perfectionism, properly defined, is a
+structural refusal of grace, and that the New Testament vocabulary of
+``perfection''---above all the much-abused \textit{teleios} of Matt
+5:48---has been mistranslated and mispreached into a demand for
+flawlessness which the Greek itself does not bear. Part~III (``Pride:
+The Closed Heart'') develops, through Augustine, Aquinas, Bernard, Luther,
+and Lewis, the doctrine of pride as the structural refusal of
+dependence on God. Each paper is, on its own terms, a sufficient
+diagnosis. None, on its own terms, displays the deeper unity.
+
+This synthesis displays the unity. We argue four things, which we will
+state here in compressed form and unfold in the sections that follow.
+
+\begin{thesis}[Unity of the disorder]
+\label{thesis:unity}
+The three vices---pride, demand-expectation, and perfectionism---are not
+three independent disorders but one disorder seen from three angles.
+\emph{Pride} is the disorder's root structure: the refusal of dependence
+on God. \emph{Demand-expectation} is its outward face: the entitlement
+script the proud heart writes for reality. \emph{Perfectionism} is its
+inward face: the entitlement script the proud heart writes for itself.
+\end{thesis}
+
+\begin{thesis}[Closure of the loop]
+\label{thesis:loop}
+The three are not merely related; they form a closed loop.
+\emph{Pride generates expectations}; \emph{expectations beget
+perfectionism}; \emph{perfectionism is itself religious pride}. Each
+member of the triple supports and reproduces the others, and so each
+local victory tends to be illusory: a perfectionist's redoubled effort
+heightens his pride; a proud man's chastened expectations resurface as
+self-pity; a humbled person's relinquished self-pity calcifies into a new
+script of how God and others should now reward his humility.
+\end{thesis}
+
+\begin{thesis}[Dual antidote]
+\label{thesis:antidote}
+The remedy adequate to the loop is itself dual. \emph{Faith}---the
+relocation of self-confidence onto God's character and Christ's imputed
+righteousness (Phil 3:8--9; Heb 11:1)---breaks pride at its root.
+\emph{Gratitude}---the treating of life as gift (Jas 1:17;
+1 Thess 5:18)---breaks the demand-form of expectation at its root.
+Together they constitute the receiving and responding organs of the
+gospel-shaped soul. Neither is sufficient alone: faith without gratitude
+becomes proud assurance; gratitude without faith becomes sentimental
+piety.
+\end{thesis}
+
+\begin{thesis}[Rectification]
+\label{thesis:rectification}
+When faith and gratitude are operating, the three disordered movements
+are not merely suppressed but \emph{rectified} into their proper
+counterparts. Demand-expectation is rectified into hope (Rom 5:3--5);
+perfectionism is rectified into rest (Heb 4:9--11); pride is rectified
+into self-forgetfulness (Phil 2:3; 1 Cor 4:1--7). The Christian life
+is, in part, the long apprenticeship to that triple rectification.
+\end{thesis}
+
+We unfold these four theses across the sections that follow.
+\Cref{sec:reading} reads the three companion papers structurally,
+displaying their shared diagnostic grammar. \Cref{sec:loop} argues the
+closure of the loop. \Cref{sec:misascriptions} develops the relational
+damage as a triple misascription of God's character, providence, and
+grace. \Cref{sec:faith} treats faith as the receiving organ;
+\Cref{sec:gratitude} treats gratitude as the responding organ.
+\Cref{sec:hope}, \Cref{sec:rest}, and \Cref{sec:selfforget} treat
+the three rectified counterparts---hope, rest, and self-forgetfulness.
+\Cref{sec:meansofgrace} develops the means of grace as the daily
+structure of untying. \Cref{sec:cases} offers four pastoral cases.
+\Cref{sec:conclusion} concludes with the kenotic shape of joy.
+
+A brief methodological remark is in order. This is a work of constructive
+synthesis, not of independent investigation. The companion papers
+\cite{long-expectations,long-perfectionism,long-pride} are independent,
+self-contained articles in the same series; this paper is a capstone
+that builds upon them rather than a chapter within a single composite
+volume. We assume the conclusions of the three companion papers, and we
+cite them by Part rather than by section number where the cross-reference
+is structural rather than verbal. We engage primary sources where the
+synthesis requires fresh argument and defer to the companion papers where
+it does not. The intended reader has either read the three companion
+papers or has access to them; the more casual reader can still follow
+the argument, since each section restates its core claim before
+extending it.
+
+A note on notation. We make limited use, in \cref{sec:loop} and a few
+allied places, of single-letter abbreviations \(P\), \(E\), and \(Q\)
+for the three disordered movements named in this paper. The notation is
+heuristic, intended only to make the structural claims in
+\cref{prop:p-implies-e,prop:e-implies-q,prop:q-implies-p,prop:closed-loop}
+unusually portable: the reader can carry the diagnostic from a
+propositional summary back into the prose without re-deriving it. It is
+not a covert claim that pastoral theology can be reduced to a calculus,
+and the prose around the propositions is self-sufficient for the reader
+who prefers the older idiom of theological writing.
+
+A note on translation. Scripture is cited from the King James Version
+throughout, in keeping with the established style of the three companion
+papers and for the public-domain availability and the Greek- and
+Hebrew-transparency of its rendering at several pivotal points (above
+all in \emph{teleios} as ``perfect''). Where the KJV obscures a relevant
+nuance, modern translations and the underlying Greek or Hebrew are noted
+in line. A reader translating the argument into a confessional setting
+that prefers a modern scholarly translation (e.g.\ ESV or NRSV) will
+find that the substance survives the change of cadence without
+distortion at any of the load-bearing points; the argument is
+exegetical, not translational.
+
+A note on publication context. This paper, with the three companion
+papers, is issued under the GrokRxiv preprint identifier (see the page
+sidebar) within the YonedaAI Research Collective. These project-specific
+identifiers function here in the manner of a series number; the
+substantive argument is independent of the publication frame, and the
+reader of a journal-formatted version may freely substitute conventional
+institutional metadata.
+
+% =====================================================================
+\section{Reading Parts I, II, and III Together}
+\label{sec:reading}
+% =====================================================================
+
+The companion papers are organized along independent axes. Part I traces
+expectations through a lexicon of hope (Hebrew \emph{q\=aw\=ah},
+\emph{y\=ahal}; Greek \emph{elpis}, \emph{prosdoki\'a}); Part II traces
+perfectionism through a lexicon of completion (Greek \emph{teleios},
+\emph{katartiz\=o}, \emph{teleiot\=es}; Hebrew \emph{t\=am\^im});
+Part III traces pride through a lexicon of altitude (Hebrew \emph{g\=a'\^on},
+\emph{r\^um}, \emph{g\=a\d{b}ah}; Greek \emph{hyper\=ephania},
+\emph{kenodoxia}, \emph{alazoneia}; Latin \emph{superbia}). Three
+independent vocabularies, three independent arguments.
+
+The synthesis claim is that, beneath the lexical independence, the three
+papers describe one structural movement of the heart. The structural
+movement is what Augustine calls the \emph{aversio a Deo et conversio ad
+se}: the will's turning away from God and turning to itself.\footnote{Augustine, \emph{De Civitate Dei} XIV.13: ``the wicked
+will, then, is the first evil... and that wicked will is, in a word,
+nothing else than a falling away from the work of God to its own works.''}
+The turning is one act with three faces. \emph{Toward the future}, it
+appears as demand-expectation: a refusal to receive what God will give,
+and a script for what I will accept. \emph{Toward the self}, it appears
+as perfectionism: a refusal to receive grace at \emph{this} level of
+performance, and a script for what I must achieve before I will accept
+myself. \emph{Toward the structure of the soul as such}, it appears as
+pride: a refusal of dependence as such, with everything that follows.
+
+We can summarize the three companion papers in a compressed display.
+
+\begin{definition}[The disordered triple, summary]
+\label{def:triple}
+Let \(P\), \(E\), and \(Q\) name the three disordered movements treated
+in Parts III, I, and II respectively:
+\begin{itemize}
+\item \(P\) (\emph{pride}, Part III) --- the disordered love of one's
+  own excellence, the structural refusal of dependence on God; Latin
+  \emph{superbia}, Greek \emph{hyper\=ephania}.
+\item \(E\) (\emph{demand-expectation}, Part I) --- the issuing of a
+  script for the future, others, and God to obey; the closed-form
+  counterpart of biblical hope.
+\item \(Q\) (\emph{perfectionism}, Part II) --- the disposition to
+  require flawless performance, by self or others, as a precondition for
+  acceptance; the structural refusal of grace at the level of the self.
+\end{itemize}
+\end{definition}
+
+The choice of \(Q\) for perfectionism, rather than the more obvious \(F\)
+for ``flawlessness'' or \(P_{2}\), is deliberate: it lets us reserve
+\(P\) for pride without subscript. The notation is heuristic, not a
+covert reduction of the pastoral life to symbol-pushing; it allows the
+relational claims that follow to be stated compactly.
+
+The three vices share four features. We list them, anticipating the
+arguments of the next section.
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{They are alike structural, not merely behavioral.} None of
+  the three is a particular sin in the act-list sense (a lie, a theft,
+  an angry word). All three are dispositional: a settled \emph{stance}
+  of the heart that produces particular behaviors as its symptoms.
+\item \emph{They are alike forms of unbelief.} Each rejects something
+  about who God is and what he is presently doing: pride rejects God's
+  sufficiency, demand-expectation rejects his providence, perfectionism
+  rejects his grace.
+\item \emph{They are alike disguised in piety.} Each presents itself in
+  religious dress. The proud heart can call its pride zeal; the
+  expectant heart can call its demands faith; the perfectionist can
+  call his anxiety holiness. The disguise is part of the structure:
+  if the disorder were transparently disordered, it would be too
+  obviously self-defeating to persist.
+\item \emph{They are alike opaque to the host.} ``The pride of thine
+  heart hath deceived thee'' (Obad 1:3). All three vices have, as part
+  of their structure, a tendency to hide from the one in whom they
+  reside. They are therefore corrected not chiefly by introspection but
+  by the external word of Scripture and by the ministry of the body
+  of Christ in confession and friendship.
+\end{enumerate}
+
+These four features are what allow the three vices to compose into one
+disorder. If they were merely behavioral, they could be enumerated and
+treated separately; if they were not all forms of unbelief, they would
+not all yield to faith; if they were not all disguised in piety, they
+would not require the gospel to expose them; if they were not all
+opaque, they would not require an outside word.
+
+\begin{remark}[The grain of the tradition]
+The Christian tradition's habit of speaking of \emph{the} sin (singular),
+even where it enumerates seven or eight \emph{logismoi}, reflects the
+same intuition. Cassian's eight thoughts and Gregory's seven sins do not
+deny their interrelation; they catalogue manifestations of the one
+\emph{aversio}. Our synthesis stands, in this respect, in the line of
+Augustine, Aquinas (who roots every sin in a turning toward a finite
+good as if it were the supreme good), and Bernard of Clairvaux.\footnote{Aquinas, \emph{Summa Theologiae}
+II--II q.\ 162 a.\ 7: pride is, in a sense, the root of every sin
+because every sin involves a preference for one's own will above God's.
+Bernard, \emph{De gradibus humilitatis et superbiae}, charts twelve
+descending steps of pride, each of which is recognizably a movement of
+the same disorder rather than a new vice.}
+\end{remark}
+
+% =====================================================================
+\section[The Closed Loop: Pride to Expectation to Perfectionism to Pride]%
+{The Closed Loop: Pride \texorpdfstring{$\to$}{->} Expectation \texorpdfstring{$\to$}{->} Perfectionism \texorpdfstring{$\to$}{->} Pride}
+\label{sec:loop}
+% =====================================================================
+
+We now argue \cref{thesis:loop} in detail. The argument has three
+moments, each of which displays one of the three implications, and a
+fourth which displays the closure.
+
+\subsection{Pride generates expectations}
+
+\begin{proposition}[\(P \Rightarrow E\)]\label{prop:p-implies-e}
+Pride, defined as the structural refusal of dependence on God,
+generates demand-expectation as its native output toward the future
+and toward others.
+\end{proposition}
+
+\begin{proof}[Argument]
+The proud heart, by definition, occupies the position that belongs to
+God: it is the author of its own life, the proper recipient of life's
+goods, and the arbiter of how things should go. Each of these
+self-arrogations has a future-directed entailment. \emph{If I am the
+author}, my plot must be respected. \emph{If I am the proper
+recipient}, my account must be paid. \emph{If I am the arbiter}, my
+verdict must hold. The future is therefore not received from God but
+specified by me, with God, providence, and others as the actors expected
+to perform on cue. This is the formal structure of demand-expectation,
+which Part I distinguishes from biblical hope by its closure: it does
+not say ``whatever you give, Lord, will be good,'' but ``\(X\) had
+better come, and on \(t\),'' where \(X\) and \(t\) are specified in
+advance. The script is the daily output of the prideful self-arrogation.
+James 4:13--16 makes the structural point: ``Go to now, ye that say,
+To day or to morrow we will go into such a city, and continue there a
+year, and buy and sell, and get gain... ye rejoice in your boastings:
+all such rejoicing is evil.'' The boast and the script are the same
+thing. Hence \(P \Rightarrow E\). \end{proof}
+
+The proposition has the converse direction as a partial corollary:
+where demand-expectations are operative, some structural pride is at
+work, even if the host has never described himself as proud. This is
+the diagnostic value of unmet expectation that Keller emphasizes in
+\emph{Counterfeit Gods}: ``Every disappointment is a window onto an
+idol.''\footnote{Timothy Keller, \emph{Counterfeit Gods}, ch.\ 1.} The
+window opens, on Keller's analysis, onto a finite good treated as if it
+were the supreme good; on our analysis, the same window opens onto the
+prideful self-arrogation that licensed the treatment.
+
+\begin{remark}[Pride and entitlement]
+The contemporary moral vocabulary of ``entitlement'' tracks this
+proposition closely, though without its theological depth. The
+psychologically entitled self is the prideful self in its forensic
+posture: it grades reality, others, and God against an interior contract
+which only it has signed. The Christian diagnosis goes deeper than the
+psychological one because it identifies the contract's signatory, not
+merely its breach.
+\end{remark}
+
+\subsection{Expectations beget perfectionism}
+
+\begin{proposition}[\(E \Rightarrow Q\)]\label{prop:e-implies-q}
+Demand-expectation, when its scope is turned upon the self, produces
+perfectionism: an absolutized expectation of flawless self-performance.
+\end{proposition}
+
+\begin{proof}[Argument]
+Demand-expectation has, in principle, three possible objects: the
+unfolding of providence, the behavior of others, and one's own
+performance. The first two cases produce, respectively, what Lewis in
+\emph{A Grief Observed} calls the ``cheated child'' posture toward God,
+and what most marriages and friendships discover sooner or later as
+chronic disappointment with the other. The third case is structurally
+peculiar. When the script's protagonist is also its scriptwriter, an
+absolutization occurs: every failure of performance is also a failure of
+the entire production. The performer cannot be detached from the
+performance; the verdict on the work \emph{is} the verdict on the self.
+This is precisely the constitutive feature of clinical
+perfectionism---the \emph{contingency of self-worth on flawlessness}---which
+the Hewitt and Flett, Frost, and Shafran literatures
+identify.\footnote{Hewitt and Flett, ``Perfectionism in the Self and
+Social Contexts'' (1991); Frost et al., ``The Dimensions of
+Perfectionism'' (1990); Shafran, Cooper, and Fairburn, ``Clinical
+Perfectionism'' (2002). See Part II for the full discussion.} What the
+clinical literature names as a cognitive structure, the theological
+analysis names as the absolutized self-directed form of demand-expectation.
+Hence \(E \Rightarrow Q\) where the object of \(E\) is the self.
+\end{proof}
+
+\begin{remark}[Why ``socially-prescribed'' perfectionism is so
+correlated with depression]
+The clinical finding that ``socially-prescribed'' perfectionism (the
+belief that \emph{others} require flawlessness of you) correlates more
+strongly with depression and suicidality than self-oriented
+perfectionism\footnote{Hewitt and Flett, op.\ cit.; Smith, Sherry, Chen
+et al., ``The Perniciousness of Perfectionism'' (2018), find a robust
+longitudinal association.} fits the present analysis: socially-prescribed
+perfectionism is the case where the script the self attributes to
+\emph{others} (or to God, or to society) has been internalized as the
+condition of acceptance. The host carries an exterior script as if it
+were his own. The depressive collapse is the collapse of a self that has
+no place to stand outside the script, because every available standing
+ground has been mortgaged to the script's verdict.
+\end{remark}
+
+\subsection{Perfectionism is religious pride}
+
+\begin{proposition}[\(Q \Rightarrow P\)]\label{prop:q-implies-p}
+Perfectionism is, structurally, a form of pride. It is the refusal to
+receive the verdict of justification by faith \emph{in this moment, on
+this performance}, and to insist instead that one's standing must be
+earned, by oneself, today.
+\end{proposition}
+
+\begin{proof}[Argument]
+Pride, in the technical sense (Part III), is the disordered love of
+one's own excellence: the will's settled preference for occupying the
+position of self-sufficiency rather than receiving life from God. The
+perfectionist's silent confession---\emph{If I just try harder, God will
+love me more}---is the formal expression of that preference at the
+level of justification. It refuses, at \emph{this} location of the soul,
+the imputed righteousness of Christ (2 Cor 5:21) and reasserts the
+project of \emph{having mine own righteousness, which is of the law}
+(Phil 3:9). Niebuhr identifies the move with precision: he calls it
+\emph{spiritual pride}, the most dangerous variety because invisible to
+its host.\footnote{Niebuhr, \emph{The Nature and Destiny of Man}, vol.\ 1,
+ch.\ 7. Lewis makes the same diagnosis in \emph{Mere Christianity}
+III.8: pride enters Christianity ``in the very middle of religious life.''}
+The disguise is, structurally, what makes the disorder
+durable: a perfectionist whose conscience accuses him of pride takes
+that accusation as further evidence that he is not yet trying hard
+enough, and the redoubled effort is itself the prideful refusal to
+receive. Hence \(Q \Rightarrow P\). \end{proof}
+
+\subsection{Closure of the loop}
+
+\begin{proposition}[The closed loop]\label{prop:closed-loop}
+\(P \Rightarrow E \Rightarrow Q \Rightarrow P\). The three implications
+together form a cycle. Pride generates demand-expectation;
+demand-expectation, turned upon the self, generates perfectionism;
+perfectionism, structurally, is religious pride.
+\end{proposition}
+
+\begin{proof}[Argument]
+By \cref{prop:p-implies-e,prop:e-implies-q,prop:q-implies-p}.
+\end{proof}
+
+The closure has practical consequences. A direct attack on any single
+member of the triple tends to fail, because the unconverted other two
+quickly reproduce the conquered one. The perfectionist who relinquishes
+his harshness toward himself often discovers that his expectations of
+others harden in compensation; the proud man who chastens his
+expectations finds his perfectionism intensify; the disappointed lover
+of God who relinquishes his demand-expectation often acquires a new
+form of religious pride about how thoroughly he has now relinquished it.
+The loop reproduces.
+
+What the loop cannot survive is a remedy adequate to all three at once.
+That is the burden of \cref{sec:faith,sec:gratitude}: faith and
+gratitude, severally and together, address the loop at the level of
+its structure rather than at the level of any one of its three faces.
+
+\begin{remark}[Why \emph{both} faith and gratitude are required]
+A first attempt at remedy might propose that faith alone, since pride
+is the root, would suffice. The proposal underestimates the
+\emph{phenomenology} of the loop. Faith breaks pride at its root by
+relocating self-confidence onto God's character. But the proud heart
+can entertain a doctrine of justification by faith with the proudest
+possible posture: assured, instructed, theologically tidy, and inwardly
+unyielding. Without gratitude, the doctrine becomes another script
+graded against reality. Gratitude is the responding organ that prevents
+faith from calcifying into a new entitlement. Conversely, gratitude
+without faith decays into sentimental piety: a thankfulness for
+particular gifts unaccompanied by a stable relocation of confidence
+onto the Giver. The two are reciprocal and irreducible.
+\end{remark}
+
+% =====================================================================
+\section[Three Misascriptions: God-the-Employer, God-the-Betrayer, God-the-Conditional-Father]%
+{Three Misascriptions: God-the-Employer, God-the-Betrayer, God-the-Conditional-Father}
+\label{sec:misascriptions}
+% =====================================================================
+
+The three vices do not merely fail to receive God; they actively
+\emph{misascribe} him. Each one supplies a distorted picture of who God
+is, what he is doing, and on what terms he is to be approached. The
+present section names the three misascriptions, traces their scriptural
+correctives, and shows that the three are not arbitrary distortions but
+the precise pictures of God which the three vices require in order to
+remain plausible to their host.
+
+\subsection{Pride and the misascription of character: God-the-Employer}
+
+The proud heart cannot bear a God who is purely gift. It can bear a God
+who is just; it can bear a God who is fair; it can bear, even, a
+demanding God---so long as the demand is the kind one might in
+principle satisfy. What it cannot bear is a God whose love precedes
+performance. The God of pride is therefore the \emph{employer-God}: a
+contract-issuing, performance-evaluating, wage-paying figure for whom
+piety is the day's work and salvation the day's pay.
+
+The Pharisee of Luke 18:9--14 prays in this register: ``God, I thank
+thee, that I am not as other men are.'' The thanksgiving has the form
+of a payslip---an itemization of contributions delivered to a God
+imagined as the auditor of the contributing. Jesus' diagnosis is
+sharp: the Pharisee \emph{prays with himself} (\emph{pros heauton}, v.
+11)---his prayer never reaches God because it is, structurally, a
+report he is delivering to himself in God's name. Religious pride
+\emph{cannot} pray, because it has misidentified the One to whom prayer
+is addressed.
+
+The scriptural correction comes in 1 Cor 4:7: ``what hast thou that
+thou didst not receive? now if thou didst receive it, why dost thou
+glory, as if thou hadst not received it?'' The verse does not abolish
+contribution; it abolishes the employer-image. Everything that the
+proud heart imagines as its contribution is itself a gift that arrived
+in the contributor's hand before he ever raised it. Augustine's
+favorite verse against pride is Augustine's favorite verse precisely
+because it dissolves the contract image at its root.\footnote{Augustine
+returns to 1 Cor 4:7 in \emph{De Praedestinatione Sanctorum} 3.7;
+\emph{Retractiones} II.1; and elsewhere; see also \emph{Confessions} X
+on the difficulty of receiving even one's own virtues as gifts.}
+
+\subsection{Demand-expectation and the misascription of providence:
+God-the-Betrayer}
+
+The expectant heart cannot bear a providence whose timing and shape
+are not its own. It can bear suffering; it can bear delay; what it
+cannot bear is the structural fact that what God will give is not
+specified in advance by what one has demanded. The God of
+demand-expectation is therefore the \emph{betrayer-God}: a figure who
+``promised'' the script and is now failing to deliver. Every unmet
+expectation is read as a betrayal, and the cumulative effect across
+years is the corrosion of trust which Lewis describes in \emph{A Grief
+Observed} with painful candor: ``Not that I am (I think) in much danger
+of ceasing to believe in God. The real danger is of coming to believe
+such dreadful things about Him.''\footnote{C.\ S.\ Lewis, \emph{A Grief
+Observed}, ch.\ 1.} Lewis's point is that he never wrote a contract
+with God specifying that his wife would not die of cancer. But he had
+nonetheless been operating, for decades, with such a contract in his
+heart, and the contract's breach is what produced the temptation to
+``believe such dreadful things about Him.''
+
+The scriptural correction is Lamentations 3:21--26 and Habakkuk
+3:17--18. Lamentations: ``This I recall to my mind, therefore have I
+hope. It is of the LORD's mercies that we are not consumed... It is
+good that a man should both hope and quietly wait for the salvation of
+the LORD.'' Habakkuk: ``Although the fig tree shall not blossom...
+yet I will rejoice in the LORD.'' In each case, the heart is brought
+back from a contract-image of providence to a covenant-image: God's
+faithfulness is read off his character, not off the present cash-out of
+the script. James 1:13--17 makes the same correction in epistolary
+form: ``Every good gift and every perfect gift is from above, and
+cometh down from the Father of lights.'' The implicit polemic is
+against the betrayer-image: bad gifts are not from him, and good gifts
+are not extortable from him. He is the \emph{Father of lights} (i.e.,
+of the heavenly bodies whose stable order is itself a sign of his
+faithfulness), with whom is ``no variableness, neither shadow of
+turning'' (Jas 1:17).
+
+\subsection{Perfectionism and the misascription of grace:
+God-the-Conditional-Father}
+
+The perfectionist heart cannot bear a Father whose love is not
+conditioned on performance. It can bear judgment; it can bear
+demand; what it cannot bear is the structural fact that the Father's
+love precedes the child's record. The God of perfectionism is
+therefore the \emph{conditional-Father-God}: a Father whose love must be
+earned each day, whose smile is contingent on a present performance
+that has not yet failed, and whose displeasure must be feared at the
+fall of every sparrow. The condition is the wedge between the
+perfectionist and the gospel; even when the gospel is preached to him
+directly, he hears it as another performance demand: ``yes, I am
+saved by grace; therefore I had better be sure I am
+\emph{adequately} grateful, \emph{adequately} repentant,
+\emph{adequately} living up to the grace.'' The condition migrates
+from the law into the gospel, and the gospel is rendered another law.
+
+The scriptural correction is Rom 5:6--8: ``while we were yet sinners,
+Christ died for us.'' The verse stages a confrontation that the
+perfectionist's misascription cannot survive. The cross presupposes the
+\emph{absence} of the very performance the perfectionist is trying to
+deliver. The cross is not the conclusion of a satisfactory
+performance; it is the gift given before the performance ever
+began.\footnote{Brennan Manning's expression in \emph{The Ragamuffin
+Gospel} is canonical: ``My deepest awareness of myself is that I am
+deeply loved by Jesus Christ and I have done nothing to earn it or
+deserve it.''} Luke 15's prodigal narrative makes the same point in
+parable form: the father runs while the son is yet a great way off (v.\
+20). The running father is the death of the conditional-Father image.
+He does not ``wait to see whether the son will perform.'' He runs.
+
+\subsection{The triple misascription as a single false god}
+
+A pastorally-important observation closes the section. The three
+misascriptions---employer, betrayer, conditional Father---are not
+three separate idols. They are three faces of a single false god. The
+god of the loop is the \emph{contract god}: a deity related to
+believers by a contract whose terms the believer has implicitly drafted
+and whose performance the believer is implicitly auditing. Pride is
+the contract's subject (``\emph{I} contracted, \emph{I} am the active
+party''); demand-expectation is the contract's predicate (``\emph{thus}
+will the future go''); perfectionism is the contract's reflexive form
+(``\emph{I myself} am one of the deliverables''). To dismantle any one
+of the three is to dismantle a face of the contract; to dismantle the
+contract itself is the work of faith and gratitude.
+
+\begin{thesis}[The triple misascription]\label{thesis:misascription}
+Pride misascribes God's character (he becomes my employer, my judge,
+my cosmic vending machine). Demand-expectation misascribes his
+providence (every unmet expectation is read as betrayal).
+Perfectionism misascribes his grace (it treats grace as conditional on
+performance). All three are forms of unbelief about who God is. All
+three are addressed by the gospel's structural correction in the
+character, providence, and grace of the Triune God.
+\end{thesis}
+
+% =====================================================================
+\section{Faith as the Receiving Organ: Phil 3:8--9, Heb 11:1}
+\label{sec:faith}
+% =====================================================================
+
+We turn now to the dual antidote. Faith is treated in this section,
+gratitude in the next, and the three rectified counterparts (hope,
+rest, self-forgetfulness) in the three sections following.
+
+The Christian tradition has consistently described faith with a verb
+(\emph{credere}) before a noun, and with an object (\emph{in deum})
+before a content (\emph{deo}). To be faith, the act must be directed,
+and its direction is what determines its character. Faith \emph{in
+itself}---in one's own faithfulness, one's own assurance, one's own
+right doctrine---is not the faith the New Testament names. Faith in
+\emph{God}, and specifically in the God who has spoken and acted in
+Christ, is.
+
+\begin{definition}[Faith, biblical]\label{def:faith}
+\emph{Faith} (Greek \emph{pistis}) is the receiving organ of the
+gospel: the active relocation of self-confidence onto the character of
+God, the promises of God, and the imputed righteousness of Christ.
+Hebrews 11:1 names its formal structure (``the substance of things hoped
+for, the evidence of things not seen''); Phil 3:8--9 names its
+material content (``not having mine own righteousness... but that
+which is through the faith of Christ'').
+\end{definition}
+
+We argue that faith, so defined, is the sufficient address to pride at
+its root. The argument runs as follows.
+
+\begin{proposition}[Faith breaks pride]\label{prop:faith-breaks-pride}
+Faith, by relocating self-confidence onto God's character and Christ's
+righteousness, breaks pride at its structural root.
+\end{proposition}
+
+\begin{proof}[Argument]
+Pride, by \cref{def:triple}, is the disordered love of one's own
+excellence: the will's settled preference for self-sufficiency. Faith,
+by \cref{def:faith}, is the active relocation of confidence from the
+self to God in Christ. Where faith is operative, the self does not
+cease to act, but it acts \emph{from} an already-given righteousness
+rather than \emph{toward} a yet-to-be-secured righteousness. The
+structural posture of self-sufficiency is replaced by the structural
+posture of dependence. Pride is therefore not merely repressed but
+displaced: the energy that had been directed toward securing the self's
+excellence is freed for love of God and neighbor (Gal 5:6, ``faith
+which worketh by love''). \end{proof}
+
+The proposition is one form of the Reformation's central claim that
+justification by faith alone is the death-blow to pride. Luther in the
+\emph{Heidelberg Disputation} (theses 19--22) makes the point in his
+own register: the theologian of glory calls evil good and good evil;
+the theologian of the cross calls the thing what it is. The
+\emph{theologia crucis} is the structural humiliation of pride
+because it relocates ``glory'' to a place---the cross---where the
+proud heart cannot follow without ceasing to be
+proud.\footnote{Luther, \emph{Heidelberg Disputation} (1518), theses
+19--22; Calvin, \emph{Institutes} III.11--14, on justification as a
+forensic act founded on Christ's imputed righteousness, not on the
+believer's progress in sanctification.}
+
+\begin{remark}[Faith and the loop]
+Why does faith, addressing pride, suffice to address all three members
+of the loop? Because, as \cref{prop:closed-loop} establishes, the
+loop is closed: every face of the loop is sustained, in part, by the
+prideful self-arrogation. To break that arrogation is to undermine
+the loop's reproduction. But faith is not, on its own, the sufficient
+phenomenological remedy: the proud heart can entertain a faith
+proposition with maximal pride. The companion organ---gratitude---is
+required to convert the propositional faith into a stance.
+\end{remark}
+
+The argument has a Christological depth that should not be missed.
+Faith's object is not a generic divine character but the specific
+character of God revealed in Christ, and especially in the cross.
+Phil 2:5--11---the kenosis hymn, the central passage of Part III---is
+not a footnote to the doctrine of justification; it is its
+structural ground. The God in whom faith is to be placed is the God
+who, ``being in the form of God, thought it not robbery to be equal
+with God: but made himself of no reputation.'' Faith in such a God
+cannot be a posture of pride: the very act of faith assents to the
+non-grasping shape of the God who is its object. Hence the proposition
+that faith breaks pride is, at depth, the proposition that
+participation in Christ's kenosis (by faith) breaks the
+\emph{aversio} (which is pride's structural shape).
+
+\begin{citepassage}[Phil 3:8--9, KJV]
+Yea doubtless, and I count all things but loss for the excellency of
+the knowledge of Christ Jesus my Lord: for whom I have suffered the
+loss of all things, and do count them but dung, that I may win Christ,
+and be found in him, not having mine own righteousness, which is of the
+law, but that which is through the faith of Christ, the righteousness
+which is of God by faith.
+\end{citepassage}
+
+The Pauline cadence---\emph{ouk ech\=on em\=en dikaiosyn\=en}, ``not
+having mine own righteousness''---is the formal renunciation of the
+performance the perfectionist is trying to deliver, the entitlement
+the demand-expectant heart is trying to extract, and the
+self-sufficiency the proud heart is trying to maintain. All three
+disorders share the same enemy in this verse, because the verse
+addresses the structure all three share.
+
+% =====================================================================
+\section[Gratitude as the Responding Organ: James 1:17, 1 Thess 5:18, Phil 4:6]%
+{Gratitude as the Responding Organ: James 1:17, 1 Thess 5:18, Phil 4:6}
+\label{sec:gratitude}
+% =====================================================================
+
+If faith is the receiving organ, gratitude is the responding organ.
+Faith looks to God in Christ as the source; gratitude turns over each
+particular gift in the hand and names it as gift. Without gratitude,
+faith calcifies into a doctrinal abstraction; without faith, gratitude
+decays into a sentimental relation to one's own circumstances. The
+two together compose what we will call the \emph{eucharistic shape} of
+the rectified soul.
+
+\begin{definition}[Gratitude, biblical]\label{def:gratitude}
+\emph{Gratitude} (Greek \emph{eucharistia}) is the responding organ of
+the gospel-shaped soul: the disposition that receives each particular
+good as a gift from the Father of lights (Jas 1:17), gives thanks in
+all things (1 Thess 5:18), and folds requests into a posture of
+already-given thanks (Phil 4:6).
+\end{definition}
+
+\begin{proposition}[Gratitude breaks demand-expectation]
+\label{prop:gratitude-breaks-expectation}
+Gratitude, by treating life as gift rather than payout, breaks the
+demand-form of expectation at its root, leaving the hope-form intact.
+\end{proposition}
+
+\begin{proof}[Argument]
+Demand-expectation, by \cref{def:triple}, is the closed-form script
+the proud heart hands to reality. Gratitude, by \cref{def:gratitude},
+treats every actual outcome as a gift from a Father to be received.
+The two stances are formally incompatible: a gift cannot be \emph{both}
+extracted (under contract) \emph{and} received (under love); the
+mode of reception that constitutes gratitude requires the absence of
+the contract that constitutes demand-expectation. Hence the practice
+of gratitude empties the demand-form of expectation, leaving the
+hope-form---open, trusting, oriented to God's character rather than to
+the script's terms---to grow in the space gratitude has cleared.
+\end{proof}
+
+\begin{citepassage}[Phil 4:6--7, KJV]
+Be careful for nothing; but in every thing by prayer and supplication
+\emph{with thanksgiving} let your requests be made known unto God. And
+the peace of God, which passeth all understanding, shall keep your
+hearts and minds through Christ Jesus.
+\end{citepassage}
+
+The phrase \emph{with thanksgiving} (\emph{meta eucharistias}) is
+load-bearing. Petition without thanksgiving is the prayer the proud
+heart can already utter: it is the contractual demand in liturgical
+dress. Petition \emph{with thanksgiving} is the prayer the
+gospel-shaped soul utters: it asks specifically while already receiving
+generally. The peace it produces---\(\eta\, \epsilon\iota\rho\eta\nu\eta\,
+\tau\hat{o}\hat{u}\, \theta\epsilon\hat{o}\hat{u}\)---is structurally
+unavailable to the prayer that lacks the eucharistic phrase, because
+the contractual prayer cannot rest until the contract is performed.
+
+\begin{remark}[Gratitude as discipline, not affect]
+A common misunderstanding treats gratitude as the warm feeling that
+follows pleasant outcomes. The biblical sense is more demanding.
+``In every thing give thanks: for this is the will of God in Christ
+Jesus concerning you'' (1 Thess 5:18). The thanksgiving named here is
+not a pleasant feeling but a willed practice: a disciplined naming of
+particular goods received, undertaken even (especially) when the
+heart's first instinct is to grieve or to grumble. Patristic and
+Puritan spirituality prescribed it as such, and Voskamp's
+contemporary recovery of the practice (\emph{One Thousand Gifts})
+relocates it for the post-evangelical reader.\footnote{Ann Voskamp,
+\emph{One Thousand Gifts}; cf.\ also Lewis, \emph{Letters to Malcolm},
+on praise as the ``inner health made audible.''}
+\end{remark}
+
+\begin{proposition}[Gratitude indirectly addresses pride]
+\label{prop:gratitude-and-pride}
+Gratitude, while addressing demand-expectation directly, also addresses
+pride indirectly through the same structural movement: it relocates
+each particular good from the column of one's own contributions to the
+column of received gifts (1 Cor 4:7).
+\end{proposition}
+
+\begin{proof}[Argument]
+Pride sustains itself, in part, by an interior accountancy that lists
+particular goods (skill, success, virtue, opportunity) as outputs of
+the self. Gratitude, practiced as a discipline of explicit naming
+(\emph{naming this good as a gift, today, before God}), reverses each
+such listing, item by item. ``What hast thou that thou didst not
+receive?'' (1 Cor 4:7) is the interrogative form of the gratitude
+practice: every item the proud accountant claims as a contribution is
+exposed, by a single question, as an inheritance. The accountancy
+does not survive the systematic application of the question. Hence
+gratitude's structural address to demand-expectation is, at the same
+time, an indirect address to pride. \end{proof}
+
+The dual address is why gratitude and faith function as the
+\emph{double} antidote, not as a sum of two unrelated remedies.
+Gratitude attacks the demand-script that perpetuates pride toward
+the future; faith attacks the prideful self-arrogation that supports
+the script. Each presupposes the other to remain itself. A faith that
+does not give thanks is not yet faith; a gratitude that does not look
+to God in Christ is not yet biblical gratitude. The two are mutually
+reciprocal.
+
+% =====================================================================
+\section{Hope as the Rectified Expectation: Rom 5:3--5, Rom 8, 1 Pet 1:3--9}
+\label{sec:hope}
+% =====================================================================
+
+We turn now to the three rectified counterparts. The disordered triple
+is not abolished by faith and gratitude; it is rectified into its
+proper counterpart. Demand-expectation is rectified into hope;
+perfectionism into rest; pride into self-forgetfulness. Each rectification
+preserves what was good in the original disordered movement (the
+human's necessary forward orientation toward the future, his necessary
+orientation toward holiness, his necessary self-awareness) and
+re-aims it onto its proper object.
+
+\begin{definition}[Hope, biblical]\label{def:hope}
+\emph{Hope} (Greek \emph{elpis}) is rectified expectation: a confident
+forward orientation \emph{anchored in God's character and promises},
+open in form (it does not specify in advance what God must do), and
+patient in tribulation (Rom 5:3--5; 8:24--25). Hope receives a future
+from God; demand-expectation issues a script for God to obey.
+\end{definition}
+
+\begin{citepassage}[Rom 5:3--5, KJV]
+And not only so, but we glory in tribulations also: knowing that
+tribulation worketh patience; and patience, experience; and experience,
+hope: and hope maketh not ashamed; because the love of God is shed
+abroad in our hearts by the Holy Ghost which is given unto us.
+\end{citepassage}
+
+Two features of the Roman \emph{ladder of hope} should be noted. First,
+the upward direction is counter-intuitive. Tribulation does not, on
+the demand-expectation analysis, work hope; it works disappointment.
+The disappointment is real, and Paul does not deny it. But the
+\emph{patience} that tribulation works is the slow loosening of the
+script's grip; the \emph{experience} (\emph{dokim\=e}, ``proven
+character'') is the recognition, after such loosening, that the
+self can survive the script's failure; and \emph{hope} is the
+forward-looking confidence that emerges from such recognition,
+because the self has discovered that its standing is not, after all,
+the script. Second, the ladder's grounding is Trinitarian: ``the
+love of God is shed abroad in our hearts by the Holy Ghost.''
+Hope is not a temperament; it is a fruit of the Spirit's
+indwelling, working through the providential discipline of
+tribulation, on the basis of the love of the Father given in
+the Son.
+
+\begin{proposition}[Hope as rectified expectation]
+\label{prop:hope-rectified}
+Where faith and gratitude are operative, demand-expectation is
+rectified, not abolished, into hope. The rectification preserves the
+human's forward orientation toward the future and re-aims it onto
+the character of God.
+\end{proposition}
+
+\begin{proof}[Argument]
+The forward orientation of the soul is constitutive: a human being is,
+in Heidegger's overworked phrase, a being-toward; in Augustine's
+better phrase, a being whose heart is restless until it rests in
+God.\footnote{Augustine, \emph{Confessions} I.1: ``Thou hast made us
+for thyself, O Lord, and our heart is restless, until it repose in
+thee.''} The forward orientation cannot be neutralized; what can be
+re-aimed is its object. Faith and gratitude jointly re-aim it: faith
+fixes its object on God's character, gratitude fixes its mode on
+reception. The result is what Paul calls \emph{elpis}: an orientation
+toward a future not specified by my script but promised by God's
+character. Romans 5:3--5 names the path of the rectification (through
+tribulation); Romans 8 names its eschatological scope (``we are
+saved by hope... we with patience wait for it''); 1 Peter 1:3--9
+names its joy (``rejoice with joy unspeakable and full of glory'') in
+the midst of present trial. \end{proof}
+
+\begin{remark}[Hope vs.\ optimism]
+Christian hope is not optimism. Optimism is the disposition to expect
+favorable outcomes on the basis of trends or temperaments; it is
+falsified by sufficient unfavorable outcomes. Hope is the disposition
+to expect God's faithful action on the basis of his character; it is
+not falsified by unfavorable outcomes, because its object is not a
+particular outcome but the agent who governs the outcomes. Habakkuk
+3:17--18 enacts the distinction: ``Although the fig tree shall not
+blossom...''---a comprehensive failure of every favorable
+trend---``\emph{yet} I will rejoice in the LORD.'' The conjunction
+\emph{yet} is the hinge between optimism (which would have been
+falsified by the comprehensive failure) and hope (which is not).
+\end{remark}
+
+% =====================================================================
+\section{Rest as the Rectified Striving: Heb 4:9--11, Matt 11:28--30}
+\label{sec:rest}
+% =====================================================================
+
+\begin{definition}[Rest, biblical]\label{def:rest}
+\emph{Rest} (Greek \emph{katapausis}, \emph{sabbatismos}) is rectified
+striving: the cessation of self-justifying effort that follows from
+trust in the finished work of Christ (Heb 4:9--11), and the
+yoke-shaped life of learning from him whose burden is light
+(Matt 11:28--30). Rest is the perfectionist's repentance: it is the
+relinquishment of the audit by which the perfectionist had been
+managing his standing.
+\end{definition}
+
+\begin{citepassage}[Heb 4:9--11, KJV]
+There remaineth therefore a rest (\emph{sabbatismos}) to the people of
+God. For he that is entered into his rest, he also hath ceased from
+his own works, as God did from his. Let us labour therefore to enter
+into that rest, lest any man fall after the same example of unbelief.
+\end{citepassage}
+
+\begin{citepassage}[Matt 11:28--30, KJV]
+Come unto me, all ye that labour and are heavy laden, and I will give
+you rest. Take my yoke upon you, and learn of me; for I am meek and
+lowly in heart: and ye shall find rest unto your souls. For my yoke is
+easy, and my burden is light.
+\end{citepassage}
+
+\begin{proposition}[Rest as rectified striving]
+\label{prop:rest-rectified}
+Where faith and gratitude are operative, perfectionism is rectified,
+not abolished, into rest. The rectification preserves the human's
+proper movement toward sanctification (\emph{progress in holiness}) and
+relocates it from a self-justifying audit to a Christ-mediated
+cooperation with the Spirit.
+\end{proposition}
+
+\begin{proof}[Argument]
+Perfectionism is not the only structure of moral seriousness. There
+is a moral seriousness which is the soul's proper response to its
+calling: ``be ye holy; for I am holy'' (1 Pet 1:16). What
+distinguishes such seriousness from perfectionism is its relation to
+\emph{justification}. The perfectionist's seriousness collapses
+justification into sanctification: present sin is read as evidence
+of un-justification, and the audit must be passed today or all is
+lost. The believer's seriousness preserves the distinction:
+justification is given once, in Christ; sanctification proceeds from
+that gift, by the Spirit, with the believer's glad cooperation.
+Hebrews 4 names the structural form of that cooperation: \emph{rest},
+which is to say, the cessation of one's own works as the basis for
+one's standing, and the receiving of Christ's work as that basis.
+Matthew 11 names its lived shape: the \emph{yoke} of Christ, which
+yokes the believer to the One whose burden is light. The
+perfectionist's yoke is heavy because he wears it alone; the
+believer's yoke is light because Christ wears it with him. \end{proof}
+
+\begin{remark}[Sabbath as therapy]
+The weekly Sabbath, as Brueggemann's \emph{Sabbath as Resistance}
+recovers it,\footnote{Walter Brueggemann, \emph{Sabbath as
+Resistance: Saying No to the Culture of Now}.} is the embodied
+form of the rest of Hebrews 4 in the believer's calendar. To stop, on
+a regular schedule and against present demand, is to confess
+liturgically what one believes doctrinally: that one is not the
+ultimate author of one's life, that the world will not collapse if
+one ceases to author it for a day, and that the God who keeps the
+universe in being while one sleeps is sufficient for the universe
+while one rests. Sabbath is therefore the perfectionist's most
+practical therapy, because its discipline is structurally
+incompatible with the perfectionist's audit.
+\end{remark}
+
+\begin{remark}[Rest does not mean idleness]
+A common misunderstanding treats rest as idleness or as
+the abandonment of all moral effort. The misreading is decisively
+ruled out by Heb 4:11 itself: ``\emph{Let us labour} therefore to
+enter into that rest.'' The labor is the labor of \emph{entering}; the
+labor is to cease from one's own works as the ground of standing,
+and to receive Christ's work as that ground. The result is not
+torpor but a different shape of effort: the energetic, joyful, but
+non-anxious laboring of the saved. Owen's \emph{Mortification of
+Sin} and Newton's letters describe such laboring at length;\footnote{John
+Owen, \emph{The Mortification of Sin in Believers}; John Newton,
+\emph{Letters of John Newton}, esp.\ on growth in grace.} the
+perfectionist who confuses rest with idleness has not yet
+understood the proposal.
+\end{remark}
+
+% =====================================================================
+\section{Self-Forgetfulness as the Rectified Self: Phil 2:5--11, 1 Cor 4:1--7}
+\label{sec:selfforget}
+% =====================================================================
+
+The third rectification is the most counter-intuitive and the most
+important. Pride, as we have seen, is the structural disordering of
+the self. The corresponding rectification is not, as the popular
+imagination supposes, ``humility'' in the sense of self-deprecation; it
+is what Keller, drawing on Edwards's \emph{Religious Affections} and
+on a careful reading of 1 Cor 4, names \emph{self-forgetfulness}.\footnote{Timothy
+Keller, \emph{The Freedom of Self-Forgetfulness: The Path to True
+Christian Joy}.}
+
+\begin{definition}[Self-forgetfulness, biblical]
+\label{def:selfforget}
+\emph{Self-forgetfulness} (cf.\ 1 Cor 4:3, ``with me it is a very small
+thing that I should be judged of you, or of man's judgment'') is the
+rectified self: a self so secure in being loved by God in Christ that
+it can stop watching itself perform; a self that has discovered that
+its standing is not at stake in each act, and is therefore free to
+attend to the work, the neighbor, and the gift in front of it.
+\end{definition}
+
+\begin{citepassage}[Phil 2:3--11, KJV (selected)]
+Let nothing be done through strife or vainglory; but in lowliness of
+mind let each esteem other better than themselves... Let this mind
+be in you, which was also in Christ Jesus: Who, being in the form of
+God, thought it not robbery to be equal with God: But made himself of
+no reputation, and took upon him the form of a servant... humbled
+himself, and became obedient unto death, even the death of the cross.
+Wherefore God also hath highly exalted him.
+\end{citepassage}
+
+\begin{proposition}[Self-forgetfulness as rectified self]
+\label{prop:self-forget-rectified}
+Where faith and gratitude are operative, pride is rectified, not
+abolished, into self-forgetfulness. The rectification preserves the
+self---a person remains a person, with proper agency and proper joy
+in good work---but relocates the self's center of gravity from the
+self's own audit to God's verdict in Christ.
+\end{proposition}
+
+\begin{proof}[Argument]
+Pride, by \cref{def:triple}, is the disordered love of one's own
+excellence. The proposed rectification is not the love of one's own
+mediocrity (false humility) nor the disappearance of the self
+(self-erasure), but the relocation of the audit-point. In faith, the
+self's verdict is given by God in Christ (Rom 8:1, ``no condemnation
+for them which are in Christ Jesus''). The verdict is settled,
+prior to performance, on the basis of imputed righteousness. With
+the audit settled, the self's attention is liberated for what 1 Cor
+4 calls indifference to ``man's judgment'' (\emph{anthr\=opin\=e
+h\=emera}). Such indifference is not callousness; it is freedom from
+the contestation that pride had required. The result is what Phil 2
+prescribes (``in lowliness of mind let each esteem other better than
+themselves'') and what Christ enacts (``made himself of no
+reputation''): a self that does not need to be served because it has
+not constituted itself by being served. \end{proof}
+
+\begin{remark}[Self-forgetfulness vs.\ self-loathing]
+A pastorally important distinction. The opposite of pride is not
+self-loathing; self-loathing is, structurally, pride inverted (the same
+contestation of standing, now graded as failure). The opposite of
+pride is the cessation of contestation: \emph{a self at rest in being
+loved}. Manning, Nouwen, and Keller in different registers all teach
+this distinction; Bonhoeffer in \emph{Life Together} adds that the
+cessation of contestation is what makes Christian community possible.
+The proud and the self-loathing alike cannot live in honest community,
+because both are still grading themselves; the self-forgetful can,
+because they have stopped.
+\end{remark}
+
+% =====================================================================
+\section{The Means of Grace as the Daily Structure of Untying}
+\label{sec:meansofgrace}
+% =====================================================================
+
+The argument so far has been doctrinal. We turn now to its embodiment.
+Faith and gratitude are not, in the Christian life, abstract postures
+held by an unembodied will; they are postures formed and sustained by
+the \emph{means of grace}---the practices through which God ordinarily
+gives himself to his people, and through which the Spirit forms the
+gospel-shaped soul. We follow the classical Reformed enumeration
+(Word, sacrament, prayer), supplemented by the wider tradition's
+recognition of fellowship, sabbath, lament, and confession.
+
+The pastoral burden of this section is that the loop is undone, in the
+ordinary case, not by a once-for-all act of insight but by years of
+patient participation in the means of grace. The vices we have
+described are deeply embedded in the body and in the imagination;
+their untying is a long work.
+
+\subsection{Word}
+
+The reading and preaching of Scripture is the first means of grace
+because it supplies the external word that the loop's opacity requires.
+Pride hides; demand-expectation hides; perfectionism hides. The hidden
+disorder cannot be exposed by introspection (which it has already
+captured); it must be exposed by an external authority. Scripture's
+word is that authority. The believer who reads daily, and especially
+who reads canonically rather than topically, encounters texts which
+challenge each face of the loop in turn. Job's storm whirlwind speech
+(Job 38--41) addresses the demand-expectant heart; the Sermon on the
+Mount addresses the perfectionist heart; Phil 2 and 1 Cor 4 address
+the proud heart. The cumulative effect, over a year of reading, is the
+gradual displacement of the script the loop had supplied with the
+narrative Scripture supplies.
+
+\subsection{Sacrament}
+
+Baptism and the Lord's Supper enact the gospel in the body. Baptism
+preaches a once-for-all death and resurrection: ``buried with him by
+baptism into death... that like as Christ was raised up from the dead
+by the glory of the Father, even so we also should walk in newness of
+life'' (Rom 6:4). The perfectionist who has been baptized has, in his
+body, a sign that his old self has died and his new self is the gift
+of God. The Supper enacts the gospel weekly: the bread and wine are
+not a reward for performance but a meal at which the unworthy are
+fed.\footnote{Cranmer's prayer of humble access, retained in the BCP
+tradition: ``We do not presume to come to this thy Table, O merciful
+Lord, trusting in our own righteousness, but in thy manifold and great
+mercies.''} The eucharistic shape of the rectified soul is, in
+Anglican and Lutheran ecclesial life, literally rehearsed at the
+Table; in evangelical and Reformed traditions, the same gospel is
+rehearsed less frequently but with no less weight. Both traditions
+agree that the Supper is the body's regular reminder that grace is
+received, not earned.
+
+\subsection{Prayer (with thanksgiving)}
+
+We have already named, in \cref{sec:gratitude}, the structural
+significance of \emph{thanksgiving} in Phil 4:6. We extend the
+observation here. The classical Christian discipline of prayer is not
+a contractual address to a vending machine; it is the daily practice
+of relinquishing the script and receiving the day. The Lord's Prayer
+itself is a curriculum in this: ``Thy will be done'' (not
+\emph{my} will); ``give us this day our daily bread'' (not the
+provisions for the next ten years); ``forgive us our debts'' (the
+already-existing rather than the to-be-avoided)---each clause is a
+quiet structural correction of the loop's grammar.
+
+\subsection{Fellowship and confession}
+
+Bonhoeffer's \emph{Life Together} insists that the Christian who
+refuses confession to a brother also refuses confession in earnest:
+the privacy of the unconfessed sin is the privacy of the prideful
+self.\footnote{Dietrich Bonhoeffer, \emph{Life Together}, ch.\ 5
+(``Confession and Communion'').} The body of Christ is the place where
+the loop is broken \emph{interpersonally}: where the proud are loved
+in their actual rather than their idealized state; where the demand-expectant
+are met with the gentle resistance of those who know their scripts;
+where the perfectionist is offered grace by those who have refused to
+be impressed.
+
+\subsection{Sabbath, lament, gratitude practice}
+
+We have already discussed sabbath (\cref{sec:rest}), lament implicit
+in the discussion of Job and Lamentations (\cref{sec:hope}), and
+gratitude (\cref{sec:gratitude}). We name them here together to
+emphasize that they form a triad of weekly disciplines: the sabbath
+as the systematic interruption of the proud project (one in seven
+days); lament as the structural permission to grieve unmet
+expectation without abandoning hope (the Psalter's pedagogy); and
+gratitude as the daily practice of explicit thanks. Together with
+Word, sacrament, prayer, fellowship, and confession, these
+disciplines form the daily structure of untying.
+
+\begin{remark}[The patience of the work]
+A concluding pastoral observation is in order. The means of grace do
+not work magically; they work \emph{by} grace, over time. The believer
+should not expect the loop to dissolve in a week, a month, or a year.
+The proper expectation is the patience of the parable of the soils
+(Matt 13:1--23) and of the parable of the leaven (Matt 13:33). The
+soil of the heart, broken up by Word and Spirit, gradually receives
+the seed of the gospel; the leaven of grace gradually permeates the
+loaf. The temptation, especially for the perfectionist, is to grade
+the patience itself---to demand to know whether one is making
+sufficient progress and to despair when the progress is slow. The
+proper response is the same response as to all such gradings:
+\emph{ouk ech\=on em\=en dikaiosyn\=en}, ``not having mine own
+righteousness.'' Even the patience is a gift.
+\end{remark}
+
+% =====================================================================
+\section{Pastoral Cases}
+\label{sec:cases}
+% =====================================================================
+
+We close the constructive argument with four pastoral cases. The cases
+are paradigmatic rather than empirical; they are composites intended
+to illustrate the loop's typical presentations and the typical work of
+its untying. The reader who has carried out pastoral counsel for any
+length of time will recognize each. Names and circumstances are
+deliberately generic.
+
+\subsection{The disappointed believer (Part I, demand-expectation
+foreground)}
+
+A is in his late thirties. He has prayed, for fifteen years, for a
+particular outcome---a marriage, a child, a vocation. The outcome has
+not come. He still believes in God; he no longer trusts him. His
+prayers have grown thin, then resentful, then occasional. He has not
+left the church but he no longer hears the sermon. The diagnosis is
+not unbelief in the bare sense (he affirms the creed) but unbelief in
+the operational sense: God has been demoted, in his interior life,
+from \emph{Father of lights} to \emph{betrayer-God}.
+
+The pastoral work is not to defend the unmet outcome (one cannot
+defend what one cannot explain) but to retrieve the right object of
+faith. Lewis's \emph{A Grief Observed} is therapeutically relevant:
+not because it offers an answer, but because it models the move from
+the betrayer-image back to the actual God. Lament is the discipline:
+A must be permitted, indeed encouraged, to bring his grief to God in
+the language of the Psalter, including the angry psalms (Pss 13, 22,
+44, 88). Gratitude is the parallel discipline: A must begin, weekly
+and then daily, to name particular gifts. Hope, in the Roman 5 sense,
+will not be argued; it will grow, slowly, in the soil that lament and
+gratitude together prepare.
+
+\subsection{The exhausted high achiever (Part II, perfectionism
+foreground)}
+
+B is a 32-year-old physician. She is excellent at her work and
+universally praised by her colleagues. She is also, by her own
+admission, miserable. Every clinical decision is rehearsed and
+re-rehearsed in the night; every patient outcome that is less than
+ideal is graded as her failure. She is privately convinced that her
+acceptability before God is contingent on the maintenance of her
+exceptional record, and she is exhausted.
+
+The pastoral work begins with the doctrine she has not yet allowed
+to land at the level of her self-perception: \emph{simul iustus et
+peccator}. B's standing before God was settled at the cross; her
+present performance is not its ground. The Sermon on the Mount,
+properly read (with attention to the \emph{teleios}/\emph{oiktirm\=on}
+parallel between Matt 5:48 and Luke 6:36), addresses her directly: the
+completeness summoned is the completeness of love, not the absence of
+flaw. The Psalm 103:13--14 image---``He knoweth our frame; he
+remembereth that we are dust''---is the image of the Father she has
+been refusing to receive. Sabbath, weekly and undefended against her
+work's intrusion, will be a structural therapy: a regular embodied
+confession that the universe holds together while she rests.
+
+\subsection{The accomplished elder (Part III, pride foreground)}
+
+C is a long-serving elder in a healthy church. He is respected. He is
+generous. He is also subtly in charge of his own holiness in a way
+he cannot quite see. His prayers, when honest, often have the form
+Jesus diagnoses in Luke 18: a thanksgiving that subtly itemizes
+contributions. His judgments of fellow elders are tinged with
+comparison. He hears the sermon as one who is no longer in the
+congregation but is, structurally, on the platform. His soul is
+intact but quietly hardening.
+
+The pastoral work for C is the most delicate of the three, because
+his loop has the deepest religious cover. He cannot be confronted
+in the language of \emph{moral failure}, because he has not failed
+morally in any visible way. He must be addressed in the language of
+\emph{structural dependence}: not what he has done wrong, but
+\emph{how he is holding} what he has done right. The verse is
+1 Cor 4:7. The discipline is, ironically, the restoration of his
+dependence on the means of grace as gifts rather than as
+performances. Particularly important: confession to a peer (in
+Bonhoeffer's sense), which the elder is least likely to seek and
+most needs.
+
+\subsection{The young scrupulous believer (composite of all three)}
+
+D is a college sophomore, recently converted, hungry to grow. Her
+hunger has, however, the wrong shape. She tracks her sins in a
+notebook with quasi-clinical precision. She prays for forgiveness
+multiple times for the same offense, never quite assured. She
+believes in grace as a doctrine; she does not yet receive it as the
+posture of her actual life. Her perfectionism is at the surface; her
+pride---of the spiritual variety---is at the structural depth; her
+demand-expectations of how the Christian life ought to feel
+(constantly assured, constantly progressing, constantly joyful) are
+the frame of her disappointment.
+
+The pastoral work for D is, in some ways, the most hopeful, because
+she is young and the loop is not yet calcified. She needs (a) a
+careful pastoral teacher who can address all three faces at once; (b)
+the assurance of the gospel, not as a doctrine to be checked off but
+as the daily ground she stands on; (c) the embodied means of grace
+(Word, sacrament, prayer, fellowship), unhurried; (d) the company of
+older believers whose lives display the rectifications of hope, rest,
+and self-forgetfulness without theatrical effort. She needs, in
+short, the church.
+
+The four cases are not equivalent, and their pastoral work differs.
+But the underlying diagnosis is the same in each: the loop is at
+work, and the gospel addresses the loop at the level of its
+structure. Faith and gratitude are not denomination-specific
+remedies; they are the doctrinally-rich and pastorally-embodied
+shape of the rectified Christian life.
+
+\begin{remark}[The non-linearity of the actual work]
+A final caveat is owed. Real pastoral counsel does not move in the
+clean arcs the four cases above describe. The proud elder will, more
+often than not, resist his confessor for years; the disappointed
+believer will rebuild his betrayer-image after a year of fragile
+peace; the perfectionist physician will slip back into her
+self-justifying audit after each fresh stress; the young scrupulous
+believer's progress will be punctuated by relapses she will read as
+evidence that the gospel did not, in her case, take. The schematic
+clarity of the cases is a function of the genre, not of the work; the
+work is patient, non-linear, and often hidden from those engaged in
+it. The cases are offered as paradigms of the loop's typical shapes
+and the gospel's structural address, not as prognostic timelines.
+\end{remark}
+
+% =====================================================================
+\section{Conclusion: The Kenotic Shape of Joy}
+\label{sec:conclusion}
+% =====================================================================
+
+We argued, at the outset, that pride, demand-expectation, and
+perfectionism are not three vices but one disorder. We showed (\cref{sec:loop}) that
+they form a closed loop, with each member generating and supporting
+the others. We named (\cref{sec:misascriptions}) the triple
+misascription of God---employer, betrayer, conditional Father---which
+the loop sustains. We argued (\cref{sec:faith,sec:gratitude}) that
+faith and gratitude together constitute the dual antidote: faith
+breaking pride at its root, gratitude breaking demand-expectation at
+its root, each presupposing the other. We argued
+(\cref{sec:hope,sec:rest,sec:selfforget}) that the disordered triple
+is not abolished but rectified into hope, rest, and self-forgetfulness
+respectively. We sketched (\cref{sec:meansofgrace}) the means of
+grace as the daily structure of untying. We illustrated (\cref{sec:cases})
+the work in four pastoral cases.
+
+We conclude with a thesis about joy.
+
+\begin{thesis}[The kenotic shape of joy]\label{thesis:kenotic}
+Christian joy is not the achievement of the ascending self but the
+gift received by the descending self. The shape of joy is therefore
+the shape of the kenosis hymn (Phil 2:5--11): the way down to
+self-forgetfulness is the way up to joy, because joy is what is
+received by a self that is no longer contesting its own standing.
+The loop closes the heart against joy because each of its faces is
+a contestation; the rectification opens the heart to joy because
+each of its rectified faces is a reception.
+\end{thesis}
+
+The thesis is the structural form of an observation made repeatedly in
+the tradition. Augustine: the proud heart is restless because it has
+made itself the center, and the center cannot bear to be the center.\footnote{Augustine, \emph{Confessions} I.1; cf.\ \emph{De Civitate
+Dei} XIV.13--28.} Bernard: the descending steps of pride are themselves
+ascending steps of misery, and the descending steps of humility are
+themselves ascending steps of joy. Lewis: ``A proud man is always
+looking down on things and people: and, of course, as long as you are
+looking down, you cannot see something that is above you.''\footnote{C.\ S.\ Lewis, \emph{Mere Christianity}, III.8.} Bonhoeffer: the
+brother who insists on his ideal of community destroys community.\footnote{Dietrich Bonhoeffer, \emph{Life Together}, ch.\ 1.} Keller:
+the freedom of self-forgetfulness is the freedom of a self that has
+stopped watching itself.\footnote{Timothy Keller, \emph{The Freedom of
+Self-Forgetfulness}, throughout.} The chorus is unanimous because the
+underlying structural claim is true: \emph{joy is structurally
+receptive}, and the loop is structurally non-receptive, and so the
+loop and joy are mutually exclusive at the level of form.
+
+The kenotic shape of joy is, finally, Christological. We do not
+attain it; we participate in it. Christ has gone first: the form of
+God did not cling to its own rights but emptied itself, became a
+servant, was obedient unto death, even the death of the cross---and
+\emph{therefore} (\(\delta\iota\grave{o}\)) God highly exalted him.
+The Christian's union with Christ means that the same shape holds for
+the Christian: ``if so be that we suffer with him, that we may be
+also glorified together'' (Rom 8:17). The way down is the way up. The
+loss of self is the finding of self. The relinquishment of pride,
+expectation, and perfectionism---under faith and gratitude---is
+the entrance into the joy that the kenotic Christ has already won.
+
+We close with a benediction. \emph{Amor sui usque ad contemptum Dei,
+amor Dei usque ad contemptum sui}: Augustine's two cities. May the
+reader of these papers, and their author, be granted, by the patient
+work of the Spirit through Word and sacrament and prayer and
+fellowship, to migrate, by gospel-shaped degrees, from the first city
+to the second; and may the loop, which closes the heart against the
+Father of lights, be untied---knot by knot, day by day---by the faith
+that receives him, and by the gratitude that names every gift as his.
+
+\medskip
+\noindent\hfill\emph{Veni, sancte Spiritus.}\hfill
+
+\bigskip
+
+% =====================================================================
+\phantomsection
+\section*{Bibliography}
+\addcontentsline{toc}{section}{Bibliography}
+% =====================================================================
+
+The bibliography below consolidates and lightly extends the bibliographies
+of Parts I, II, and III. Where a work appears in more than one of the
+companion papers, it is listed once here. The categories follow the
+order of the argument: Scripture and primary sources; patristic and
+scholastic; Reformation; modern theological; pastoral and devotional;
+psychological and clinical; and reference editions.
+
+\begin{thebibliography}{99}
+\small
+
+% --- Scripture ---
+\bibitem{esv} \textit{The Holy Bible}, English Standard Version. Wheaton:
+  Crossway, 2001.
+
+\bibitem{kjv} \textit{The Holy Bible}, King James Version. Cambridge:
+  Cambridge University Press (standard text).
+
+\bibitem{na28} \textit{Novum Testamentum Graece}, 28th rev.\ ed., ed.
+  B.\ Aland, K.\ Aland, J.\ Karavidopoulos, C.\ M.\ Martini, and B.\
+  M.\ Metzger. Stuttgart: Deutsche Bibelgesellschaft, 2012.
+
+\bibitem{bhs} \textit{Biblia Hebraica Stuttgartensia}, ed.\ K.\ Elliger
+  and W.\ Rudolph. Stuttgart: Deutsche Bibelgesellschaft, 1997.
+
+% --- Patristic and Scholastic ---
+\bibitem{augustine-conf} Augustine of Hippo. \textit{Confessions}. Trans.\
+  Henry Chadwick. Oxford: Oxford University Press, 1991.
+
+\bibitem{augustine-civdei} Augustine of Hippo. \textit{The City of God
+  against the Pagans} (\textit{De Civitate Dei}). Trans.\ R.\ W.\
+  Dyson. Cambridge: Cambridge University Press, 1998.
+
+\bibitem{augustine-trinity} Augustine of Hippo. \textit{De Trinitate}.
+  Trans.\ Edmund Hill. Hyde Park, NY: New City Press, 1991.
+
+\bibitem{aquinas-summa} Thomas Aquinas. \textit{Summa Theologiae},
+  II--II, qq.\ 17--22 (on \emph{spes}); qq.\ 161--162 (on humility and
+  pride). Latin and English ed., Blackfriars. London: Eyre \&
+  Spottiswoode, 1964--1981.
+
+\bibitem{bernard-steps} Bernard of Clairvaux. \textit{The Steps of
+  Humility and Pride} (\textit{De gradibus humilitatis et superbiae}).
+  Trans.\ M.\ Ambrose Conway. Kalamazoo: Cistercian Publications, 1973.
+
+\bibitem{cassian-inst} John Cassian. \textit{The Institutes}. Trans.\
+  Boniface Ramsey. New York: Newman Press, 2000.
+
+\bibitem{cassian-conf} John Cassian. \textit{The Conferences}. Trans.\
+  Boniface Ramsey. New York: Paulist Press, 1997.
+
+\bibitem{evagrius-prak} Evagrius Ponticus. \textit{The Praktikos and
+  Chapters on Prayer}. Trans.\ John Eudes Bamberger. Kalamazoo:
+  Cistercian Publications, 1972.
+
+\bibitem{gregory-moralia} Gregory the Great. \textit{Moralia in Job}.
+  PL 75--76.
+
+\bibitem{gregorynyssa-beat} Gregory of Nyssa. \textit{Homilies on the
+  Beatitudes} (\textit{De Beatitudinibus}). Trans.\ Stuart G.\ Hall.
+  Leiden: Brill, 2000.
+
+\bibitem{maximus-amb} Maximus the Confessor. \textit{Ambigua}. Trans.\
+  Nicholas Constas. Dumbarton Oaks Medieval Library. Cambridge, MA:
+  Harvard, 2014.
+
+% --- Reformation ---
+\bibitem{luther-heidelberg} Martin Luther. ``Heidelberg Disputation''
+  (1518). \textit{Luther's Works}, vol.\ 31, ed.\ Harold J.\ Grimm.
+  Philadelphia: Fortress, 1957.
+
+\bibitem{luther-galatians} Martin Luther. \textit{Lectures on Galatians}
+  (1535). \textit{Luther's Works}, vols.\ 26--27. St.\ Louis: Concordia,
+  1963--1964.
+
+\bibitem{calvin-institutes} John Calvin. \textit{Institutes of the
+  Christian Religion} (1559 ed.). Trans.\ Ford Lewis Battles.
+  Philadelphia: Westminster, 1960.
+
+\bibitem{cranmer-bcp} Thomas Cranmer et al. \textit{The Book of Common
+  Prayer} (1662 ed.). Cambridge: Cambridge University Press, standard
+  text.
+
+% --- Puritan and post-Reformation ---
+\bibitem{sibbes-bruised} Richard Sibbes. \textit{The Bruised Reed}
+  (1630). Edinburgh: Banner of Truth, 1998.
+
+\bibitem{owen-mortification} John Owen. \textit{The Mortification of
+  Sin in Believers} (1656). \textit{Works of John Owen}, vol.\ 6, ed.\
+  William H.\ Goold. Edinburgh: Banner of Truth, 1965.
+
+\bibitem{baxter-rest} Richard Baxter. \textit{The Saints' Everlasting
+  Rest} (1650). London: Banner of Truth reprint, 1979.
+
+\bibitem{rutherford-letters} Samuel Rutherford. \textit{Letters of
+  Samuel Rutherford}. Edinburgh: Banner of Truth, 2006 reprint.
+
+\bibitem{newton-letters} John Newton. \textit{Letters of John Newton}.
+  Edinburgh: Banner of Truth, 2007 reprint.
+
+\bibitem{edwards-affections} Jonathan Edwards. \textit{A Treatise
+  Concerning Religious Affections} (1746). \textit{Works of Jonathan
+  Edwards}, vol.\ 2, ed.\ John E.\ Smith. New Haven: Yale University
+  Press, 1959.
+
+\bibitem{wesley-perfection} John Wesley. \textit{A Plain Account of
+  Christian Perfection} (1766). \textit{Works of John Wesley}, vol.\
+  11. Nashville: Abingdon, 1979.
+
+% --- Modern theological ---
+\bibitem{pascal-pensees} Blaise Pascal. \textit{Pens\'ees}. Trans.\
+  A.\ J.\ Krailsheimer. London: Penguin, 1995.
+
+\bibitem{kierkegaard-sickness} S\o ren Kierkegaard. \textit{The
+  Sickness Unto Death}. Trans.\ Howard V.\ Hong and Edna H.\ Hong.
+  Princeton: Princeton University Press, 1980.
+
+\bibitem{niebuhr-nature} Reinhold Niebuhr. \textit{The Nature and
+  Destiny of Man}. 2 vols. New York: Charles Scribner's Sons,
+  1941--1943.
+
+\bibitem{bonhoeffer-life} Dietrich Bonhoeffer. \textit{Life Together}.
+  Trans.\ John W.\ Doberstein. New York: Harper \& Row, 1954.
+
+\bibitem{bonhoeffer-cost} Dietrich Bonhoeffer. \textit{The Cost of
+  Discipleship}. New York: Macmillan, 1959.
+
+\bibitem{stott-cross} John Stott. \textit{The Cross of Christ}.
+  Downers Grove: IVP, 1986.
+
+% --- Pastoral and devotional ---
+\bibitem{murray-humility} Andrew Murray. \textit{Humility: The Beauty
+  of Holiness}. London: James Nisbet, 1895.
+
+\bibitem{tozer-pursuit} A.\ W.\ Tozer. \textit{The Pursuit of God}.
+  Camp Hill, PA: Christian Publications, 1948.
+
+\bibitem{lewis-mere} C.\ S.\ Lewis. \textit{Mere Christianity}. London:
+  Geoffrey Bles, 1952.
+
+\bibitem{lewis-pain} C.\ S.\ Lewis. \textit{The Problem of Pain}.
+  London: Centenary Press, 1940.
+
+\bibitem{lewis-grief} C.\ S.\ Lewis. \textit{A Grief Observed}. London:
+  Faber \& Faber, 1961.
+
+\bibitem{lewis-malcolm} C.\ S.\ Lewis. \textit{Letters to Malcolm:
+  Chiefly on Prayer}. London: Geoffrey Bles, 1964.
+
+\bibitem{nouwen-prodigal} Henri J.\ M.\ Nouwen. \textit{The Return of
+  the Prodigal Son}. New York: Doubleday, 1992.
+
+\bibitem{nouwen-beloved} Henri J.\ M.\ Nouwen. \textit{Life of the
+  Beloved}. New York: Crossroad, 1992.
+
+\bibitem{nouwen-inner} Henri J.\ M.\ Nouwen. \textit{The Inner Voice
+  of Love}. New York: Doubleday, 1996.
+
+\bibitem{manning-ragamuffin} Brennan Manning. \textit{The Ragamuffin
+  Gospel}. Sisters, OR: Multnomah, 1990.
+
+\bibitem{manning-abba} Brennan Manning. \textit{Abba's Child}.
+  Colorado Springs: NavPress, 1994.
+
+\bibitem{keller-counterfeit} Timothy Keller. \textit{Counterfeit Gods}.
+  New York: Dutton, 2009.
+
+\bibitem{keller-prodigal} Timothy Keller. \textit{The Prodigal God}.
+  New York: Dutton, 2008.
+
+\bibitem{keller-walking} Timothy Keller. \textit{Walking with God
+  Through Pain and Suffering}. New York: Dutton, 2013.
+
+\bibitem{keller-selfforget} Timothy Keller. \textit{The Freedom of
+  Self-Forgetfulness: The Path to True Christian Joy}. Chorley:
+  10Publishing, 2012.
+
+\bibitem{welch-people} Edward T.\ Welch. \textit{When People Are Big
+  and God Is Small}. Phillipsburg, NJ: P\&R, 1997.
+
+\bibitem{powlison-eyes} David Powlison. \textit{Seeing with New Eyes}.
+  Phillipsburg, NJ: P\&R, 2003.
+
+\bibitem{deyoung-glittering} Rebecca Konyndyk DeYoung. \textit{Glittering
+  Vices: A New Look at the Seven Deadly Sins and Their Remedies}.
+  Grand Rapids: Brazos, 2009.
+
+\bibitem{bridges-sins} Jerry Bridges. \textit{Respectable Sins:
+  Confronting the Sins We Tolerate}. Colorado Springs: NavPress, 2007.
+
+\bibitem{voskamp-thousand} Ann Voskamp. \textit{One Thousand Gifts}.
+  Grand Rapids: Zondervan, 2010.
+
+\bibitem{brueggemann-sabbath} Walter Brueggemann. \textit{Sabbath as
+  Resistance: Saying No to the Culture of Now}. Louisville: Westminster
+  John Knox, 2014.
+
+\bibitem{osborn-ocd} Ian Osborn. \textit{Can Christianity Cure
+  Obsessive-Compulsive Disorder? A Psychiatrist Explores the Role of
+  Faith in Treatment}. Grand Rapids: Brazos, 2008.
+
+% --- Psychological and clinical ---
+\bibitem{hewitt-flett-1991} Hewitt, Paul L., and Gordon L.\ Flett.
+  ``Perfectionism in the Self and Social Contexts.'' \textit{Journal
+  of Personality and Social Psychology} 60 (1991): 456--470.
+
+\bibitem{flett-hewitt-book} Flett, Gordon L., and Paul L.\ Hewitt,
+  eds. \textit{Perfectionism: Theory, Research, and Treatment}.
+  Washington, DC: APA, 2002.
+
+\bibitem{frost-1990} Frost, Randy O., Patricia Marten, Cathleen Lahart,
+  and Robin Rosenblate. ``The Dimensions of Perfectionism.''
+  \textit{Cognitive Therapy and Research} 14 (1990): 449--468.
+
+\bibitem{shafran-cooper-fairburn} Shafran, Roz, Zafra Cooper, and
+  Christopher G.\ Fairburn. ``Clinical Perfectionism.''
+  \textit{Behaviour Research and Therapy} 40 (2002): 773--791.
+
+\bibitem{curran-hill} Curran, Thomas, and Andrew P.\ Hill.
+  ``Perfectionism is Increasing Over Time.'' \textit{Psychological
+  Bulletin} 145, no.\ 4 (2019): 410--429.
+
+\bibitem{smith-meta} Smith, Martin M., Simon B.\ Sherry, Samantha
+  Chen, et al. ``The Perniciousness of Perfectionism.''
+  \textit{Journal of Personality} 86 (2018): 522--542.
+
+\bibitem{egan-wade-shafran} Egan, Sarah J., Tracey D.\ Wade, and
+  Roz Shafran. \textit{Cognitive-Behavioral Treatment of
+  Perfectionism}. New York: Guilford, 2014.
+
+\bibitem{stoeber-otto} Stoeber, Joachim, and Kathleen Otto. ``Positive
+  Conceptions of Perfectionism.'' \textit{Personality and Social
+  Psychology Review} 10, no.\ 4 (2006): 295--319.
+
+\bibitem{tracy-robins} Tracy, Jessica L., and Richard W.\ Robins.
+  ``The Psychological Structure of Pride.'' \textit{Journal of
+  Personality and Social Psychology} 92, no.\ 3 (2007): 506--525.
+
+\bibitem{baumeister-self} Baumeister, Roy F., Jennifer D.\ Campbell,
+  Joachim I.\ Krueger, and Kathleen D.\ Vohs. ``Does High Self-Esteem
+  Cause Better Performance...?''  \textit{Psychological Science in the
+  Public Interest} 4, no.\ 1 (2003): 1--44.
+
+\bibitem{neff-2003} Neff, Kristin D. ``Self-Compassion: An Alternative
+  Conceptualization of a Healthy Attitude Toward Oneself.''
+  \textit{Self and Identity} 2, no.\ 2 (2003): 85--101.
+
+\bibitem{neff-2011} Neff, Kristin D. \textit{Self-Compassion: The
+  Proven Power of Being Kind to Yourself}. New York: William Morrow,
+  2011.
+
+\bibitem{brickman-campbell} Brickman, P., and D.\ T.\ Campbell.
+  ``Hedonic Relativism and Planning the Good Society.'' In M.\ H.\
+  Appley (Ed.), \textit{Adaptation-Level Theory} (pp.\ 287--305). New
+  York: Academic Press, 1971.
+
+\bibitem{wilson-gilbert} Wilson, T.\ D., and D.\ T.\ Gilbert.
+  ``Affective Forecasting.'' \textit{Advances in Experimental Social
+  Psychology}, vol.\ 35 (pp.\ 345--411). New York: Academic Press, 2003.
+
+\bibitem{kahneman-tversky} Kahneman, D., and A.\ Tversky. ``Prospect
+  Theory: An Analysis of Decision under Risk.'' \textit{Econometrica}
+  47, no.\ 2 (1979): 263--291.
+
+\bibitem{ellis-1994} Ellis, A. \textit{Reason and Emotion in
+  Psychotherapy} (rev.\ ed.). New York: Birch Lane, 1994.
+
+\bibitem{beck-1976} Beck, A.\ T. \textit{Cognitive Therapy and the
+  Emotional Disorders}. New York: International Universities Press,
+  1976.
+
+\bibitem{burns-feeling} Burns, D.\ D. \textit{Feeling Good: The New
+  Mood Therapy}. New York: William Morrow, 1980.
+
+% --- The three companion papers (self-citation) ---
+\bibitem{long-expectations} Matthew Long. ``Expectations: The Quiet
+  Idolatry of \enquote{Should} --- A Christian Theological Inquiry into
+  Hope, Demand, and the Heart's Distance from God.'' YonedaAI Research
+  Collective, GrokRxiv: 2026.05.expectations, 2026.
+
+\bibitem{long-perfectionism} Matthew Long. ``Perfectionism: The Refusal
+  to Be Saved --- Towards a Theology of Grace Against the Performance
+  Trap.'' YonedaAI Research Collective, GrokRxiv:
+  2026.05.perfectionism, 2026.
+
+\bibitem{long-pride} Matthew Long. ``Pride: The Closed Heart ---
+  Augustine, Lewis, and the Anatomy of the Chief Vice.'' YonedaAI
+  Research Collective, GrokRxiv: 2026.05.pride, 2026.
+
+\end{thebibliography}
+
+\end{document}

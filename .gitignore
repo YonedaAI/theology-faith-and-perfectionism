@@ -1,0 +1,28 @@
+# LaTeX build artifacts (only the canonical PDFs in papers/pdf/ are tracked)
+*.aux
+*.log
+*.toc
+*.out
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Stray probe artifacts at the project root
+/*-probe.*
+
+# macOS / editor noise
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Local env
+.env
+.env.local
+
+# The website has its own .gitignore for node_modules / .next / out

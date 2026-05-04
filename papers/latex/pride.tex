@@ -1,0 +1,1475 @@
+\documentclass[11pt]{article}
+
+\usepackage[LGR,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[main=english,polytonicgreek]{babel}
+\usepackage[a4paper,margin=1in,marginparwidth=1.05in,marginparsep=0.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{csquotes}
+\usepackage{newunicodechar}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{everypage}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+% --- Unicode Greek + transliteration support ------------------------------
+% Use babel's polutonikogreek for the actual Greek setting so polytonic
+% accents are typeset correctly. The \textgreek{...} wrapper switches to
+% the polytoniko-greek language for its argument and is reset on close.
+\renewcommand{\textgreek}[1]{\foreignlanguage{polytonicgreek}{#1}}
+% --- Fallbacks: redefine problematic Unicode characters to safe Latin ----
+% pdfLaTeX cannot render Hebrew or some specialized transliteration glyphs.
+% We map these Unicode codepoints to safe Latin/transliteration substitutes
+% so the source can carry the Hebrew etymology in the comments while the
+% rendered PDF uses scholarly transliteration.
+
+% Hebrew glyphs -> empty (we use transliteration in surrounding text)
+\DeclareUnicodeCharacter{05D0}{}    % alef
+\DeclareUnicodeCharacter{05D1}{}    % bet
+\DeclareUnicodeCharacter{05D2}{}    % gimel
+\DeclareUnicodeCharacter{05D3}{}    % dalet
+\DeclareUnicodeCharacter{05D4}{}    % heh
+\DeclareUnicodeCharacter{05D5}{}    % vav
+\DeclareUnicodeCharacter{05D6}{}    % zayin
+\DeclareUnicodeCharacter{05D7}{}    % chet
+\DeclareUnicodeCharacter{05D8}{}    % tet
+\DeclareUnicodeCharacter{05D9}{}    % yod
+\DeclareUnicodeCharacter{05DA}{}    % final kaf
+\DeclareUnicodeCharacter{05DB}{}    % kaf
+\DeclareUnicodeCharacter{05DC}{}    % lamed
+\DeclareUnicodeCharacter{05DD}{}    % final mem
+\DeclareUnicodeCharacter{05DE}{}    % mem
+\DeclareUnicodeCharacter{05DF}{}    % final nun
+\DeclareUnicodeCharacter{05E0}{}    % nun
+\DeclareUnicodeCharacter{05E1}{}    % samech
+\DeclareUnicodeCharacter{05E2}{}    % ayin
+\DeclareUnicodeCharacter{05E3}{}    % final pe
+\DeclareUnicodeCharacter{05E4}{}    % pe
+\DeclareUnicodeCharacter{05E5}{}    % final tsadi
+\DeclareUnicodeCharacter{05E6}{}    % tsadi
+\DeclareUnicodeCharacter{05E7}{}    % qof
+\DeclareUnicodeCharacter{05E8}{}    % resh
+\DeclareUnicodeCharacter{05E9}{}    % shin
+\DeclareUnicodeCharacter{05EA}{}    % tav
+\DeclareUnicodeCharacter{05B0}{}    % sheva
+\DeclareUnicodeCharacter{05B1}{}    % hataf segol
+\DeclareUnicodeCharacter{05B2}{}    % hataf patah
+\DeclareUnicodeCharacter{05B3}{}    % hataf qamats
+\DeclareUnicodeCharacter{05B4}{}    % hiriq
+\DeclareUnicodeCharacter{05B5}{}    % tsere
+\DeclareUnicodeCharacter{05B6}{}    % segol
+\DeclareUnicodeCharacter{05B7}{}    % patah
+\DeclareUnicodeCharacter{05B8}{}    % qamats
+\DeclareUnicodeCharacter{05B9}{}    % holam
+\DeclareUnicodeCharacter{05BA}{}    % holam haser
+\DeclareUnicodeCharacter{05BB}{}    % qubuts
+\DeclareUnicodeCharacter{05BC}{}    % dagesh
+\DeclareUnicodeCharacter{05BD}{}    % meteg
+\DeclareUnicodeCharacter{05BE}{}    % maqaf
+\DeclareUnicodeCharacter{05BF}{}    % rafe
+
+% Transliteration glyphs we use
+\DeclareUnicodeCharacter{02BE}{\textquoteright}   % ʾ -> right single quote
+\DeclareUnicodeCharacter{02BF}{\textquoteleft}    % ʿ -> left single quote
+\DeclareUnicodeCharacter{1E6F}{\b{t}}             % ṯ
+\DeclareUnicodeCharacter{1E07}{\b{b}}             % ḇ
+\DeclareUnicodeCharacter{1E25}{\d{h}}             % ḥ
+\DeclareUnicodeCharacter{1E63}{\d{s}}             % ṣ
+\DeclareUnicodeCharacter{1E6D}{\d{t}}             % ṭ
+
+% Theology-flavored theorem-like environments
+\newtheoremstyle{theology}{0.7em}{0.7em}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\theoremstyle{theology}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{theocitation}{Citation}
+\newtheorem*{remark}{Remark}
+
+% GrokRxiv sidebar (Stage 5)
+\newcommand{\grokrxivsidebar}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west, xshift=0.18in, yshift=-0.7in,
+          text width=0.85in, font=\scriptsize\sffamily,
+          align=left, text=black!70] at (current page.north west) {%
+      \textbf{GrokRxiv}\\[1pt]
+      \textcolor{black!50}{\rule{0.85in}{0.4pt}}\\[2pt]
+      \textbf{DOI}\\ 2026.05.pride\\[2pt]
+      \textbf{Category}\\ theology.\\systematic\\[2pt]
+      \textbf{Date}\\ 2026-05-03\\[2pt]
+      \textbf{Author}\\ Matthew Long\\[2pt]
+      \textbf{Affiliation}\\ YonedaAI\\[2pt]
+      \textbf{License}\\ CC BY 4.0
+    };
+  \end{tikzpicture}%
+}
+\AddEverypageHook{\ifnum\value{page}=1\grokrxivsidebar\fi}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\itshape}{\thesubsection}{0.6em}{}
+
+\title{\textbf{Pride: The Closed Heart}\\[0.3em]
+\large Augustine, Lewis, and the Anatomy of the Chief Vice}
+\author{Matthew Long\\
+\small The YonedaAI Collaboration, YonedaAI Research Collective\\
+\small Chicago, IL\\
+\small \texttt{matthew@yonedaai.com} $\cdot$ \url{https://yonedaai.com}}
+\date{May 3, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent
+This paper offers a systematic theological account of pride (\emph{superbia},
+\textgreek{ὑπερηφανία}) as the chief and architectonic vice of the Christian moral
+imagination. We trace the lexical contours of pride across Hebrew, Greek, and Latin
+(\emph{gāʾôn}, \emph{hyperēphania}, \emph{kenodoxia}, \emph{superbia},
+\emph{alazoneia}); read the canonical narratives in which pride is exposed (Babel,
+Babylon, Tyre, Daniel 4) and contradicted (Magnificat, Pharisee and tax collector,
+the kenosis hymn of Phil 2); develop the patristic synthesis of Augustine, Cassian,
+Evagrius, and Gregory the Great; refine that synthesis through Aquinas's
+treatment in \emph{Summa} II--II q.~162 and Bernard of Clairvaux's twelve degrees
+of pride and humility; and trace its reception through the Reformation
+(Luther's \emph{theologia crucis}, Calvin on self-knowledge) into modernity
+(Pascal, Kierkegaard, Niebuhr, Lewis, Bonhoeffer, Stott, Keller). We then
+distinguish authentic from hubristic pride (Tracy and Robins) and engage the
+self-esteem critique (Baumeister) and self-compassion research (Neff). Our
+central thesis is that pride is the structural refusal of dependence on God, that
+it is the parent vice of the entitlement-engine that produces demand-expectations,
+and that its most religious form --- spiritual pride --- is the perfectionist's
+sin. We close with pastoral remedies: confession, gratitude, kenotic friendship,
+sabbath, and the slow descent into joy that Christian humility names.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords.} pride, \emph{superbia}, humility, Augustine, Aquinas,
+Bernard of Clairvaux, Lewis, Niebuhr, kenosis, vainglory, perfectionism,
+narcissism, self-compassion.
+
+\medskip
+\hrule
+\medskip
+
+\section{Introduction: The Chief Vice}
+
+The Christian tradition is not unanimous on much. It is unanimous on this: that
+pride is the first sin, the worst sin, and the sin that hides best inside other
+virtues. \emph{Initium omnis peccati superbia est} --- ``the beginning of all sin
+is pride'' --- writes the son of Sirach (Sir 10:13), and Augustine adopts the line
+as a kind of refrain across the \emph{De Civitate Dei}.\footnote{Augustine,
+\emph{De Civitate Dei} XII.6; XIV.11 (where the seed of the doctrine is first
+expounded with reference to the angelic and human falls); XIV.13. The Latin runs
+throughout the Western moral tradition; cf.\ Aquinas, \emph{Summa} II--II q.~162 a.~7.} Aquinas builds
+upon it; Bernard composes a small treatise on it; Luther reads the entire
+human predicament through it; Pascal calls it \emph{le moi haïssable}; Kierkegaard
+locates it in despair; Niebuhr classifies its varieties; Lewis names it ``The
+Great Sin''; Bonhoeffer says it makes community impossible; Keller says it makes
+joy impossible; modern psychology of personality finds, perhaps surprisingly, that
+the most virulent narcissism uses humility as its public face.
+
+A paper on pride therefore cannot be merely descriptive. To describe pride is to
+risk practicing it, since pride hides especially well inside the description of
+itself. This is the reason that classical treatments of pride --- Augustine,
+Cassian, Bernard, Lewis --- regularly turn from analysis to confession.
+The form of the discourse must match its content: pride is undone not by being
+known but by being repented of. We will accordingly write a paper that aims at
+description and at conviction, with the understanding that the latter is more
+important than the former.
+
+The argument has four moments. First, we offer a lexical and biblical anatomy of
+pride. Second, we trace the patristic and scholastic synthesis. Third, we follow
+the Reformation and modern reception. Fourth, we develop our distinctive thesis:
+that pride is the structural refusal of dependence on God; that this refusal
+generates the entire \emph{economy} of demand-expectations; and that
+perfectionism --- so often pursued as a refuge from pride --- is in fact pride's
+most pious disguise.
+
+\section{Lexical Foundations}
+
+\subsection{Hebrew \emph{gāʾôn} and its cognates}
+
+The Hebrew Bible names pride with a small constellation of words.
+\emph{Gāʾôn} and the related \emph{gēʾeh},
+\emph{gaʾăwâ}, \emph{gēʾûṯ}, all from the root \emph{gāʾâ} (``to rise, swell, be
+exalted''), describe a rising or swelling that may be either positive (the
+``majesty'' of God: Exod 15:7; Isa 24:14) or pejorative (the haughty heart:
+Prov 16:18; Isa 13:11). The same root carries glory \emph{and} arrogance, and
+the moral question is always: \emph{whose} rising is this? The rising of Yahweh
+is righteous; the rising of the human heart that wishes to occupy his place is
+the disease.
+
+A second cluster gathers around \emph{rûm} (``to be high'') --- the
+``high looks'' (Ps 18:27) and ``high heart'' (Deut 8:14) of the proud. A third,
+\emph{zîd}, names the presumptuous, deliberate, defiant transgressor (Exod
+21:14; Ps 19:13). A fourth, \emph{gāḇah} (``to be exalted''), recurs in the
+prophetic indictment of Tyre (Ezek 28:2, 5, 17) and Babylon (Jer 50:31--32). The
+Old Testament thus possesses a rich vocabulary for the various \emph{altitudes}
+of the proud heart, and for the corresponding \emph{abasements} that Yahweh
+visits upon them.
+
+\subsection{Greek \emph{hyperēphania} and \emph{kenodoxia}}
+
+The Septuagint and the New Testament render this material chiefly through
+two terms: \textgreek{ὑπερηφανία} (\emph{hyperēphania}, ``arrogance,'' literally
+``shining-over'') and \textgreek{ἀλαζονεία} (\emph{alazoneia}, ``boasting,
+braggadocio''). \emph{Hyperēphania} is the deeper, structural condition;
+\emph{alazoneia} the loud surface display. Both occur in the New Testament
+vice catalogues (Mark 7:22; Rom 1:30; 2 Tim 3:2; 1 John 2:16), and both are
+named as that which God resists (\textgreek{ὑπερηφάνοις ἀντιτάσσεται}, Jas 4:6;
+1 Pet 5:5, both citing Prov 3:34 LXX).
+
+The patristic tradition adds a third word: \textgreek{κενοδοξία}
+(\emph{kenodoxia}, ``empty glory,'' \emph{vainglory}), the appetite for the
+\emph{appearance} of excellence. In Evagrius Ponticus and John Cassian's lists
+of the eight \emph{logismoi} (afflictive thoughts), \emph{kenodoxia} and
+\textgreek{ὑπερηφανία} are distinguished: vainglory is the hunger for human
+applause; pride is the conviction that one is, in fact, the source of one's own
+excellence.\footnote{Evagrius, \emph{Praktikos} 13--14; John Cassian,
+\emph{Institutes} XI--XII; \emph{Conferences} 5.} A monk may overcome vainglory
+(``I no longer care what they think'') only to find that he has fallen deeper
+into pride (``I no longer need them''). This pastoral observation will recur
+throughout the tradition.
+
+\subsection{Latin \emph{superbia}}
+
+Latin \emph{superbia} (from \emph{super}, ``above,'' and the participial root
+\emph{-bus}, cognate with \emph{esse}) literally names the condition of
+\emph{being-above}: standing higher than one ought. Cicero already uses it as a
+political vice; Augustine fixes it as the theological-anthropological one. The
+Augustinian definition that will dominate the West runs: \emph{superbia est
+amor propriae excellentiae} --- ``pride is the love of one's own
+excellence.''\footnote{The formula is a scholastic crystallization of a
+recurrent Augustinian theme rather than a single quotable sentence: cf.\
+\emph{De Genesi ad litteram} XI.14 (on the angelic and human falls as proceeding
+from the will's preference for its own excellence over God's), \emph{De
+Civitate Dei} XIV.13, and \emph{De Trinitate} XII.9.~9--14. Aquinas gathers the
+theme into the technical formula at \emph{Summa} II--II q.~162 a.~1, naming
+Augustine as his source.}
+
+\begin{definition}[Pride, theological sense]\label{def:pride}
+\emph{Pride} (Lat.\ \emph{superbia}; Gk.\ \textgreek{ὑπερηφανία}) is the
+disordered love of one's own excellence by which one occupies, or attempts to
+occupy, the place that belongs to God; the structural refusal of dependence
+upon God; the \emph{aversio a Deo} and \emph{conversio ad se} of the will.
+\end{definition}
+
+\begin{definition}[Vainglory]\label{def:vainglory}
+\emph{Vainglory} (\textgreek{κενοδοξία}, \emph{vana gloria}) is the appetite
+for the appearance of excellence in the eyes of others; pride's outer ring,
+distinguishable from but rooted in pride proper.
+\end{definition}
+
+\begin{definition}[Hubris]\label{def:hubris}
+\emph{Hubris} (\textgreek{ὕβρις}) is the Greek tragic-ethical term for an
+overreaching that injures others and offends the gods; not strictly identical
+to \emph{superbia} (it is more behavioral, less interior), but a frequent
+proximate cause of \emph{superbia}'s downfall narrative.
+\end{definition}
+
+\section{Old Testament: The Architecture of Boast}
+
+\subsection{Babel (Genesis 11)}
+
+\begin{quote}\small
+\emph{Go to, let us build us a city and a tower, whose top may reach unto heaven;
+and let us make us a name, lest we be scattered abroad upon the face of the
+whole earth.} (Gen 11:4, KJV)
+\end{quote}
+
+Babel is the archetypal corporate pride-narrative. Three features deserve note.
+First, the project is monumental --- ``a tower whose top may reach unto heaven''
+--- and the verticality is theological: it is the storming of God's own
+altitude. Second, the project is self-naming: ``let us make us a name.'' To
+name is to define and to claim sovereignty over; the prerogative belongs to
+God (Gen 1; cf.\ Rev 2:17, 3:12). Third, the project is anti-scattering: ``lest
+we be scattered.'' The divine command had been to fill the earth (Gen 1:28;
+9:1); Babel proposes a counter-command of consolidation, of mass and mass
+visibility. The judgment fits the crime: the people are scattered after all,
+and the unity sought through self-elevation collapses into a confusion of
+tongues. The reversal at Pentecost (Acts 2:1--13) is exact: the Spirit gathers
+not by self-naming but by the proclamation of God's name, and not by tower-top
+ascent but by descent (Acts 2:33).
+
+\subsection{Babylon and the ``I will'' passages (Isaiah 14)}
+
+\begin{quote}\small
+\emph{How art thou fallen from heaven, O Lucifer, son of the morning! \dots\
+For thou hast said in thine heart, I will ascend into heaven, I will exalt
+my throne above the stars of God: I will sit also upon the mount of the
+congregation, in the sides of the north: I will ascend above the heights of
+the clouds; I will be like the most High.} (Isa 14:12--14, KJV)
+\end{quote}
+
+Five ``I wills'' in three verses. The taunt is addressed to the king of Babylon,
+but the Christian tradition (especially Augustine and Gregory the Great)
+hears in it also the figural fall of Lucifer. What is at issue in either reading
+is the grammar: the proud heart speaks in first-person futures of ascent. By
+contrast, the proper Christian grammar of futurity is, ``If the Lord wills,
+we shall live, and do this, or that'' (Jas 4:15). The substitution of the
+human \emph{I will} for the divine \emph{Dei voluntate} is the formal structure
+of pride.
+
+\subsection{Tyre (Ezekiel 28)}
+
+\begin{quote}\small
+\emph{Thine heart was lifted up because of thy beauty, thou hast corrupted thy
+wisdom by reason of thy brightness.} (Ezek 28:17a, KJV)
+\end{quote}
+
+Ezekiel's lament for the prince of Tyre extends the pattern. Tyre is rich,
+wise, beautiful: the catalogue is genuinely admiring (Ezek 28:12--15). The
+problem is not that Tyre lacks excellence; it is that Tyre believes itself to
+\emph{be} the source of its excellence: ``I am a God, I sit in the seat of
+God'' (28:2). The corruption of wisdom \emph{by reason of brightness} is
+diagnostic: pride is the misuse of a real glory.
+
+\subsection{Daniel 4: Nebuchadnezzar's lesson}
+
+\begin{quote}\small
+\emph{Is not this great Babylon, that I have built for the house of the kingdom
+by the might of my power, and for the honour of my majesty?} (Dan 4:30, KJV)
+\end{quote}
+
+Nebuchadnezzar's boast is rebuked by an immediate visitation. He is driven from
+men, eats grass like an ox, and his hair grows like eagles' feathers and his
+nails like birds' claws (4:33). The pedagogy of pride is animalization: pride,
+which had wished to be God, is reduced to subhumanity. Restoration comes when
+Nebuchadnezzar lifts his eyes ``unto heaven'' (4:34) and acknowledges that
+``those that walk in pride [the Lord] is able to abase'' (4:37). The text
+inscribes within itself the homiletic conclusion: \emph{abasement is the
+pedagogy of altitude}.
+
+\subsection{Anticipations of the Magnificat}
+
+The Old Testament's preferred contrast is not pride versus humility in the
+abstract, but \emph{the proud who are scattered} versus \emph{the lowly whom
+God lifts up}. Hannah's song (1 Sam 2:1--10), the songs of the Psalter (Ps
+113:5--9; Ps 138:6), the prophetic indictments (Isa 2:11--17; Mal 4:1) all set
+up the great inversion: ``the loftiness of man shall be bowed down, and the
+haughtiness of men shall be made low: and the LORD alone shall be exalted
+in that day'' (Isa 2:11). The New Testament will gather these threads in the
+Magnificat (Luke 1:46--55).
+
+\section{New Testament: The Word Against Pride}
+
+\subsection{The Magnificat (Luke 1:46--55)}
+
+\begin{quote}\small
+\emph{He hath shewed strength with his arm; he hath scattered the proud
+(\textgreek{ὑπερηφάνους}) in the imagination of their hearts. He hath put down
+the mighty from their seats, and exalted them of low degree.} (Luke 1:51--52, KJV)
+\end{quote}
+
+Mary's song is the fulcrum of the New Testament's grammar of pride. The
+\textgreek{ὑπερηφάνους} are scattered \emph{in the imagination of their hearts}
+(\textgreek{διανοίᾳ καρδίας αὐτῶν}): the locus of pride is the imagination, the
+internal narrative the proud heart tells itself. The reversal --- mighty cast
+down, lowly raised --- is not yet political revolution; it is theological
+\emph{verdict}. Heaven's verdict on the proud is already final, even when the
+empire's verdict is not.
+
+\subsection{The Pharisee and the Tax Collector (Luke 18:9--14)}
+
+\begin{quote}\small
+\emph{The Pharisee stood and prayed thus with himself
+(\textgreek{πρὸς ἑαυτὸν}), God, I thank thee, that I am not as other men are,
+extortioners, unjust, adulterers, or even as this publican. \dots\ And the
+publican, standing afar off, would not lift up so much as his eyes unto heaven,
+but smote upon his breast, saying, God be merciful to me a sinner. I tell you,
+this man went down to his house justified rather than the other.} (Luke
+18:11--14, KJV)
+\end{quote}
+
+The text turns on a preposition. The Pharisee prays \textgreek{πρὸς ἑαυτὸν} ---
+\emph{to himself}, a phrase that, however it is rendered into English (whether
+``to himself,'' ``with himself,'' or ``concerning himself''), captures the
+closed loop of self-congratulation. The Pharisee's prayer never leaves the
+loop of his self-comparison; it does not \emph{reach} God because it never
+\emph{leaves} the self. He gives thanks, but
+the thanksgiving is a self-congratulation; he names sins, but only as
+characteristics of others. The tax collector's prayer is shorter and shorter
+of any object but God: ``God be merciful to me a sinner.'' He is justified
+not because his life is better but because his prayer has an addressee outside
+himself.
+
+\subsection{The Seven Woes (Matthew 23)}
+
+Matthew 23 is a sustained anatomy of religious pride: the Pharisees ``bind
+heavy burdens \dots\ and lay them on men's shoulders'' (v.~4); ``all their
+works they do for to be seen of men: they make broad their phylacteries, and
+enlarge the borders of their garments'' (v.~5); they love ``the uppermost rooms
+at feasts, and the chief seats in the synagogues, and greetings in the markets,
+and to be called of men, Rabbi, Rabbi'' (vv.~6--7). The cumulative portrait is
+of a piety so rich that it has eaten the soul of the pious. ``Woe unto you
+\dots\ for ye are like unto whited sepulchres, which indeed appear beautiful
+outward, but are within full of dead men's bones'' (v.~27).
+
+\subsection{The Kenosis Hymn (Philippians 2:5--11)}
+
+\begin{quote}\small
+\emph{Let this mind be in you, which was also in Christ Jesus: who, being in
+the form of God, thought it not robbery to be equal with God: but made himself
+of no reputation (\textgreek{ἑαυτὸν ἐκένωσεν}), and took upon him the form of
+a servant, and was made in the likeness of men: and being found in fashion as
+a man, he humbled himself, and became obedient unto death, even the death of
+the cross.} (Phil 2:5--8, KJV)
+\end{quote}
+
+The hymn is the antithesis of the ``I will'' grammar of Isaiah 14. There the
+created will reaches upward; here the divine Word descends. The verb
+\textgreek{ἐκένωσεν} (``emptied himself'') gives us \emph{kenosis}, the
+theological term for the structure of incarnational humility. Kenosis is not
+the abandonment of divinity but the divine prerogative of \emph{not clinging}:
+``thought it not \emph{harpagmon}'' (\textgreek{ἁρπαγμόν}, ``a thing to be
+seized''). Pride, by contrast, is exactly the structure of grasping. We will
+return to kenosis as the constitutive Christian counter-form to pride.
+
+\subsection{James 4 and 1 Peter 5}
+
+\begin{quote}\small
+\emph{God resisteth the proud, but giveth grace unto the humble. Submit
+yourselves therefore to God. \dots\ Humble yourselves in the sight of the Lord,
+and he shall lift you up.} (Jas 4:6--7, 10, KJV)
+\end{quote}
+
+\begin{quote}\small
+\emph{All of you be subject one to another, and be clothed with humility: for
+God resisteth the proud, and giveth grace to the humble. Humble yourselves
+therefore under the mighty hand of God, that he may exalt you in due time.}
+(1 Pet 5:5--6, KJV)
+\end{quote}
+
+Both texts cite Proverbs 3:34 LXX: \textgreek{ὁ θεὸς ὑπερηφάνοις ἀντιτάσσεται,
+ταπεινοῖς δὲ δίδωσιν χάριν}. The verb \textgreek{ἀντιτάσσεται} is military:
+``arrays himself in battle order against.'' This is not the soft moral
+distaste of an offended deity; it is active opposition. The corollary is
+chilling and consoling at once: pride is the only condition that places one
+under God's combat-stance, and humility is the only condition that opens the
+channel of grace. Hence Augustine's pastoral conclusion: \emph{noli
+superbire}, do not be proud --- not as a moral exhortation among others but
+as the gateway to every other virtue.
+
+\section{The Patristic Synthesis}
+
+\subsection{Augustine: \emph{aversio Dei} and \emph{conversio ad se}}
+
+Augustine is the architect of the Western doctrine of pride. Three loci
+deserve special attention.
+
+\paragraph{\emph{De Civitate Dei} XIV.13.} Augustine's most precise definition:
+
+\begin{theocitation}\label{cit:augustine-civdei}
+\emph{Quid est autem superbia nisi perversae celsitudinis appetitus? Perversa
+enim est celsitudo, deserto eo, cui debet animus inhaerere, principio, sibi
+quodammodo fieri atque esse principium.} ``What is pride but the appetite for
+a perverse exaltation? For it is a perverse exaltation when, deserting that
+to which the soul ought to cleave as its principle, it makes itself, in some
+way, its own principle.''
+(\emph{De Civitate Dei} XIV.13)
+\end{theocitation}
+
+Pride is the ontological short-circuit by which the creature attempts to be
+its own principle. The Augustinian point is not moralistic but metaphysical:
+the creature has its being from God; pride is the willed denial of this; and
+the willed denial of one's own creatureliness is structurally suicidal,
+because the creature so detached has detached itself from being. \emph{Initium
+omnis peccati superbia}: every other sin is a derivative malformation of love;
+pride is the original misalignment.
+
+\paragraph{The two cities (\emph{De Civitate Dei} XIV.28).}
+
+\begin{theocitation}\label{cit:augustine-twocities}
+\emph{Fecerunt itaque civitates duas amores duo, terrenam scilicet amor sui
+usque ad contemptum Dei, caelestem vero amor Dei usque ad contemptum sui.}
+``Two loves have made two cities: the love of self to the contempt of God,
+the earthly; the love of God to the contempt of self, the heavenly.''
+(\emph{De Civitate Dei} XIV.28)
+\end{theocitation}
+
+The polarity \emph{amor sui / amor Dei} organizes Augustine's entire reading
+of history. ``Contempt'' here is not despising but \emph{relativizing}: in the
+city of God, the self is held loosely, because something better holds it; in
+the earthly city, God is held loosely, because the self holds itself. It is
+crucial, given modern therapeutic sensibilities, to insist that Augustine's
+\emph{contemptus sui} is not self-hatred. Self-hatred is, as we shall see in
+Kierkegaard, simply pride in another phase: the proud heart so disappointed
+with itself that it has merely transferred the location of self-obsession from
+admiration to disgust. Augustinian \emph{contemptus} is the joy-filled
+displacement of the self from the center of its own universe --- the same
+movement Lewis will call ``self-forgetfulness'' and Keller will call ``the
+freedom of self-forgetfulness.'' The two cities are not visibly distinct; they
+coexist in every parish, every family, every heart. Pride is the formal
+principle of one; humility, of the other.
+
+\paragraph{\emph{Confessions} X.}
+
+The tenth book of the \emph{Confessions} performs in real time the discovery
+that pride hides inside the very renunciation of pride. Augustine, examining
+the temptations he has actually overcome, discovers that the most subtle
+remains: the pleasure of being praised, and worse, the pleasure of being
+\emph{aware} of his progress against the pleasure of being praised. As he
+puts it directly in Chadwick's translation: ``The human race is so proud that
+it would be more conscious of victory if it could be praised by people not
+yet conquered.''\footnote{Augustine, \emph{Confessions} X.36.59, trans.\
+Henry Chadwick (Oxford: Oxford University Press, 1991), 209. The wider passage
+(X.36--38) catalogues the layered temptations of vainglory and the recursion
+by which praise of oneself for renouncing praise becomes a new occasion for
+pride.} Augustine's prayer becomes the Christian template: the pursuit of
+humility is itself dogged by the temptation of self-congratulation, and only
+continuous referral of every good back to its source can break the recursion.
+
+\subsection{Cassian and Evagrius: the eight \emph{logismoi}}
+
+In the desert tradition, pride is one of the eight afflictive thoughts
+(\textgreek{λογισμοί}) catalogued by Evagrius Ponticus and transmitted to the
+West by John Cassian.\footnote{Evagrius, \emph{Praktikos} 6, with extended
+treatment in chapters 13--14; Cassian, \emph{Institutes} V--XII;
+\emph{Conferences} 5.} The order is significant: gluttony, fornication,
+avarice, anger, sadness, acedia, vainglory, pride. Vainglory and pride are
+distinct, but they share a root: both relate the self to its own excellence.
+Cassian's pastoral note is permanent: vainglory and pride are the last sins
+to leave the monk. The further the soul advances, the more spiritualized the
+form of pride becomes.
+
+Cassian's distinction between \emph{vainglory} and \emph{pride} deserves
+emphasis. Vainglory is comparative and external: it wants to be seen as
+excellent. Pride is internal and absolute: it does not need to be seen,
+because it is convinced. A vain person fears being thought a fool; a proud
+person knows he is not. Vainglory can be disciplined by attention to others;
+pride cannot, because pride has already declared the audience irrelevant.
+
+\subsection{Gregory the Great and the seven deadly sins}
+
+Gregory inherits the eight-fold list and refines it. In \emph{Moralia in Job}
+XXXI.45.87--90 he gives the canonical Western formula: pride is the
+\emph{queen} (\emph{regina}) of the vices, distinguished from her seven
+captains (vainglory, envy, anger, sadness, avarice, gluttony, lust).\footnote{
+The number seven for the daughters of pride is achieved by combining sloth
+and sadness (\emph{tristitia/acedia}) and treating pride itself as the root,
+not a coordinate vice.} Pride does not appear among the seven because pride
+\emph{is} the soil; the seven are what grows from her. Gregory's hierarchy
+is not arithmetic but metaphysical: pride is the formal principle that
+informs the others.
+
+This Gregorian schema dominates Western moral theology for the next thousand
+years; it shapes Dante's \emph{Purgatorio} (where pride is the lowest, broadest,
+slowest terrace), Chaucer's \emph{Parson's Tale}, and the medieval confessional
+manuals. Its pastoral importance is the priority it gives to pride: confess
+the daughter and you have only weeded the leaf; confess the mother and you
+have begun to dig the root.
+
+The patristic legacy, taken as a whole, fixes the formal principle on which
+this paper's later constructive thesis will rest. Augustine's \emph{amor sui}
+is precisely the structural condition we will identify as the engine of
+demand-expectation: a will that has refused dependence must author its own
+life, and authoring is the daily output of such a will. The architecture of
+\emph{superbia} mapped by Augustine, Cassian, and Gregory is the architecture
+of the \emph{authorial self} that will reappear, dressed in modern clothing,
+when we treat perfectionism in Section~\ref{sec:pride-root}.
+
+\section{Scholastic Refinement}
+
+\subsection{Aquinas, \emph{Summa} II--II q.~162}
+
+Aquinas's question on pride is a model of scholastic precision. He treats
+seven articles, of which we summarize four.
+
+\paragraph{Article 1: Is pride a sin?} It is, because it is ``an inordinate
+desire of one's own excellence'' (\emph{inordinatus appetitus propriae
+excellentiae}). The qualifier ``inordinate'' is important: not all desire for
+one's own excellence is sin. To love what God has made well, including oneself,
+is not pride; pride is the willing of one's excellence \emph{against} or
+\emph{above} the order God has set.
+
+\paragraph{Article 2: Is pride a special sin?} It is, in two senses. As
+\emph{generalis} it is the formal cause of every sin (every sin involves a
+disordered preference for one's own will). As \emph{specialis} it has its own
+proper matter --- one's own excellence --- and stands among the vices as a
+distinct species, opposed to the virtue of humility.
+
+\paragraph{Article 5: Is pride the most grievous of sins?} It is the most
+grievous in its formal structure, because it directly opposes the love of God
+that orders all the virtues. Other sins turn from God by loving a creature
+inordinately; pride turns from God by elevating the self to the place of God.
+``It is more grievous to refuse the giver than to misuse the gift.''
+
+\paragraph{Article 7: Is pride the first of all sins?} Aquinas distinguishes:
+in the order of nature, no; in the order of intention, yes. Every sin presupposes
+a preceding pride, by which the self has already preferred itself to God's
+order; hence Sirach 10:13.
+
+The pastoral upshot of Aquinas's analysis is the precision of the diagnosis.
+Pride is not bombast, swagger, or boasting (those are vainglory's outer ring);
+pride is a specific structural condition of the will. The will is proud when
+it places its own excellence above the order God has set; it can do so quietly,
+even apologetically, even \emph{piously}.
+
+\subsection{Bernard of Clairvaux: twelve degrees}
+
+Bernard's \emph{De gradibus humilitatis et superbiae} (1121) maps both vice
+and virtue as twelve-step ladders. Pride descends; humility ascends. The
+descent of pride proceeds through:
+
+\begin{enumerate}[leftmargin=2.2em,topsep=0.2em,itemsep=0pt]
+\item \emph{Curiositas} --- curiosity (looking around at others to gauge one's
+  own standing).
+\item \emph{Levitas animi} --- light-mindedness (oscillation between
+  self-elation and self-deprecation).
+\item \emph{Inepta laetitia} --- foolish mirth (laughter detached from
+  reality).
+\item \emph{Iactantia} --- boasting.
+\item \emph{Singularitas} --- singularity (showing off one's distinctive
+  practices).
+\item \emph{Arrogantia} --- conceit (believing oneself genuinely superior).
+\item \emph{Praesumptio} --- presumption (acting as if one's superiority gives
+  one rights one does not have).
+\item \emph{Defensio peccatorum} --- defense of sins.
+\item \emph{Simulata confessio} --- hypocritical confession.
+\item \emph{Rebellio} --- rebellion.
+\item \emph{Libertas peccandi} --- freedom in sinning.
+\item \emph{Consuetudo peccandi} --- the habit of sinning, eventuating in
+  apostasy.
+\end{enumerate}
+
+The ladder begins, strikingly, with \emph{curiosity}. Pride does not begin
+with boasting but with the wandering eye: the comparative glance that takes
+others as one's metric. ``Where the eye is, the heart soon follows; and where
+the heart is, the foot.'' Bernard's psychology is acute: the proud life
+begins not with declaring oneself God but with gathering data on the
+neighborhood.
+
+It is important to note that the \emph{curiositas} Bernard condemns is not
+identical to all desire for knowledge. Augustine and Aquinas both distinguish
+\emph{curiositas} (a vicious, restless, undisciplined hunger for knowing,
+typically driven by comparison or by the desire to be seen as knowing) from
+\emph{studiositas} (the rightly ordered desire for truth, ordered toward
+the love of God and neighbor). Aquinas treats the distinction at \emph{Summa}
+II--II q.~166--167. Bernard is condemning the diagnostic glance --- ``how am
+I doing relative to him?'' --- not the legitimate Christian study of nature,
+Scripture, or the soul. The line falls along the axis of \emph{ordering}:
+\emph{studiositas} orders knowledge to its end in God; \emph{curiositas}
+orders it to its end in the self.
+
+The mirror ladder of humility ascends, in Bernard's account, through fear of
+the Lord, sorrow for sin, obedience, patience under wrong, public confession,
+acceptance of low office, contentment with the meanest things, communal
+discipline, silence, restraint of laughter, sobriety of speech, and
+finally the bodily and constant remembrance of one's own creaturehood. The
+twelfth degree is not an act but a habituated posture: \emph{humilitas
+cordis et corporis}, the humility of heart and body together. Bernard's
+contribution is to show that humility is not a momentary act of
+self-denigration but a slow, integrated retraining of the whole person, in
+which the body itself participates.
+
+\section{Reformation: \emph{Theologia Crucis} and Self-Knowledge}
+
+\subsection{Luther: theologian of the cross versus theologian of glory}
+
+In the \emph{Heidelberg Disputation} of 1518 (theses 19--22), Luther draws a
+distinction that becomes one of the most pastorally fruitful in Protestant
+theology.
+
+\begin{theocitation}\label{cit:luther-cross}
+\emph{Non ille digne theologus dicitur, qui invisibilia Dei per ea, quae facta
+sunt, intellecta conspicit \dots\ sed qui visibilia et posteriora Dei per
+passiones et crucem conspecta intelligit.} ``He is not rightly called a
+theologian who looks upon the invisible things of God as understood through
+those things which have been made\ldots\ but rather he who beholds what is
+visible of God, the back-parts of God, through suffering and the cross.''
+(Heidelberg Disputation, thesis 20)
+\end{theocitation}
+
+The \emph{theologus gloriae}, theologian of glory, looks for God in obvious
+places: in success, power, beauty, intellectual mastery. He calls the strong
+strong and the weak weak. The \emph{theologus crucis}, theologian of the cross,
+finds God where God has actually placed himself: in weakness, suffering, the
+cross. He calls the thing what it is.
+
+Pride, in Luther's analysis, is the engine of the theology of glory. Pride
+wants God to confirm the self's preferred narrative; the theology of glory
+\emph{is} that confirmation, dressed up in robes of piety. The theology of the
+cross, by contrast, kills the self's narrative by confronting it with the
+narrative God has actually authored: that the Son of God comes not as a
+conqueror but as a crucified Jew. \emph{Crux probat omnia}: the cross tests
+everything. Whatever cannot survive the cross --- including our preferred
+self-image --- is not, finally, of God.
+
+\subsection{Calvin: self-knowledge as propaedeutic}
+
+Calvin opens the \emph{Institutes} with one of the most famous sentences in
+Protestant theology:
+
+\begin{theocitation}\label{cit:calvin-self}
+\emph{Tota fere sapientiae nostrae summa, quae vera demum ac solida sapientia
+censeri debeat, duabus partibus constat, Dei cognitione et nostri.}
+``Nearly all the wisdom we possess, that is to say, true and sound wisdom,
+consists of two parts: the knowledge of God and of ourselves.''
+(\emph{Institutes} I.1.1)
+\end{theocitation}
+
+The two are inseparable. Calvin's point is not psychological introspection but
+the dialectic between the two cognitions: knowledge of self (especially of
+the self's poverty and corruption) drives the soul toward God; knowledge of
+God's holiness drives the soul into deeper self-knowledge. Pride is the
+short-circuit of this dialectic: it knows neither God truly nor self truly,
+because each requires the other. The proud man cannot know himself, because
+to know oneself truly is already to be humbled; and he cannot know God,
+because to know God truly is to be confronted with one's distance from him.
+
+Calvin's pastoral conclusion is the \emph{Institutes}'s implicit organizing
+move: the entire structure of the Christian life --- doctrine, sacrament,
+prayer, ethics --- is the long pedagogy by which God works the proud heart
+toward the truth about itself, and the truth about itself toward God. The
+remedy for pride is not a single act of humbling but the lifelong rhythm of
+Word and Spirit.
+
+The Reformation thus delivers, in Luther and Calvin together, the diagnostic
+machinery that the constructive thesis of Section~\ref{sec:pride-root} will
+require. Luther's \emph{theologia crucis} names the pride that hides inside
+spiritual achievement; Calvin's account of the self-knowledge dialectic names
+the precise short-circuit by which the proud heart loses both God and itself.
+What remains is to show, in conversation with modern witnesses and modern
+psychology, that this same proud authorial self is the engine of the
+demand-economy that produces the entitlement and the perfectionism of the
+contemporary Christian life.
+
+\section{Pascal: \emph{Le Moi Haïssable}}
+
+Pascal's \emph{Pensées} contains some of the sharpest descriptions of pride
+in the Christian canon. The famous fragment runs: \emph{Le moi est haïssable.}
+``The self is hateful.'' The phrase is not nihilistic; it is precise. The
+self that Pascal calls hateful is the self elevated to the principle of its
+own existence --- precisely Augustine's \emph{superbia}. The hateful self is
+the proud self, the one that has placed itself in the position God ought to
+occupy.
+
+Pascal's diagnosis interlocks with his portrait of human beings as
+\emph{misère et grandeur}: misery and greatness. ``We are so presumptuous that
+we would wish to be known by all the world\ldots\ and so vain that the esteem
+of five or six persons who are around us amuses and contents us.''\footnote{
+\emph{Pensées} 148, Lafuma numbering.} The misery is the desperation for
+recognition; the greatness is that this desperation is the wreckage of a real
+glory, an originally good orientation toward the source of all glory. The
+Christian gospel, in Pascal's reading, is the only message that takes both
+truths seriously at once: it does not flatter our greatness (against the
+optimists) and it does not despise our misery (against the cynics). It
+crucifies the proud self and resurrects the loved self.
+
+\section{Kierkegaard: Despair as Pride}
+
+\emph{The Sickness Unto Death} (1849) gives perhaps the most original modern
+phenomenology of pride. Kierkegaard analyzes despair as a structural
+disorder of the self, defined as ``a relation that relates itself to itself,''
+grounded transparently in the power that established it.\footnote{Kierkegaard,
+\emph{The Sickness Unto Death}, trans.\ Howard and Edna Hong, 13--14.} Despair
+is the failure of this transparency. It comes in two forms.
+
+\paragraph{Despair of weakness: not willing to be the self one is.}
+This is the despair that wishes one were someone else: more competent, more
+admired, less broken. It looks like depression but is structurally pride: the
+refusal to receive the self that God has actually given.
+
+\paragraph{Despair of defiance: willing in defiance to be the self one is not.}
+This is the despair that doubles down on the false self: that constructs an
+identity in opposition to the one God has appointed and refuses to lay it
+down. This is the more spectacular pride.
+
+In both forms, the engine is the same: pride is the refusal of dependence.
+The self refuses to be the self God has called it to be, either by wishing
+itself away or by inflating itself beyond its measure. Kierkegaard's
+contribution is the recognition that depression and grandiosity are not
+opposites but variants. They are two surfaces of the same underlying
+condition. Pastorally this matters: the self-loathing perfectionist and the
+self-aggrandizing narcissist are not in opposite spiritual conditions; they
+are in two phases of the same condition.
+
+\section{Niebuhr's Taxonomy of Pride}
+
+Reinhold Niebuhr's \emph{The Nature and Destiny of Man} (1941--1943, Gifford
+Lectures) gives the most complete twentieth-century taxonomy. Niebuhr
+distinguishes four types.
+
+\paragraph{Pride of power.} The illusion that one's status, accomplishment,
+or wealth is one's own achievement and one's own security. Pride of power is
+the easy target: it is brash, public, often comic.
+
+\paragraph{Pride of knowledge.} The conviction that one's perspective is
+adequate to truth, free of perspectival limitation. The intellectual's
+pride. Niebuhr is severe: ``All human knowledge is tainted with an
+`ideological' taint. It pretends to be more true than it is. It is finite
+knowledge, gained from a particular perspective; but it pretends to be final
+and ultimate knowledge.''\footnote{Niebuhr, \emph{The Nature and Destiny of
+Man}, Vol.\ 1, p.\ 194.}
+
+\paragraph{Pride of virtue.} The conviction that one's moral standards are
+the standards. The moralist's pride. Pride of virtue is the engine of
+self-righteousness: it transforms ethical seriousness into a weapon against
+those whose ethical seriousness takes a different form.
+
+\paragraph{Spiritual pride.} The pride that takes pride in \emph{not} being
+prideful; the religious form of pride; the pride that has dressed itself in
+humility's clothing. Niebuhr considers this the most dangerous, because it
+is invisible to its host and impervious to most arguments. It is the
+Pharisee's pride; the perfectionist's pride; the converted self's pride.
+
+\begin{theocitation}\label{cit:niebuhr-spiritual}
+``The whole of the religious life of the proud is a continuous attempt to
+give moral and spiritual sanction to the self's love of itself.''
+(Niebuhr, \emph{Nature and Destiny}, Vol.\ 1, ch.\ 7)
+\end{theocitation}
+
+The taxonomy is not a clinical schema; it is a tool for the examen. Each
+form of pride generates its own characteristic sins and its own
+characteristic disguises. Spiritual pride is the most relevant to the
+present paper, because it is the form that perfectionism and religious
+expectation most readily assume.
+
+Niebuhr's deeper achievement is to have made spiritual pride
+\emph{diagnostically operational}. He observes, in line with Augustine
+and Edwards, that the recursion of pride into apparent humility creates an
+analytical problem: by what marks shall the proud heart, dressed in
+contrition, be distinguished from the genuinely contrite heart? Niebuhr
+proposes three indicators. First, the spiritually proud are typically
+unable to receive correction from outside the system of their own piety.
+Second, they characteristically read their suffering as proof of unique
+spiritual standing rather than as the common lot of the church. Third,
+their love is curiously theoretical: large in scope, abstract in
+direction, and notably absent toward concrete neighbors who fall outside
+the in-group. These three marks --- impervious to correction, unique in
+suffering, abstract in love --- become an examen template that names what
+mere introspection cannot detect about itself.
+
+\section{\texorpdfstring{C.\,S.\,Lewis: ``The Great Sin''}{C. S. Lewis: The Great Sin}}
+
+The most influential modern chapter on pride in popular Christian literature
+is the eighth chapter of Book III of \emph{Mere Christianity}, ``The Great
+Sin.'' Lewis's argument is direct.
+
+\begin{theocitation}\label{cit:lewis-great}
+``According to Christian teachers, the essential vice, the utmost evil, is
+Pride. Unchastity, anger, greed, drunkenness, and all that, are mere fleabites
+in comparison: it was through Pride that the devil became the devil: Pride
+leads to every other vice: it is the complete anti-God state of mind.''
+(Lewis, \emph{Mere Christianity} III.8)
+\end{theocitation}
+
+Lewis develops several theses worth pausing over.
+
+\paragraph{Pride is essentially competitive.} ``Pride gets no pleasure out of
+having something, only out of having more of it than the next man.'' Other
+vices arise from natural appetites that have gone wrong; pride arises from
+no appetite that has any natural form. Pride is comparative all the way down.
+This is why pride is at home in a culture organized around \emph{ranking},
+and why it adapts almost frictionlessly to academic, professional, and even
+religious settings whose structures encourage comparison.
+
+\paragraph{Pride blocks the only knowledge that matters.} ``A proud man is
+always looking down on things and people: and, of course, as long as you are
+looking down, you cannot see something that is above you.'' This is Lewis's
+restatement of Augustine's observation that pride is its own epistemic
+prison. The proud man cannot know God not because God is hidden but because
+the proud man's gaze is fixed in the wrong direction.
+
+\paragraph{The most religious form is the worst.} ``If anyone would like to
+acquire humility, I can, I think, tell him the first step. The first step is
+to realize that one is proud.'' Lewis's pastoral move is to puncture the
+common assumption that pride is somebody else's problem. ``If you think you
+are not conceited, it means you are very conceited indeed.''
+
+\paragraph{The cure is humility, and humility is not what we think.} The
+humble man, says Lewis, is not the man with a low opinion of himself but the
+man who has \emph{stopped thinking about himself altogether}. ``Do not imagine
+that if you meet a really humble man he will be what most people call
+`humble' nowadays: he will not be a sort of greasy, smarmy person, who is
+always telling you that, of course, he is nobody. Probably all you will
+think about him is that he seemed a cheerful, intelligent chap who took a
+real interest in what you said to him.''
+
+The portrait is, in fact, a precise inversion of the proud life as we
+have been describing it. Lewis's ``cheerful, intelligent chap'' is not
+generating internal demand-expectations: he is not measuring the
+conversation against an imagined script, not auditing his own performance,
+not calibrating his next remark for effect. He is free of the recursion
+that animates pride. This is what we mean below by saying that pride
+generates the entire economy of demand: every removal of pride takes a
+correlative weight off the self's projected world. The portrait will
+return when we treat Tim Keller's \emph{The Freedom of Self-Forgetfulness}
+in the next section.
+
+\section{Bonhoeffer: Pride and Community}
+
+In \emph{Life Together} (1938) Dietrich Bonhoeffer treats pride as the
+specific killer of Christian community. Pride, in Bonhoeffer's analysis, is
+the smuggler of one's wished-for community into the actual one God has given.
+It is the source of disappointment with one's brothers and sisters, because
+it had measured them against an ideal it brought with it.
+
+\begin{theocitation}\label{cit:bonhoeffer-wish}
+``He who loves his dream of a community more than the Christian community
+itself becomes a destroyer of the latter, even though his personal intentions
+may be ever so honest, earnest, and sacrificial. \dots\ God hates visionary
+dreaming; it makes the dreamer proud and pretentious.''
+(Bonhoeffer, \emph{Life Together}, ``The Day with Others'')
+\end{theocitation}
+
+The link between pride and unmet expectations is here laid bare. The proud
+heart enters every relation with a script; what it calls love is actually
+the demand that the other conform to the script; when the other fails to
+conform (as the other always will), the proud heart's verdict is
+disappointment. Disappointment is the affect of frustrated pride, not of
+real love. Real love receives the actual brother God has given.
+
+The remedy, for Bonhoeffer, is the practice of confession --- not as
+generalized self-deprecation but as the specific naming of one's sin to a
+brother or sister. Pride flourishes in privacy; confession introduces the
+oxygen of disclosure. ``Sin demands to have a man by himself. It withdraws
+him from the community.\ldots\ The expressed, acknowledged sin has lost all
+its power.''
+
+\section{Stott: The Cross as the Death of Pride}
+
+In \emph{The Cross of Christ} (1986) John Stott makes the cross itself the
+hermeneutical key to pride. The cross is, first, what God has done \emph{for}
+us: atonement, propitiation, reconciliation. But the cross is, second, what
+the proud have done \emph{by} us: the rejection of the holy in the name of
+their own righteousness. ``Before we can begin to see the cross as something
+done \emph{for} us \dots\ we have to see it as something done \emph{by}
+us.''\footnote{Stott, \emph{The Cross of Christ}, ch.~2.}
+
+The pastoral implication is severe. The cross does not flatter the
+penitent; it terrifies him. To stand at the foot of the cross is to see
+oneself in the crowd, in the soldiers, in the priests, in the disciples
+who fled. Pride is the desire to look at the cross from somewhere other
+than the dock. The cross destroys that distance. It says: the same heart
+that crucified Christ crucifies him still, in every contemporary act of
+self-exalting refusal.
+
+But this is not despair. The cross also discloses the love that suffered
+the proud. ``God commendeth his love toward us, in that, while we were yet
+sinners, Christ died for us'' (Rom 5:8). The cross thus performs both
+functions Calvin named: it teaches us to know ourselves (as the crucifiers)
+and to know God (as the crucified, the loving, the saving). The proud heart,
+broken under both knowledges, becomes capable of receiving grace.
+
+\section{Keller: \emph{The Freedom of Self-Forgetfulness}}
+
+Tim Keller's small book \emph{The Freedom of Self-Forgetfulness} (2012),
+expounding 1 Corinthians 4:1--7, gathers the pastoral threads. Keller's
+diagnosis: the human ego, made for love, oscillates between two false
+strategies. The first, \emph{self-aggrandizement}, says, ``I matter because
+I am better than they are.'' The second, \emph{self-flagellation}, says,
+``I matter because at least I see how bad I am.'' Both are pride; both
+keep the self as the central character.
+
+The gospel's offer, Keller argues, is neither high self-esteem nor low
+self-esteem but a third option: the radical relocation of the self's
+verdict. ``It is a very small thing that I should be judged of you, or of
+man's judgment: yea, I judge not mine own self. \dots\ He that judgeth me
+is the Lord'' (1 Cor 4:3--4). The Christian, having received an
+ungainsayable verdict from God in Christ, is freed from the perpetual
+self-audit. ``The truly gospel-humble person is not a self-hating person
+or a self-loving person, but a self-forgetful person.''\footnote{Keller,
+\emph{The Freedom of Self-Forgetfulness}, p.\ 32.} Self-forgetfulness is not
+the abolition of the self but the cessation of self-monitoring. It is
+Lewis's ``cheerful, intelligent chap who took a real interest in what you
+said.''
+
+\section{Spiritual Pride}
+
+We have seen, in nearly every author, the recurrence of a special category:
+\emph{spiritual pride}, the pride that takes pride in not being prideful.
+Augustine names it (\emph{Confessions} X.36); Cassian warns of it as the
+last sin to leave the monastic; Bernard makes its detection one of the
+fruits of monastic experience; Niebuhr classifies it as the most dangerous
+of the four; Lewis devotes a paragraph to it; Edwards (in the
+\emph{Religious Affections}) builds an entire epistemology around its
+detection; the New England theologians made the diagnosis of spiritual
+pride a staple of revival pastoral practice.
+
+Why does spiritual pride deserve its own treatment?
+
+\begin{proposition}[The recursion property]\label{prop:recursion}
+Pride is the only vice whose successful renunciation can become a new
+instance of itself. Greed renounced does not become a new form of greed;
+lust renounced does not become a new form of lust; but pride renounced
+can immediately become \emph{the pride of having renounced pride}.
+\end{proposition}
+
+This recursion is the structural reason that pride is uniquely difficult
+to root out, and uniquely susceptible to deception. The proud heart
+discovers it has been proud and feels a small pleasure at the discovery
+--- and that pleasure is itself a new movement of pride, requiring a
+new repentance, which then is liable to a further round.
+
+The traditional remedies are three.
+
+\paragraph{Confession.} Pride hides in privacy; confession opens it to the
+light. The point is not the verbal humiliation but the structural fact
+that pride cannot survive being witnessed --- not because witnesses are
+moral monitors but because confession enacts dependence (one needs a
+hearer; one cannot remit one's own sin).
+
+\paragraph{Continual referral.} Augustine's practice in \emph{Confessions}:
+every good is named and referred back to its giver. ``What hast thou that
+thou didst not receive?'' (1 Cor 4:7). When the practice of referral becomes
+habitual, the recursion of pride is interrupted by gratitude before it
+can complete a cycle.
+
+\paragraph{Service.} Pride feeds on being-attended-to; service redirects
+attention. The desert tradition's insistence on humble manual work for the
+spiritually advanced has this rationale. The advanced, more than anyone,
+need work that breaks the recursion of self-attention.
+
+\section{Pride and Modern Psychology}
+
+The empirical psychology of pride has converged, over the past two
+decades, around a distinction strikingly congruent with the patristic
+one.
+
+\subsection{Authentic versus hubristic pride (Tracy and Robins)}
+
+Jessica Tracy and Richard Robins, beginning with a 2007 paper in the
+\emph{Journal of Personality and Social Psychology}, propose a two-facet
+model.\footnote{J.\ L.\ Tracy and R.\ W.\ Robins (2007), ``The Psychological
+Structure of Pride: A Tale of Two Facets,'' \emph{Journal of Personality
+and Social Psychology} 92(3): 506--525.} \emph{Authentic pride} attaches
+to specific accomplishments (``I succeeded because I worked hard''),
+correlates with adaptive outcomes (achievement motivation, healthy
+relationships), and is associated with low narcissism scores.
+\emph{Hubristic pride} attaches to global self-evaluation (``I succeeded
+because I am great''), correlates with maladaptive outcomes
+(aggression, relational instability), and is associated with high
+narcissism scores.
+
+The Christian theological tradition cuts the same joint somewhat
+differently. The patristic distinction between vainglory and pride proper
+maps imperfectly onto authentic vs.\ hubristic pride. What Tracy and
+Robins call \emph{authentic} pride includes both legitimate gladness in
+work well done (which the tradition does not condemn) and a structural
+self-attribution (``because of \emph{me}'') that the tradition treats as
+already defective. The Christian point is metaphysical: every legitimate
+gladness must be referred to its source, and every self-attribution that
+forgets the source is, theologically, pride --- even if it is, empirically,
+``healthy.''
+
+This does not invalidate the empirical finding. It refines it: from a
+Christian perspective, ``authentic pride'' so construed is much closer
+to gratitude than to pride proper; the theological gloss would be that
+much of what the empirical literature calls authentic pride is really
+the affective signature of \emph{thanksgiving for ability used well},
+truncated by a vocabulary that lacks a category for the giver.
+
+\subsection{Narcissism}
+
+The clinical literature on narcissism distinguishes \emph{grandiose}
+from \emph{vulnerable} subtypes (Pincus and colleagues; Wink; Cain et
+al.).\footnote{A.\ L.\ Pincus and M.\ R.\ Lukowitsky (2010),
+``Pathological Narcissism and Narcissistic Personality Disorder,''
+\emph{Annual Review of Clinical Psychology} 6: 421--446.} Grandiose
+narcissism corresponds roughly to the Augustinian \emph{superbia} of
+the self that knows itself excellent and openly displays it; vulnerable
+narcissism corresponds roughly to the spiritual pride of the self that
+reads its own brokenness as proof of special status (``no one
+understands me''; ``my suffering is uniquely deep''). Both are pride;
+both refuse the leveling truth that one is a creature among creatures,
+beloved but not unique in being so.
+
+\subsection{The self-esteem critique}
+
+Roy Baumeister and colleagues, in a now-classic 2003 review of decades of
+self-esteem research, found that the predicted benefits of high self-esteem
+were largely absent.\footnote{R.\ F.\ Baumeister, J.\ D.\ Campbell, J.\ I.\
+Krueger, and K.\ D.\ Vohs (2003), ``Does High Self-Esteem Cause Better
+Performance, Interpersonal Success, Happiness, or Healthier Lifestyles?''
+\emph{Psychological Science in the Public Interest} 4(1): 1--44.} High
+self-esteem did not, on the whole, produce higher academic achievement,
+better job performance, healthier relationships, or reduced antisocial
+behavior. Threatened high self-esteem, in particular, was associated with
+aggression. The cultural project of inflating self-esteem as a generic
+solution to ill-being thus failed its own empirical tests.
+
+The Christian theological reading is unsurprised. ``High self-esteem,'' so
+constructed, is exactly what the tradition calls vainglory cultivated and
+\emph{superbia} fed. To pump the soul full of itself is precisely not what
+the soul needs. The soul, made for love, needs to be loved \emph{by another};
+no amount of self-administered esteem can substitute. (We do not deny the
+psychotherapeutic uses of building a healthy self-image where one has been
+crushed; we deny only the metaphysical inflation of self-esteem into a
+generic medicine.)
+
+\subsection{Self-compassion (Neff)}
+
+Kristin Neff and others have proposed self-compassion as a more adaptive
+construct than self-esteem.\footnote{K.\ D.\ Neff (2003), ``Self-Compassion:
+An Alternative Conceptualization of a Healthy Attitude Toward Oneself,''
+\emph{Self and Identity} 2(2): 85--101.} Self-compassion has three
+components: (i) self-kindness rather than self-judgment, (ii) recognition
+of \emph{common humanity} rather than isolation, and (iii) mindful awareness
+rather than over-identification. Empirically it predicts better outcomes
+than self-esteem and lower narcissism.
+
+The structure is striking. Two of Neff's three components --- self-kindness
+and common humanity --- are direct expressions of what the Christian
+tradition calls humility: the gentleness toward one's own creatureliness
+and the recognition that one is one of many such creatures. ``Common
+humanity'' in particular is what Bernard's twelfth degree of humility
+names: the bodily, constant remembrance that one is not alone in being
+human, and not unique in being broken. The empirical convergence is not,
+of course, sufficient to validate the theology, but it confirms that
+something like humility is what the human self actually needs to flourish.
+
+\subsection{The limits of the psychological account}
+
+The convergences just surveyed are real and instructive. They are also
+limited, and the limit is not a deficiency of the empirical work; it is a
+feature of empirical work as such. Theology must not collapse pride into
+its psychological correlates, nor flatter itself that the psychological
+literature has independently rediscovered \emph{superbia}. Three
+delimitations are in order.
+
+First, psychology can describe the \emph{behavioral and affective}
+signatures of pride --- aggression, comparison, narcissistic
+grandiosity, the inflation of self-attribution --- but it cannot, by
+its own methods, diagnose the underlying \emph{aversio a Deo}. Pride is
+not in the first instance a psychological condition but a theological
+one: a structural orientation of the will away from its Creator. A
+person may register low on every psychometric measure of hubristic pride
+and remain, theologically, in the city of \emph{amor sui}, simply
+because the structural refusal of dependence does not always produce
+behavioral hubris. The Pharisee of Luke 18 might score quite well on
+the Hewitt--Flett scales.
+
+Second, the empirical literature's category of ``authentic'' pride
+mixes two things the tradition would distinguish: the legitimate
+gladness in work well done (which the tradition treats as gratitude
+imperfectly named) and a structural self-attribution of credit that
+is, in Christian terms, already \emph{superbia} in nascent form. The
+empirical literature, lacking a category for the giver, tends to file
+the affect of grateful gladness under ``healthy pride'' and then
+report (correctly) that it is healthy. The theological refinement is
+that the affect is healthy because it is not really pride but
+gratitude in the wrong vocabulary.
+
+Third --- and most importantly --- psychology can describe what is
+amiss with the proud heart but cannot prescribe its cure. The cure for
+pride is not better self-regulation, more accurate self-attribution, or
+adjusted self-compassion practices, valuable as these may be at the
+proximate level. The cure is the actual descent of God in Christ to
+meet the proud heart in its abasement, the gift of faith that relocates
+self-confidence onto Christ's righteousness, and the ongoing work of
+the Spirit that breaks the recursion of self-attention through prayer,
+sacrament, and communion. ``God resisteth the proud, but giveth grace
+unto the humble'' (Jas 4:6) is not a piece of empirical psychology;
+it is a description of the metaphysical situation in which all
+psychological flourishing must finally be located. The empirical
+disciplines describe the symptomatology with growing precision; the
+theological discipline names the diagnosis and the physician.
+
+\section{Pride as the Root of Expectations and Perfectionism}\label{sec:pride-root}
+
+We come to the constructive thesis of the paper. Pride is not merely \emph{one
+sin among others}. It is the formal, generative principle of the entire
+\emph{economy of demand}. We argue this in three steps.
+
+\subsection{Pride generates expectations}
+
+Demand-expectation, as distinct from biblical hope, is the daily output of
+a heart that has placed itself in the position God ought to occupy. It
+takes the following form. The proud heart, having relocated authority over
+its life from God to itself, must \emph{author} that life. Authoring requires
+specifying what is supposed to happen: the script. Each item in the script
+is an expectation. When reality conforms to the script, the proud heart
+takes credit; when reality deviates, the proud heart issues a verdict
+against reality (``this should not be happening'') --- and increasingly,
+since God superintends reality, against God.
+
+\begin{proposition}[Pride generates demand-expectation]\label{prop:pride-exp}
+Wherever the will refuses dependence on God's providence, it must author
+its own future. Authoring requires specifying. Specifying is, structurally,
+the production of demand-expectations. The grammar of the proud life is
+therefore the grammar of \emph{should}.
+\end{proposition}
+
+The pastoral diagnostic is straightforward. \emph{Should}-thinking is the
+public face of pride. Whenever the inner monologue says, ``This should not
+be happening,'' or ``He should treat me better,'' or ``I should be further
+along by now,'' it has tacitly assumed that I am the author of the script
+that reality has failed to follow. The implicit grievance is against God,
+even when its surface object is a person or a circumstance.
+
+\subsection{Expectations directed inward become perfectionism}
+
+When the script's protagonist is the self, the demand-expectation becomes
+perfectionism. The self, having authored its own narrative, must perform.
+Failure to perform invalidates the narrative. Hence the perfectionist's
+characteristic affect: the constant low-grade anxiety of one who is the
+chief author of a story whose collapse would be unbearable.
+
+Note that perfectionism is rarely chosen as such. The perfectionist
+typically experiences perfectionism as a quasi-moral imperative: ``I must
+get this right.'' The deep root, however, is not moral seriousness but
+authorial pride. The perfectionist is not maintaining the standards of
+God; he is maintaining the standards of \emph{his own narrative
+about himself}. This is why perfectionism resists ordinary moral
+encouragement: encouragement says, ``you've done enough,'' but the
+perfectionist's project is not ethical sufficiency but narrative
+necessity. He must succeed not because the moral law requires it but
+because his story requires it. He has, in Niebuhr's terms, fallen into
+spiritual pride.
+
+\subsection{Perfectionism is religious pride}
+
+The deepest move of perfectionism, when it goes religious, is to take
+the gospel itself as the script. The perfectionist Christian does not say,
+``I must succeed at being secular.'' He says, ``I must succeed at being
+holy.'' The standards are infinitely raised, the audit is conducted
+against a divine measure, and the engine is still the same authorial
+pride. He is now writing himself a story called ``my sanctification,''
+and he will not accept the verdict of justification by faith \emph{at this
+moment, on this performance}, because justification by faith bypasses
+his authorship.
+
+This is the precise structural irony Niebuhr names \emph{spiritual pride}.
+The perfectionist's piety is, structurally, refusal to receive grace. He
+is more Pharisee than tax collector, even when his self-talk sounds like
+the tax collector's, because his prayer is still being addressed
+\textgreek{πρὸς ἑαυτὸν} (to himself). The remedy is not to lower the
+standards (the law of God remains the law of God) but to lay down the
+authorship: to receive the verdict that has already been pronounced from
+outside oneself in Christ.
+
+\begin{proposition}[Perfectionism as spiritual pride]\label{prop:perf-pride}
+Perfectionism in the religious mode is not a failure of pride but its
+purest expression: the willing of one's own justification, against the
+declared sufficiency of Christ's. It is therefore the closure of the
+loop: pride generates expectation, expectation directed inward becomes
+perfectionism, and perfectionism is itself the most pious form of pride.
+\end{proposition}
+
+\subsection{The triple knot}
+
+We may summarize the architecture as a triple knot.
+
+\begin{enumerate}[leftmargin=2.2em,topsep=0.2em,itemsep=0pt]
+\item \emph{Pride}: the structural refusal of dependence.
+\item \emph{Expectation} (in the demand-form): the daily output of refused
+  dependence; the script handed to reality.
+\item \emph{Perfectionism}: expectation directed at the self; the
+  authorial pride dressed as moral seriousness.
+\end{enumerate}
+
+The knot is dual: pride begets expectation begets perfectionism, and
+perfectionism --- pursued long enough --- intensifies pride, because
+the longer one writes one's own story the more committed one becomes to
+its protagonist. The remedy must be a single thing that unties all three
+strands: \emph{faith and gratitude}. Faith breaks pride at its root by
+relocating self-confidence onto Christ; gratitude breaks expectation at
+its root by treating life as gift; together they dissolve perfectionism
+into rest. We treat this remedy briefly below.
+
+\section{Pastoral Remedies}
+
+\subsection{Confession}
+
+Pride survives by privacy. Bonhoeffer's pastoral insistence is exactly
+right: the structural cure is not internal moral effort but the act of
+naming one's sin in the presence of another believer. The mechanism is
+not magical; it is structural. Pride keeps the self as central character
+and sole audience; confession introduces a second person, breaking the
+closed loop. Whether through formal sacramental confession (Catholic and
+Orthodox practice), James 5:16 mutual confession (the Reformation
+reading), or contemporary spiritual direction and small-group practice,
+the form matters less than the structure: pride must be \emph{spoken
+out} before it can be put to death.
+
+\subsection{Gratitude}
+
+Gratitude is the single practice most precisely contrary to pride.
+Gratitude says, ``I have received''; pride says, ``I have made.''
+Gratitude orients attention upward and outward; pride orients attention
+inward and downward. The Pauline disciplines of gratitude --- ``in every
+thing give thanks'' (1 Thess 5:18); ``rejoicing in hope; patient in
+tribulation; continuing instant in prayer'' (Rom 12:12); ``be careful
+for nothing; but in every thing by prayer and supplication \emph{with
+thanksgiving} let your requests be made known unto God'' (Phil 4:6) ---
+are not optional sweeteners. They are the ordinary medicine for the
+proud heart.
+
+The discipline is concrete: the practice of explicitly naming what has
+been received, daily, before God. The practice's effect is to retrain
+the imagination from ``what is missing'' (the proud accountant's
+ledger) to ``what has been given'' (the child's wonder). Over months
+and years, the trained gratitude reweighs the heart's instinctual
+balance.
+
+\subsection{Service}
+
+Pride feeds on being-attended-to; service is the disciplined redirection
+of attention. The desert tradition's insistence on manual work for the
+advanced is not anti-intellectualism; it is therapy. Christ's foot-washing
+(John 13:1--17) is not merely a moral example but a structural intervention:
+the disciples are placed in the unbearable position of receiving humble
+service from their Lord, which forces them out of the spectator position
+and into dependence. The corresponding practice for us is to take, with
+some regularity, the lower seat: to do the unseen task, to serve those
+who cannot pay back, to seek out positions in which one is not the
+expert.
+
+\subsection{Kenotic friendship}
+
+Pride is dissolved especially well in friendships that practice mutual
+descent. Such friendships are not equal in the egalitarian sense but
+\emph{kenotic} in the Philippians 2 sense: each treats the other as
+worthier of attention than the self. Bonhoeffer in \emph{Life Together}
+calls these \emph{spiritual friendships} and notes that they are
+fragile precisely because pride keeps trying to reconstitute itself in
+their midst. The discipline is the willingness to be known --- and to
+prefer the actual brother God has given to the imagined brother one
+would have chosen.
+
+\subsection{Sabbath}
+
+Sabbath, finally, is the systematic interruption of the proud project.
+On the seventh day, the proud heart is forbidden to author. It is
+required to receive: rest, food, worship, time. Sabbath observance is
+the Old Testament's structural answer to the Babel project. Babel
+builds ceaselessly; sabbath ceases. Babel makes a name; sabbath remembers
+the Name that has been given. The contemporary Christian temptation
+to flatten sabbath into ``self-care'' misses this entirely: sabbath
+is not the proud self's vacation from itself but the dethroning of
+the proud self by its Creator's command to stop.
+
+The four-fold discipline of \emph{confession, gratitude, service, sabbath}
+is not magical, but it is structural. Each addresses one of the
+load-bearing supports of the proud life: privacy, the ledger, attention,
+and ceaseless authorship. Together they retrain the heart toward the
+condition the tradition calls humility, the New Testament calls
+\emph{tapeinophrosynē} (Phil 2:3), and that is the soil in which faith
+and gratitude can bear their proper fruit.
+
+\section{Conclusion: Kenosis as the Way Down to Joy}
+
+We have argued that pride is the chief vice; that it is the structural
+refusal of dependence on God; that it generates the entire economy of
+demand-expectations; that perfectionism is its most pious disguise; and
+that the remedy is the slow retraining of the heart through confession,
+gratitude, service, and sabbath. We close with a thesis about joy.
+
+The classical authors are virtually unanimous that pride is incompatible
+with joy. Augustine, Bernard, Luther, Pascal, Lewis, Bonhoeffer, Keller:
+each in his own register insists that the proud heart cannot be happy.
+Why? Because joy is structurally receptive. To be joyful is to receive
+something: a gift, a presence, a love. The proud heart will not receive,
+because to receive is to acknowledge a giver superior to oneself.
+Hence pride and joy are mutually exclusive at the structural level, and
+the proud life --- however well-furnished --- is, finally, joyless.
+
+The descent of Phil 2 is therefore the way \emph{up} to joy, even though
+it looks like the way down to humiliation. Christ's kenosis is followed
+by exaltation (Phil 2:9--11) --- ``wherefore God also hath highly
+exalted him'' --- and our union with Christ means that the same shape
+holds for us: the way down is the way up; the loss of self is the
+finding of self (Mark 8:35). The Christian tradition has never claimed
+that humility is a strategy for getting exalted; the warning is that it
+is exactly the strategic use of humility that is the most exquisite
+form of pride. But the tradition has claimed --- because Christ has shown
+--- that humility is the shape of the only kind of self that can finally
+be received into joy.
+
+\emph{Amor sui usque ad contemptum Dei}, Augustine wrote: love of self to
+the contempt of God, the city of pride. \emph{Amor Dei usque ad contemptum
+sui}: love of God to the contempt of self, the city of joy. To pass from
+the first city to the second is the work of grace, the discipline of a
+lifetime, and the gift God promises to ``give to the humble'' (Jas 4:6;
+1 Pet 5:5; Prov 3:34 LXX). The promise is reliable. The proud heart
+hears it and resists; the humble heart hears it and rests. The closed
+heart hears it and stays closed; the heart undone by grace hears it and
+opens. \emph{Veni, sancte Spiritus.}
+
+\bigskip
+\hrule
+\bigskip
+
+\phantomsection
+\section*{Bibliography}
+\addcontentsline{toc}{section}{Bibliography}
+
+\begin{description}[leftmargin=1.4em,style=nextline,itemsep=0.15em]
+\item Augustine of Hippo. \emph{Confessions}. Trans.\ Henry Chadwick.
+  Oxford: Oxford University Press, 1991.
+\item Augustine of Hippo. \emph{The City of God against the Pagans}. Trans.\
+  R.\ W.\ Dyson. Cambridge: Cambridge University Press, 1998.
+\item Aquinas, Thomas. \emph{Summa Theologiae}, II--II, qq.\ 161--162. Trans.\
+  Fathers of the English Dominican Province. New York: Benziger Bros., 1947.
+\item Baumeister, Roy F., Jennifer D.\ Campbell, Joachim I.\ Krueger, and
+  Kathleen D.\ Vohs. ``Does High Self-Esteem Cause Better Performance,
+  Interpersonal Success, Happiness, or Healthier Lifestyles?''
+  \emph{Psychological Science in the Public Interest} 4, no.\ 1 (2003):
+  1--44.
+\item Bernard of Clairvaux. \emph{The Steps of Humility and Pride}. Trans.\
+  M.\ Ambrose Conway. Kalamazoo: Cistercian Publications, 1973.
+\item Bonhoeffer, Dietrich. \emph{Life Together}. Trans.\ John W.\
+  Doberstein. New York: Harper \& Row, 1954.
+\item Bridges, Jerry. \emph{Respectable Sins: Confronting the Sins We
+  Tolerate}. Colorado Springs: NavPress, 2007.
+\item Calvin, John. \emph{Institutes of the Christian Religion}. Ed.\
+  John T.\ McNeill, trans.\ Ford Lewis Battles. Philadelphia: Westminster
+  Press, 1960.
+\item Cassian, John. \emph{The Institutes}. Trans.\ Boniface Ramsey. New
+  York: Newman Press, 2000.
+\item Cassian, John. \emph{The Conferences}. Trans.\ Boniface Ramsey. New
+  York: Paulist Press, 1997.
+\item DeYoung, Rebecca Konyndyk. \emph{Glittering Vices: A New Look at
+  the Seven Deadly Sins and Their Remedies}. Grand Rapids: Brazos, 2009.
+\item Edwards, Jonathan. \emph{A Treatise Concerning Religious Affections}.
+  In \emph{Works}, vol.\ 2. New Haven: Yale University Press, 1959.
+\item Evagrius Ponticus. \emph{The Praktikos and Chapters on Prayer}. Trans.\
+  John Eudes Bamberger. Kalamazoo: Cistercian Publications, 1972.
+\item Gregory the Great. \emph{Moralia in Job}. PL 75--76.
+\item Keller, Timothy. \emph{The Freedom of Self-Forgetfulness: The Path
+  to True Christian Joy}. Chorley: 10Publishing, 2012.
+\item Keller, Timothy. \emph{Counterfeit Gods}. New York: Dutton, 2009.
+\item Kierkegaard, S\o ren. \emph{The Sickness Unto Death}. Trans.\ Howard
+  V.\ Hong and Edna H.\ Hong. Princeton: Princeton University Press, 1980.
+\item Lewis, C.\ S. \emph{Mere Christianity}. London: Geoffrey Bles, 1952.
+\item Luther, Martin. \emph{The Heidelberg Disputation}. In \emph{Luther's
+  Works}, vol.\ 31. Philadelphia: Fortress, 1957.
+\item Manning, Brennan. \emph{The Ragamuffin Gospel}. Sisters, OR:
+  Multnomah, 1990.
+\item Murray, Andrew. \emph{Humility: The Beauty of Holiness}. London:
+  James Nisbet, 1895.
+\item Neff, Kristin D. ``Self-Compassion: An Alternative Conceptualization
+  of a Healthy Attitude Toward Oneself.'' \emph{Self and Identity} 2,
+  no.\ 2 (2003): 85--101.
+\item Niebuhr, Reinhold. \emph{The Nature and Destiny of Man}. 2 vols.
+  New York: Charles Scribner's Sons, 1941--1943.
+\item Nouwen, Henri J.\ M. \emph{The Return of the Prodigal Son}. New
+  York: Doubleday, 1992.
+\item Pascal, Blaise. \emph{Pens\'ees}. Trans.\ A.\ J.\ Krailsheimer.
+  London: Penguin, 1995.
+\item Pincus, Aaron L., and Mark R.\ Lukowitsky. ``Pathological Narcissism
+  and Narcissistic Personality Disorder.'' \emph{Annual Review of Clinical
+  Psychology} 6 (2010): 421--446.
+\item Smith, Rhett. \emph{The Anxious Christian: Can God Use Your Anxiety
+  for Good?} Chicago: Moody, 2011.
+\item Stoeber, Joachim, and Kathleen Otto. ``Positive Conceptions of
+  Perfectionism: Approaches, Evidence, Challenges.'' \emph{Personality
+  and Social Psychology Review} 10, no.\ 4 (2006): 295--319.
+\item Stott, John. \emph{The Cross of Christ}. Downers Grove: IVP, 1986.
+\item Tracy, Jessica L., and Richard W.\ Robins. ``The Psychological
+  Structure of Pride: A Tale of Two Facets.'' \emph{Journal of
+  Personality and Social Psychology} 92, no.\ 3 (2007): 506--525.
+\item Welch, Edward T. \emph{When People Are Big and God Is Small}.
+  Phillipsburg, NJ: P\&R, 1997.
+\end{description}
+
+\end{document}

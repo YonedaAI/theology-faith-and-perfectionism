@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "expectations",
+    "title": "Expectations: The Quiet Idolatry of “Should”",
+    "part": "Part I",
+    "pages": 21,
+    "abstract": "Expectations occupy a structurally ambiguous place in Christian moral psychology: a forward-looking belief about how the world ought or will be, expectation can function either as the soil of biblical hope (elpis) or as a covert demand on God, on others, and on the unfolding of providence. This paper develops a theological grammar for that distinction.",
+    "category": "theology.systematic",
+    "hasCode": false
+  },
+  {
+    "slug": "perfectionism",
+    "title": "Perfectionism: The Refusal to Be Saved",
+    "part": "Part II",
+    "pages": 21,
+    "abstract": "This paper argues that perfectionism, in its clinically-recognized and religiously-disguised forms, is not the demanding edge of Christian holiness but its near opposite: a structural refusal to be saved by grace. We work outward from a careful word study of the New Testament’s vocabulary for “perfection”—teleios, katartizo, teleiotēs—and the Hebrew tamim, showing that the lexical material almost never names flawlessness.",
+    "category": "theology.pastoral",
+    "hasCode": false
+  },
+  {
+    "slug": "pride",
+    "title": "Pride: The Closed Heart",
+    "part": "Part III",
+    "pages": 21,
+    "abstract": "This paper offers a systematic theological account of pride (superbia) as the chief and architectonic vice of the Christian moral imagination. We trace the lexical contours of pride across Hebrew, Greek, and Latin, and read the canonical narratives in which pride is exposed (Babel, Babylon, Tyre, Daniel 4) and contradicted (the Magnificat, the kenosis hymn of Phil 2).",
+    "category": "theology.systematic",
+    "hasCode": false
+  },
+  {
+    "slug": "synthesis",
+    "title": "The Triple Knot: Faith and Gratitude as the Untying of Pride, Expectation, and Perfectionism",
+    "part": "Synthesis",
+    "pages": 23,
+    "abstract": "Three companion papers have separately developed the Christian theological diagnosis of expectations, perfectionism, and pride. This synthesis contends that the three are not three vices but one disorder seen from three angles, forming a closed loop: pride generates an entitlement-script which expresses itself as demand-expectation; demand-expectation hardens into perfectionism; and perfectionism, in its most religious dress, is itself spiritual pride.",
+    "category": "theology.synthesis",
+    "hasCode": false
+  }
+]

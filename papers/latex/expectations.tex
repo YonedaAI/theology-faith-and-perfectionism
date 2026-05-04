@@ -1,0 +1,625 @@
+\documentclass[11pt]{article}
+
+% --- Core packages ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{csquotes}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{setspace}
+% Note: page-1 background sidebar uses native LaTeX hook (shipout/background)
+% rather than the deprecated `everypage` package.
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue!40!black
+}
+
+% --- Theorem-style environments adapted for theology ---
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{citepassage}[proposition]{Citation}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{thesis}[proposition]{Thesis}
+
+% Block-quote style for Scripture
+\newenvironment{scripture}[1]
+  {\begin{quote}\itshape\small\noindent #1\par\nopagebreak\smallskip\noindent}
+  {\end{quote}}
+
+% --- GrokRxiv DOI sidebar (page 1 only) ---
+\definecolor{grokgray}{RGB}{110,110,110}
+\AddToHook{shipout/background}{%
+  \ifnum\value{page}=1
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[
+        rotate=90,
+        anchor=south,
+        font=\large\sffamily\bfseries\color{grokgray},
+        inner sep=0pt
+      ] at ([xshift=38pt, yshift=0.52\paperheight]current page.south west)
+      {GrokRxiv:2026.05.expectations\quad[\,theology.systematic\,]\quad 03 May 2026};
+    \end{tikzpicture}
+  \fi
+}
+
+\title{\textbf{Expectations: The Quiet Idolatry of \enquote{Should}}\\
+{\large A Christian Theological Inquiry into Hope, Demand,\\
+and the Heart's Distance from God}}
+
+\author{Matthew Long\\
+\textit{The YonedaAI Collaboration}\\
+\textit{YonedaAI Research Collective}\\
+Chicago, IL\\
+\texttt{matthew@yonedaai.com}\, $\cdot$\, \url{https://yonedaai.com}}
+
+\date{3 May 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+\textit{Expectations} occupy a structurally ambiguous place in Christian moral psychology: a forward-looking belief about how the world ought or will be, expectation can function either as the soil of biblical hope (\textit{elpis}) or as a covert demand on God, on others, and on the unfolding of providence. This paper develops a theological grammar for that distinction. Drawing on Hebrew (\textit{q\=aw\=ah}, \textit{y\=ahal}) and Greek (\textit{elpis}, \textit{prosdoki\'a}) lexical fields, on the Old Testament theology of waiting (Psalms, Lamentations, Habakkuk, Job), on the New Testament confession of hope (Romans 5 and 8, Hebrews 11, 1 Peter 1, Philippians 4), and on the long Christian tradition --- Augustine on \textit{frui}/\textit{uti}, Aquinas on \textit{spes} as theological virtue, Luther's \textit{theologia crucis}, Calvin's binding of hope to faith, the Puritan \enquote{weaned heart,} and modern witnesses including Tozer, Lewis, Nouwen, and Keller --- we argue that the unhappiness of the chronically expectant is not merely an emotional accident but a theological symptom. Where hope receives a future from God, demand-expectation issues a script for God to obey. We integrate this analysis with contemporary findings on hedonic adaptation (Brickman, Lyubomirsky), affective forecasting (Wilson \& Gilbert), reference-point theory (Kahneman \& Tversky), and the cognitive-therapy literature on \enquote{should} cognitions (Ellis, Beck, Burns), arguing that the empirical research illuminates without exhausting the theological diagnosis. The paper closes with a pastoral grammar for moving from demand to entrustment: the \textit{Deo volente} speech-act of James 4:13--15, the recovery of lament, sabbath as enacted relinquishment, and eucharistic gratitude as the daily reordering of the affections.
+
+\smallskip
+\noindent\textbf{Keywords:} hope, expectation, theological virtues, providence, gratitude, lament, hedonic adaptation, affective forecasting, Augustine, Aquinas, Lewis, Keller.
+\end{abstract}
+
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Introduction: The Paradox of the Unhappy Expectant}
+\label{sec:intro}
+
+Modern devotional and self-help literature counsels in two directions at once. \enquote{Expect great things from God,} William Carey is reported to have urged in his 1792 Nottingham sermon on Isaiah 54:2--3 \cite{carey-1792}, \enquote{attempt great things for God}; meanwhile a parallel strand of contemporary spirituality urges that \enquote{having no expectations} is the secret of peace. Both counsels can be defended, and both can be twisted. The phenomenon they jointly point to is the puzzle this paper takes as its subject: \emph{why are the most ardently expectant often the most miserable, and why does relinquishing expectation so often seem indistinguishable from despair?}
+
+The puzzle is older than the self-help shelf. It is the puzzle posed when Job says \enquote{the LORD gave, and the LORD hath taken away; blessed be the name of the LORD} (Job 1:21, KJV), and when the prophet Habakkuk concludes that \enquote{although the fig tree shall not blossom, neither shall fruit be in the vines\,\dots\ yet I will rejoice in the LORD} (Hab.~3:17--18). It is the puzzle posed when the Psalmist insists \enquote{my soul, wait thou only upon God; for my expectation is from him} (Ps.~62:5) --- with the load-bearing preposition \emph{from}, not \emph{of}.
+
+We will argue that the puzzle dissolves once a distinction is drawn between two grammatically similar but theologically opposite acts: \emph{hope} and \emph{demand-expectation}.
+
+\begin{itemize}
+  \item \textbf{Hope} (NT \textit{elpis}) is a confident expectation \emph{anchored in the character and promises of God}. It is open in form: it does not specify in advance what God must do, only that whatever he does will be good. It receives.
+  \item \textbf{Demand-expectation} is a script handed to reality and graded against. It is closed in form: it specifies in advance what must occur, and it grades God, others, and life itself against the script. It exacts.
+\end{itemize}
+
+The two have the same surface grammar (\enquote{I expect $X$}) and entirely different theological content. The pastoral catastrophe of much modern Christian piety is that we have lost the lexicon to tell them apart, and so we encourage hope while inadvertently nursing demand --- and then we are surprised when our people, full of \enquote{great expectations from God,} find themselves chronically disappointed in him.
+
+The thesis of this paper, formally stated, is the following.
+
+\begin{thesis}[The grammar thesis]\label{thesis:grammar}
+The Christian life depends on grammatical literacy in expectation: on the daily ability to discern, in one's own heart, between (i)~hope, which receives a future from God, and (ii)~demand-expectation, which issues a script for God to obey. The first is a theological virtue; the second is a quiet idolatry. The phenomenology of \enquote{disappointment with God} is the symptom of the second masquerading as the first.
+\end{thesis}
+
+We unfold the thesis in eleven sections. \Cref{sec:lexicon} establishes the lexical foundations in Hebrew, Greek, and Latin. \Cref{sec:ot} develops the Old Testament theology of waiting. \Cref{sec:nt} treats the New Testament confession of hope. \Cref{sec:patristic} considers Augustine and Aquinas. \Cref{sec:reformation} treats Luther, Calvin, and the Puritan \enquote{weaned heart.} \Cref{sec:modern} examines four modern witnesses: Tozer, Lewis, Nouwen, and Keller. \Cref{sec:psychology} brings the empirical psychology of expectation into dialogue with the theological account. \Cref{sec:pathology} analyzes the five characteristic ways demand-expectation displaces faith and gratitude. \Cref{sec:remedies} develops a pastoral grammar of remedies. \Cref{sec:conclusion} concludes. An extended bibliography follows.
+
+A methodological note: this is a work of constructive systematic and pastoral theology. We treat Scripture as authoritative; we treat the historic catholic tradition as a deeply privileged interpreter; we treat empirical psychology as a useful but subordinate source of phenomenological description, not of normative criteria. The reader who is unwilling to grant any of these will still, we hope, find the lexical and historical analysis useful in itself.
+
+A second methodological note concerns notation. In the propositions and definitions below we occasionally adopt light symbolic abbreviations --- $\hat H$ and $\hat D$ for hope and demand-expectation, the conjunction $\bigwedge_i \neg G_i$ in \cref{prop:habakkuk}, the interval $\Delta t$ in \cref{prop:invisibility} --- and we cast certain summary claims in formally numbered \emph{Proposition} or \emph{Thesis} environments. The notation is heuristic, not a covert claim that pastoral theology can be reduced to a calculus. Its function is to make the structural argument unusually portable: the reader can carry the diagnostic from a propositional summary back into the prose without re-deriving it. Readers more accustomed to the prose conventions of theological writing may safely ignore the symbols; the prose is self-sufficient.
+
+\section{Lexical and Biblical Foundations}
+\label{sec:lexicon}
+
+\subsection{Hebrew: \textit{q\=aw\=ah} and \textit{y\=ahal}}
+
+Two principal Hebrew verbs supply the OT vocabulary of expectation. The first, \textit{q\=aw\=ah}, carries the root sense of \emph{stretching}, perhaps from a cord pulled taut. To wait, in this idiom, is to hold oneself in tension toward an outcome one cannot bring about. The Psalter's most famous instance is Psalm 27:14: \enquote{Wait on the LORD: be of good courage, and he shall strengthen thine heart: wait, I say, on the LORD.} Isaiah 40:31 unites the verb to renewal: \enquote{they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles.}
+
+The second verb, \textit{y\=ahal}, is the verb of \emph{tarrying} or \emph{enduring}. Lamentations 3:24, in the heart of Israel's most concentrated articulation of disappointment, reads: \enquote{The LORD is my portion, saith my soul; therefore will I hope (\textit{ach\^ohil}) in him.}
+
+A third, less frequent term, \textit{tiqv\=ah}, is the noun built on \textit{q\=aw\=ah}: the cord of expectation, frequently translated \enquote{hope} in English. Notably, in Joshua 2:18, \textit{tiqv\=ah} names the literal scarlet \emph{cord} Rahab hangs from her window: hope is the visible mark by which the saved are recognized when judgment comes through the city.
+
+\begin{remark}[The grammar of stretching]
+The Hebrew vocabulary already encodes a distinction we will need. To wait in Hebrew is to be \emph{stretched}: it is intrinsically a posture of incompletion. It is not the satisfaction of a script but the holding-open of a future. The cord is not the outcome; the cord is the line by which the waiter is tied to the One who acts.
+\end{remark}
+
+\subsection{Greek: \textit{elpis} and \textit{prosdoki\'a}}
+
+In the Septuagint, \textit{q\=aw\=ah} and \textit{y\=ahal} are translated by a small family of Greek terms, principally \textit{elp\'iz\=o} / \textit{elp\'is} (\enquote{to hope, hope}) and \textit{hypom\'on\=e} (\enquote{endurance, patient steadfastness}). The NT inherits this vocabulary and extends it. In Hebrews 11:1, faith is \enquote{the substance (\textit{hypostasis}) of things hoped for (\textit{elpizom\'en\=on}), the evidence (\textit{elenchos}) of things not seen.} \textit{Elpis} in Pauline usage is structurally tethered to \textit{pistis} (faith) and \textit{ag\'ap\=e} (love); the triad of 1 Corinthians 13:13 is canonical.
+
+A second Greek term, \textit{prosdok\'a\=o} / \textit{prosdok\'ia} (\enquote{to expect, expectation}), tracks more closely with the English \enquote{expect}: it is used both of righteous waiting (Luke 2:25, of Simeon waiting for the consolation of Israel) and of dread (Heb.~10:27, \enquote{a certain fearful looking for of judgment}).
+
+A third term, \textit{apokaradok\'ia} (\enquote{eager expectation}), appears in two famous places: Romans 8:19, of the creation \enquote{waiting with eager expectation} for the revealing of God's children; and Philippians 1:20, of Paul's own confidence \emph{in his own conduct under trial}. The word literally suggests a head (\textit{kara}) stretched forward (\textit{dok-}) on the lookout.
+
+\subsection{Latin: \textit{spes}, \textit{exspectatio}, \textit{praesumptio}, \textit{desperatio}}
+
+The Latin tradition crystallizes the distinctions further. \textit{Spes} is the standard term for hope and becomes, in Aquinas, the name of the theological virtue (\textit{spes infusa}). \textit{Exspectatio} is the broader term for expectation. Two corruptions of \textit{spes} are catalogued by the scholastics: \textbf{\textit{praesumptio}} (presumption), which treats God as obligated to deliver the desired outcome; and \textbf{\textit{desperatio}} (despair), which concludes that the desired outcome is unattainable. We will return to this fourfold map in \cref{sec:patristic}.
+
+\begin{definition}[Working theological vocabulary]\label{def:vocabulary}
+For the remainder of this paper we will use the following terminological convention.
+\begin{itemize}[leftmargin=2.2em]
+  \item \textbf{Hope} ($\hat{H}$): a forward-looking expectation \emph{whose object is God himself} and \emph{whose script is open}. Its formal mark is the qualifier \enquote{whatever it pleases God to give.}
+  \item \textbf{Demand-expectation} ($\hat{D}$): a forward-looking expectation \emph{whose object is a finite outcome} and \emph{whose script is closed}. Its formal mark is the qualifier \enquote{this must occur.}
+  \item \textbf{Presumption}: the special case of $\hat{D}$ in which God is invoked as the guarantor of the closed script.
+  \item \textbf{Despair}: the special case of $\hat{D}$ in which the closed script is judged unrealizable and the affections collapse onto that judgment.
+\end{itemize}
+\end{definition}
+
+The contention of this paper is that the contemporary pastoral crisis around \enquote{disappointment with God} is, almost without exception, a confusion of $\hat H$ and $\hat D$ in the believer's own self-description.
+
+\subsection{The pivotal text: Psalm 62:5}
+
+The KJV of Psalm 62:5 reads: \enquote{My soul, wait thou only upon God; for my expectation is \emph{from} him.} The Hebrew (\textit{ki-m\^immenn\^u tiqvath\^i}, literally \enquote{for from him my expectation}) is built on the preposition \textit{min} (\enquote{from}) plus the third-masculine-singular suffix; the construction unambiguously names God as the \emph{source} of expectation. The Psalmist's clause makes the source-direction explicit and is in this sense \emph{ablative}: the expectation flows \emph{from} the LORD, not toward a specified outcome. Hope's object is the source; demand-expectation's object is the script.
+
+\begin{remark}[On the \enquote{from}/\enquote{of} contrast]\label{rem:fromof}
+We grant at the outset that the \enquote{from God} versus \enquote{of God} contrast we use throughout this paper is an English-language diagnostic, not a strictly structural opposition in the Hebrew. Hebrew has no second preposition the Psalmist is actively rejecting; \textit{min} simply does its source-naming work. The diagnostic is therefore pastoral and grammatical (in the English sense of \enquote{grammar of the heart}), not text-critical: we are using the English prepositional contrast to illuminate a distinction in the \emph{direction of expectation} which is itself genuinely present in the Hebrew clause and in the broader biblical-theological vocabulary of waiting. The argumentative weight rests on the directional structure of the Hebrew (source-from-God), not on a non-existent prepositional opposition.
+\end{remark}
+
+\begin{proposition}[The preposition principle]\label{prop:preposition}
+A serviceable diagnostic for any expectation $E$ in one's own heart: ask whether the implicit preposition is \emph{from} (Ps.~62:5) or \emph{of}. \enquote{Expectation \emph{from} God} is hope; \enquote{expectation \emph{of} God} (in the sense of a specified outcome demanded) is incipient $\hat D$. The grammatical test is crude but pastorally powerful: it forces the heart to name its referent. As noted in \cref{rem:fromof}, the test is a diagnostic afforded by English; the underlying Hebrew witnesses to the distinction in its naming of God as the source of expectation, not in any prepositional opposition the Psalmist deploys.
+\end{proposition}
+
+\section{Old Testament Theology of Waiting}
+\label{sec:ot}
+
+\subsection{Psalms: the school of waiting}
+
+The Psalter is, among other things, a curriculum in waiting. Psalm 27:14 (\enquote{wait on the LORD\,\dots\ wait, I say, on the LORD}) demonstrates the curriculum's pedagogical doubling: the imperative is repeated because the curriculum cannot be completed in a single performance.
+
+Psalm 39:7 supplies a structurally important formulation: \enquote{And now, Lord, what wait I for? my hope is in thee.} The first clause is the exposed question of the human heart; the second clause is its proper answer. Note that the answer does not name an outcome (\enquote{my hope is for healing,} \enquote{my hope is for vindication}) but a Person.
+
+Psalm 62:5, treated above, is the Psalter's clearest expression of the preposition principle.
+
+Psalm 130 (the \textit{De profundis}): \enquote{I wait for the LORD, my soul doth wait, and in his word do I hope. My soul waiteth for the Lord more than they that watch for the morning.} The triple repetition of waiting and the pivot through \enquote{his word} are characteristic.
+
+Psalm 131 supplies the affective shape of mature waiting: \enquote{LORD, my heart is not haughty, nor mine eyes lofty: neither do I exercise myself in great matters, or in things too high for me. Surely I have behaved and quieted myself, as a child that is weaned of his mother: my soul is even as a weaned child.} The \emph{weaned child} image will become the Puritan emblem of detached desire and we will return to it in \cref{sec:reformation}.
+
+\subsection{Lamentations: the rhythm of remembrance}
+
+Lamentations 3:21--26 contains, at the dead center of the most concentrated lament in the Hebrew Bible, a statement of hope:
+
+\begin{scripture}{Lam.~3:21--26, KJV}
+This I recall to my mind, therefore have I hope. It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness. The LORD is my portion, saith my soul; therefore will I hope in him. The LORD is good unto them that wait for him, to the soul that seeketh him. It is good that a man should both hope and quietly wait for the salvation of the LORD.
+\end{scripture}
+
+The structural feature to mark is the verb of \emph{recall} (\textit{ash\^ib}). The lamenter's hope is not generated \textit{ex nihilo} from the rubble; it is summoned from memory. The pastoral implication is significant: hope is, in part, an act of \emph{anamnesis}, of bringing the remembered character of God to bear on the unremembering present.
+
+\subsection{Habakkuk: the hymn of empty branches}
+
+Habakkuk 3:17--18 is the OT's most fully developed grammar of hope under the loss of every expected outcome:
+
+\begin{scripture}{Hab.~3:17--18, KJV}
+Although the fig tree shall not blossom, neither shall fruit be in the vines; the labour of the olive shall fail, and the fields shall yield no meat; the flock shall be cut off from the fold, and there shall be no herd in the stalls: yet I will rejoice in the LORD, I will joy in the God of my salvation.
+\end{scripture}
+
+Three features deserve marking. First, the catalogue of failures is total: it covers fruit (figs, vines, olives), staple grain (\enquote{fields\,\dots\ no meat}), and livestock (flocks, herds). There is no agricultural good left. Second, the operative conjunction is \emph{yet} (\textit{wa-}); the rejoicing is precisely \emph{not} contingent on any of the catalogued goods. Third, the indirect object of rejoicing is named twice: \enquote{in the LORD,} \enquote{in the God of my salvation.} The rejoicing is hyper-specific in its object even as it is independent of the catalogued outcomes.
+
+\begin{proposition}[Habakkuk's grammar]\label{prop:habakkuk}
+The Habakkuk hymn supplies the formal structure of hope under privation: a comprehensive negation of the expected goods, a counter-conjunctive (\enquote{yet}), and a doubled naming of the divine Object. Schematically:
+\[
+\bigl[\bigwedge_i \neg\, G_i\bigr]\ \wedge\ \mathrm{Rejoice}_{\mathrm{in}}(\mathrm{God}).
+\]
+The closed-script form $\hat D$ cannot survive the negation of $\bigwedge_i G_i$; the open-form $\hat H$ does survive, because its referent is not in the conjunction.
+\end{proposition}
+
+\subsection{Job: the integrity of unmet expectation}
+
+The Joban prologue (Job 1--2) and the conclusion (Job 38--42) frame perhaps the OT's deepest treatment of unmet expectation. Job's confession at 1:21 --- \enquote{the LORD gave, and the LORD hath taken away; blessed be the name of the LORD} --- is structurally identical to Hab.~3:17--18 except that it is offered without prior orientation: Job has no theology of theodicy yet. His blessing is grammatically intact at the moment of total loss.
+
+The dialogue cycles (Job 3--37) are the long, intense protest against the apparent failure of Job's covenantal $\hat D$ to be honored: the righteous \emph{should} prosper. The friends defend the script; Job protests the script's failure; God in chapters 38--41 \emph{does not vindicate the script}. He answers from the whirlwind not by re-honoring the closed expectation (\enquote{here is your reward, here is the reason}) but by relativizing it. Job's reply (42:5--6) is structurally a re-prepositioning: \enquote{I have heard of thee by the hearing of the ear: but now mine eye seeth thee.} The Object replaces the script.
+
+\begin{remark}[Job and theodicy]
+The Joban book is famously not a theodicy in the modern sense. It does not solve the problem of unmet expectation by restoring the closed script. It transcends the problem by replacing the script with an encounter. This is a recurring shape in the biblical material: hope is not finally rewarded by \emph{outcome} but by \emph{Presence}.
+\end{remark}
+
+\section{New Testament Hope}
+\label{sec:nt}
+
+\subsection{Romans 5:1--5: the chain of tribulation}
+
+Paul's most condensed account of how trial \emph{produces} hope rather than destroying it occurs at Rom.~5:1--5:
+
+\begin{scripture}{Rom.~5:1--5, KJV}
+Therefore being justified by faith, we have peace with God through our Lord Jesus Christ\,\dots\ And not only so, but we glory in tribulations also: knowing that tribulation worketh patience; and patience, experience; and experience, hope: and hope maketh not ashamed; because the love of God is shed abroad in our hearts by the Holy Ghost which is given unto us.
+\end{scripture}
+
+The chain --- \textit{thlipsis} $\to$ \textit{hypomon\=e} $\to$ \textit{dokim\=e} $\to$ \textit{elpis} (tribulation $\to$ endurance $\to$ tested character $\to$ hope) --- inverts the natural psychology of expectation. The natural psychology says: trial extinguishes hope. Paul says: trial, when borne in faith, \emph{generates} hope, because the bearing itself reveals to the believer the sufficiency of the love already poured out (\textit{ekkech\'ytai}) by the Spirit.
+
+\subsection{Romans 8:18--25: the eager expectation of creation}
+
+The Pauline locus classicus for cosmic-scale hope is Rom.~8:18--25. Two terms are critical. First, \textit{apokaradok\'ia} (8:19): the creation's \enquote{eager expectation,} head stretched forward, of the revealing of God's children. Second, \textit{hypomon\'e} (8:25): the patient endurance with which we wait \enquote{for that we see not.} The crucial verse is 8:24: \enquote{For we are saved by hope: but hope that is seen is not hope: for what a man seeth, why doth he yet hope for?} The \emph{constitutive invisibility} of the object of hope is here made an axiom of Christian existence.
+
+\begin{proposition}[The invisibility axiom]\label{prop:invisibility}
+For Paul, hope is constitutively oriented to the unseen: $\hat H = \hat H_{\text{unseen}}$. A hope that has become visible has, by that fact, ceased to be hope and become possession. It follows that the demand-expectation $\hat D$, which characteristically wants its object \emph{visibly performed within an interval $\Delta t$}, is structurally not hope at all in the Pauline sense, even when it borrows hope's vocabulary.
+\end{proposition}
+
+\subsection{Hebrews 11:1: the substance of things hoped for}
+
+Hebrews 11:1 supplies one of the most celebrated and most abused definitions in the NT. The KJV: \enquote{Now faith is the substance of things hoped for, the evidence of things not seen.} The Greek words \textit{hypostasis} (substance, foundation, assurance) and \textit{elenchos} (evidence, conviction, proof) are technical and important. \textit{Hypostasis} is the underlying real-thing on which a phenomenon stands; \textit{elenchos} is the conviction-producing demonstration. Faith, in Hebrews' definition, is \emph{the standing-ground beneath} our hope --- not its replacement, but its support.
+
+The chapter's catalogue (Heb.~11:8--40) is a roll-call of hopers: Abel, Enoch, Noah, Abraham, Sarah, Isaac, Jacob, Joseph, Moses, Rahab, etc. Verses 13 and 39 frame the catalogue with a striking concession: these all \enquote{died in faith, not having received the promises.} The OT saints, in Hebrews' theology, are exemplars of $\hat H$ precisely because the closed-script $\hat D$ form was \emph{not} delivered to them in their lifetime. They held the cord (\textit{tiqv\=ah}) without ever seeing the rescue from the window.
+
+\subsection{1 Peter 1:3--9: the inheritance reserved}
+
+1 Peter offers what is arguably the NT's most lyrical statement of hope:
+
+\begin{scripture}{1 Pet.~1:3--6, KJV}
+Blessed be the God and Father of our Lord Jesus Christ, which according to his abundant mercy hath begotten us again unto a lively hope by the resurrection of Jesus Christ from the dead, To an inheritance incorruptible, and undefiled, and that fadeth not away, reserved in heaven for you, Who are kept by the power of God through faith unto salvation ready to be revealed in the last time. Wherein ye greatly rejoice, though now for a season, if need be, ye are in heaviness through manifold temptations.
+\end{scripture}
+
+The triple negation of the inheritance --- \emph{aphtharton} (incorruptible), \emph{amianton} (undefiled), \emph{amaranton} (unfading) --- defines the inheritance precisely against the failure modes of every earthly demand-expectation. Earthly outcomes corrupt, get defiled, and fade. The hope of 1 Peter is structured to be immune to all three.
+
+\subsection{Philippians 4:6--13: peace and the school of contentment}
+
+Philippians 4 supplies the most concentrated NT pastoral instruction on the management of expectation:
+
+\begin{scripture}{Phil.~4:6--7, KJV}
+Be careful for nothing; but in every thing by prayer and supplication \emph{with thanksgiving} let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.
+\end{scripture}
+
+The clause we italicize --- \enquote{with thanksgiving} (\textit{meta\ eucharist\'ias}) --- is structurally critical. Paul does not permit the bare petition. Petition without thanksgiving is the prayer-form of $\hat D$: it presents God with a script and waits to grade his performance. Petition with thanksgiving is the prayer-form of $\hat H$: it presents God with a request while simultaneously confessing the antecedent goodness of his actual gifts.
+
+The chapter closes with the climactic confession of contentment as a \emph{learned} state (Phil.~4:11--13): \enquote{Not that I speak in respect of want: for I have learned, in whatsoever state I am, therewith to be content. I know both how to be abased, and I know how to abound.} The Greek verb is \textit{em\'ath\=on} (I have learned); the school is plainly bidirectional. Contentment is not a temperament but a discipline practiced in both directions.
+
+\section{Patristic and Scholastic Accounts}
+\label{sec:patristic}
+
+\subsection{Augustine: \textit{frui} and \textit{uti}}
+
+In \textit{De doctrina christiana} I.iii--v, Augustine introduces the celebrated distinction between \textit{frui} (to enjoy) and \textit{uti} (to use). To \emph{enjoy} something, in Augustine's technical sense, is to rest in it for its own sake (\textit{propter se}); to \emph{use} something is to refer it through to something else for the sake of which it is loved (\textit{propter aliud}). Augustine's central thesis: only the Trinity is to be \emph{enjoyed}; created goods are to be \emph{used} for the sake of the enjoyment of God.
+
+The application to expectation is direct. When a creature relocates the \textit{frui} from God onto a finite outcome (a job, a relationship, a child's behavior, a healing), the heart has subjected the outcome to a load it cannot bear. Augustine's diagnosis is therefore not that we have wanted the wrong things in the wrong amount but that we have \emph{wanted the right things in the wrong way} --- as objects of \textit{frui} when they ought to have been objects of \textit{uti}. The pastoral consequence is decisive: the recovery from demand-expectation is not the elimination of desire but the reordering of its mode.
+
+\begin{citepassage}[Augustine, \textit{Confessions} I.1]
+\enquote{Tu excitas, ut laudare te delectet, quia fecisti nos ad te et inquietum est cor nostrum, donec requiescat in te.}\\
+(\enquote{Thou movest us to delight in praising thee; for thou hast made us for thyself, and our heart is restless, till it repose in thee.})
+\end{citepassage}
+
+The famous opening of \textit{Confessions} is the ontological premise of Augustine's analysis of expectation: the human heart is so ordered to God that no finite \textit{frui} can quiet it. The disquiet of the chronically expectant is not, on Augustine's account, an emotional defect but a \emph{theological signature} --- the trace of an \textit{imago} that cannot be settled below its proper terminus.
+
+\subsection{Aquinas: \textit{spes} as theological virtue}
+
+Thomas Aquinas's treatment of \textit{spes} occupies \textit{Summa Theologiae} II-II, qq.~17--22. Several features are pertinent.
+
+First, \emph{the proper object of hope is God himself} (II-II q.~17, a.~1, 2). Aquinas gives a subtle qualification: the secondary object of hope can include all those goods we hope for from God (\textit{ex Deo}), but the principal object is the \enquote{eternal beatitude} of God himself. This is the scholastic restatement of the Psalm 62:5 preposition principle: hope's object is finally the source from which goods come, not any specified good.
+
+Second, Aquinas defines hope's \emph{object-formality} as \textit{bonum futurum arduum possibile} (II-II q.~17, a.~1): a future good, arduous, possible. \textit{Future}: hope is not directed at the present possession. \textit{Good}: hope is for an end fitting to the agent. \textit{Arduous}: hope's object is hard, beyond the agent's ordinary powers. \textit{Possible}: hope's object is not unattainable.
+
+Third, the corruptions of hope are exactly two: \emph{presumption} (q.~21) and \emph{despair} (q.~20). Presumption fails the \emph{arduum} clause: it treats the good as easy or owed. Despair fails the \emph{possibile} clause: it treats the good as unattainable. The pastoral diagnostician trained in Thomas can place any disordered expectation on this map.
+
+\begin{proposition}[The Thomistic map of disordered hope]\label{prop:thomistic}
+Let an expectation $E$ have object $O$. Then $E$ is properly \emph{spes} when:
+\begin{enumerate}[label=(\roman*)]
+  \item $O$ is principally God himself, secondarily the goods promised \emph{ex Deo};
+  \item $O$ is acknowledged as future, good, arduous, and possible;
+  \item the affections rest in (i) and not (ii).
+\end{enumerate}
+$E$ degenerates to \emph{praesumptio} when (ii.~arduum) is denied: \enquote{God owes me $O$.} $E$ degenerates to \emph{desperatio} when (ii.~possibile) is denied: \enquote{$O$ is impossible, even for God.} $E$ becomes the demand-expectation $\hat D$ of \cref{def:vocabulary} when (iii) is reversed --- when the affections rest in the secondary object as if it were the primary.
+\end{proposition}
+
+This map is unusually clarifying for the modern pastoral situation. A great deal of what is called \enquote{disappointment with God} is structurally the collapse of presumption: the believer was expecting a closed-script $\hat D$ which God was implicitly bound to deliver. Some of what is called \enquote{loss of faith} is the despair that follows a presumption's failure: \enquote{If God did not deliver $O$, then either he is not good, or he is not powerful, or he is not.} Aquinas's framework distinguishes the failures and prescribes against them.
+
+\subsection{Bernard of Clairvaux on humble waiting}
+
+Bernard's sermons on the Song of Songs (\textit{Sermones super Cantica Canticorum}) include a striking strand on the \emph{humble waiting} (\textit{humilis exspectatio}) of the bride for the bridegroom. In Sermon 32, expounding Cant.~1:7 (\enquote{tell me, O thou whom my soul loveth, where thou feedest}), Bernard observes that the bride does not dictate the place or the manner of the encounter; she names her love and waits to be sought.
+
+\begin{citepassage}[Bernard, \textit{Sermones super Cantica}, Sermon 32 (paraphrased)]
+\enquote{The Bridegroom comes when he wills, and departs when he wills; meanwhile the soul that loves must learn to wait without prescribing\,\dots\ Love does not demand; it desires and is patient.}
+\end{citepassage}
+
+Bernard's larger distinction --- developed in \textit{De diligendo Deo} (\enquote{On Loving God}) --- between \emph{cupiditas} (the love that grasps a thing for one's own sake) and \emph{caritas} (the love that receives the thing on the giver's terms) is the affective form of the Augustinian \textit{frui}/\textit{uti} distinction applied to the dynamics of waiting. \textit{De diligendo Deo} X.27--28 traces a famous fourfold ascent: love of self for self's sake, love of God for self's sake, love of God for God's sake, and (rarely, eschatologically) love of self for God's sake. The third stage --- \enquote{loving God for God's sake} --- is the precise affective signature of $\hat H$: the heart has ceased to instrumentalize the Beloved.
+
+\section{Reformation and Puritan Devotion}
+\label{sec:reformation}
+
+\subsection{Luther: \textit{theologia crucis}}
+
+Luther's \textit{Heidelberg Disputation} (1518), theses 19--22, distinguishes the \emph{theologus gloriae} (theologian of glory) from the \emph{theologus crucis} (theologian of the cross). The theologian of glory \enquote{calls evil good and good evil}; the theologian of the cross \enquote{calls the thing what it actually is.}
+
+The application to expectation is immediate. The theologus gloriae expects God to deliver outward triumph: success, healing, vindication, comfort. When such triumphs are delivered, he reads them as \enquote{God's blessing} and is comforted; when they are not delivered, he reads their absence as \enquote{God's silence} or \enquote{God's failure} and is dismayed. The theologus crucis, by contrast, expects God to deliver him \emph{through} the cross: he reads outward humiliation, suffering, and apparent failure as the \emph{very places where the hidden God is at work}. The expectation has been re-prepositioned: not \emph{from suffering to triumph}, but \emph{through the cross to glory}.
+
+Luther's pastoral counsel everywhere reflects this: in \textit{Letters of Spiritual Counsel}, in the \textit{Bondage of the Will}, in the small treatises on dying and on suffering. The \emph{anfechtung} --- the spiritual assault, the season of God-forsakenness --- is, for Luther, not a sign of expectation's failure but of its theological correction.
+
+\subsection{Calvin: hope as inseparable companion of faith}
+
+In \textit{Institutes} III.2.42--43, Calvin addresses the question of how faith and hope are distinguished. His answer is famous and serviceable: \enquote{Hope is the inseparable companion of faith\,\dots\ Faith believes that God is true; hope expects that, in due season, he will manifest his truth. Faith believes that he is our Father; hope expects that he will ever conduct himself toward us in this character. Faith believes that eternal life has been bestowed on us; hope expects that it will be revealed.}
+
+The structure is symmetric. Faith is the present apprehension; hope is the patient expectation that what faith presently apprehends will be manifested in due time. To collapse hope into faith is to demand sight; to dissolve hope from faith is to despair.
+
+\subsection{The Puritan and Evangelical \enquote{weaned heart}}
+
+The 17th-century English and Scottish Puritan tradition, and its 18th-century Evangelical Anglican heirs, developed the imagery of Psalm 131 (\enquote{my soul is even as a weaned child}) into a sophisticated devotional psychology. Among the most extended treatments are John Owen's \textit{The Mortification of Sin in Believers} (1656) and \textit{Indwelling Sin in Believers} (1668); Richard Baxter's \textit{The Saints' Everlasting Rest} (1650); and Samuel Rutherford's letters from his confinement in Aberdeen (1637--1638).
+
+The \enquote{weaned heart} is not the heart that has ceased to desire but the heart that has ceased to demand its desires be met on its own timetable and in its own form. Owen's analysis is unusually exact. In \textit{The Mortification of Sin}, ch.~5, Owen formulates what he calls the \enquote{first general rule}: \enquote{Be killing sin, or it will be killing you.} The rule is not a battle-cry against sin in the abstract; Owen's argument in chs.~7--13 is that the \enquote{indwelling lust} which the believer must mortify is precisely the affective overgrowth that demands its way --- what Owen calls in ch.~7 the lust's \enquote{aim, end, drift, and design}: that the soul give it what it wants, on its terms, now. The structural fit with our $\hat D$ is exact. Owen's prescription is correspondingly two-sided: a steady \enquote{loading} of the lust with the gospel (he names the cross of Christ in particular as the lust's grave), and a daily \enquote{being clear and full of the doctrine of grace} so that the affections find rest in their proper end (\textit{Mortification}, ch.~14). The Owen passage that anticipates our diagnostic with the greatest precision is from \textit{Indwelling Sin}, ch.~10, where he describes the heart's \enquote{readiness to do that which is contrary to the rule that we own and approve of}: the same heart that has confessed \enquote{thy will be done} continues, beneath the confession, to write its own script.
+
+Baxter, in \textit{The Saints' Everlasting Rest}, redirects expectation eschatologically. The \enquote{rest} is reserved for the saints' final consummation; therefore demanding present rest from finite goods is a category mistake, an attempt to draw on an account that pays out only at the end. The famous practical-divinity sections of Part IV of \textit{Saints' Everlasting Rest} (the \enquote{heavenly meditation} chapters) offer disciplined exercises by which the affections are trained on the proper object of $\hat H$: not next month's healing, not next decade's vindication, but the consummation in Christ.
+
+Rutherford's letters supply some of the tradition's most striking aphorisms. To Lady Cardoness (Letter 220): \enquote{Grace tried is better than grace; and, as he saith, more than grace; it is glory in its infancy.} The implicit theology of expectation is precisely the Habakkuk-shaped one: the loss of expected goods is not a deduction from grace but a school in which grace's substance is revealed.
+
+The same grammar carries forward into the 18th-century Evangelical Anglican line, of which John Newton --- though strictly an Anglican Evangelical and not a Puritan --- is the most concise voice:
+
+\begin{citepassage}[John Newton, letter to a friend, 1773]
+\enquote{Everything is needful that he sends; nothing can be needful that he withholds.}
+\end{citepassage}
+
+Newton's aphorism is the shortest and most exact pastoral summary the English tradition has produced of the proper grammar of providence over against demand-expectation. Each clause carries half of the work. \enquote{Everything is needful that he sends}: the actually-given is, by virtue of its being given, the needful thing --- including the painful thing. \enquote{Nothing can be needful that he withholds}: the not-given is, by virtue of its not-being-given, not actually needed --- however firmly the heart insists otherwise.
+
+\section{Modern Witnesses}
+\label{sec:modern}
+
+\subsection{A.~W.~Tozer: \enquote{he waits to be wanted}}
+
+In \textit{The Pursuit of God} (1948), A.~W.~Tozer's central pastoral move is to invert the modern devotional default. The default supposes that we wait on God: God is busy, God is silent, God will speak when he wills, and the believer's posture is one of patient endurance under divine reticence. Tozer's reframing supposes that \emph{God waits on us}: \enquote{He waits to be wanted.} The defaults of demand-expectation are inverted: it is not that I am waiting for God to perform my script; it is that God is waiting for my desire to come unbent enough to receive him for himself.
+
+\subsection{C.~S.~Lewis: \textit{A Grief Observed}}
+
+C.~S.~Lewis's \textit{A Grief Observed} (1961), composed in the months following the death of his wife Joy Davidman, is in our judgment the single most important 20th-century document on the phenomenology of unmet expectation in the believing heart. Lewis writes:
+
+\begin{citepassage}[Lewis, \textit{A Grief Observed}, ch.~1]
+\enquote{Not that I am (I think) in much danger of ceasing to believe in God. The real danger is of coming to believe such dreadful things about Him.}
+\end{citepassage}
+
+The pastoral significance of this sentence is unusually concentrated. Lewis is reporting that the failure of an expected good (the survival of his wife) does not produce in him atheism but \emph{misascription}: a coming-to-believe of dreadful things about God. The diagnostic this opens is that the unmet $\hat D$ does not normally extinguish belief in God; it normally \emph{distorts} belief in God. The cheated child does not stop believing in his father; he comes to believe that his father is cruel, absent, or weak.
+
+Lewis's later chapters do not move from chastened belief back to the original $\hat D$. They move into a chastened $\hat H$. The famous concluding passage:
+
+\begin{citepassage}[Lewis, \textit{A Grief Observed}, ch.~4]
+\enquote{Bridge-players tell me that there must be some money on the game, \enquote{or else people won't take it seriously.}\,\dots\ My idea of God is not a divine idea. It has to be shattered time after time. He shatters it Himself. He is the great iconoclast.\,\dots\ He always knew that my temple was a house of cards. His only way of making me realise the fact was to knock it down.}
+\end{citepassage}
+
+Lewis is here naming a structural feature of the relation between $\hat D$ and the actual God: the actual God is, on average, the iconoclast of one's $\hat D$, because the $\hat D$ is, on average, an idol. Pastoral disappointment, on Lewis's reading, is iconoclasm in its disguised form.
+
+\subsection{Henri Nouwen: wishes vs hope}
+
+Henri Nouwen, in \textit{The Inner Voice of Love} and \textit{Life of the Beloved}, develops a distinction between \emph{wishes} and \emph{hope} that maps closely to our $\hat D$ / $\hat H$ distinction. \enquote{Wishes,} for Nouwen, are a closed list of specific demands; \enquote{hope} is open trust in the goodness of the Father. The pastoral importance of the distinction is that wishes shrink the future to the dimensions of the wisher's imagination; hope opens it to the dimensions of God's goodness. Where the demand-expectant's future is pre-foreclosed by the script, the hoper's future is structurally larger than what he can pre-specify.
+
+\subsection{Tim Keller: every disappointment is diagnostic}
+
+Timothy Keller's pastoral writing, especially \textit{Walking with God Through Pain and Suffering} (2013) and \textit{Counterfeit Gods} (2009), develops the systematic-pastoral consequence of the demand-expectation diagnosis. Keller's central pastoral move is to treat the gap between expectation and outcome \emph{not} as a complaint to be soothed but as \emph{diagnostic}: it reveals what the believer was actually worshipping. \enquote{An idol is anything more important to you than God, anything that absorbs your heart and imagination more than God,} Keller writes; the pastoral application to expectations is that the disappointment registers exactly what the heart had relocated its \textit{frui} onto.
+
+\begin{remark}[The pastoral inversion]
+The classical pastoral mistake is to treat disappointment as a wound to be salved by reassurance that the expected good will, in some form, eventually be delivered. The Augustinian-Lewisian-Kellerian alternative is to treat disappointment as iconoclastic data: it has discovered, on behalf of the heart, an idol the heart had not noticed. The pastoral move is therefore not consolation but, in the first instance, identification.
+\end{remark}
+
+\section{The Psychology of Expectation}
+\label{sec:psychology}
+
+\subsection{Hedonic adaptation}
+
+The psychological literature on \emph{hedonic adaptation} \cite{brickman-campbell,lyubomirsky-how,diener-lucas-scollon} describes the well-replicated phenomenon by which subjective well-being returns to a relatively stable baseline following both positive and negative life events. Lottery winners and accident victims, in the canonical Brickman--Coates--Janoff-Bulman study \cite{brickman-coates-bulman}, both return toward (though not always to) prior baselines within months. The phenomenon was famously labeled \enquote{the hedonic treadmill.}
+
+The theological commentary writes itself. The promised satisfaction of a delivered $\hat D$ is, on the empirical evidence, systematically over-forecast. The believer expects that the delivery of the closed script (\enquote{when I get the job, when the relationship works, when the diagnosis is benign}) will yield a durable change in well-being; the data indicate that the change, on average, is small and short-lived. The \emph{satisfaction-failure of fulfilled $\hat D$} is therefore not a contingent psychological accident but a structural feature of the human well-being system. Augustine could have predicted it: the heart was not made to be settled by the things on its $\hat D$ list.
+
+\subsection{Affective forecasting}
+
+Wilson and Gilbert's affective-forecasting research program \cite{wilson-gilbert-2003,wilson-gilbert-2005,gilbert-stumbling} demonstrates that humans systematically err in predicting the \emph{intensity} and \emph{duration} of future emotional responses. The errors are large, robust across populations, and asymmetric in characteristic ways: we overestimate how good good outcomes will feel and how bad bad outcomes will feel.
+
+The theological commentary again writes itself. The forecast that grounds an instance of $\hat D$ --- \enquote{if $X$ happens, my well-being will be transformed; if $X$ does not happen, my well-being will be ruined} --- is, on the empirical evidence, systematically miscalibrated. Both poles of the catastrophizing prediction are typically wrong. \enquote{Sufficient unto the day is the evil thereof} (Matt.~6:34) anticipates Wilson and Gilbert by approximately two millennia: the day's evil is, on average, less than the catastrophizing forecast.
+
+\subsection{Reference-point theory and prospect theory}
+
+Kahneman and Tversky's prospect theory \cite{kahneman-tversky-1979,kahneman-thinking} and the broader behavioral-economics literature on \emph{reference-point dependence} establish that subjective evaluations of outcomes are not absolute but are computed relative to a reference point, often supplied by prior expectation. The \emph{same outcome} can register as a gain or a loss depending only on the reference. The famous \enquote{loss aversion} parameter ($\lambda \approx 2$) indicates that, in human evaluation, losses are weighted approximately twice as heavily as commensurate gains.
+
+For our purposes, the load-bearing finding is that \emph{the reference point is, in many cases, the expectation itself}. To raise the reference point (to expect more) is, mechanically, to convert what would have been received as gain into what is received as loss. This is the cognitive substrate of the Lewis-Keller diagnosis: the unhappiness of the chronically expectant is not (only) a complaint against the world but a mechanical consequence of the reference point they have set.
+
+\subsection{Cognitive therapy and the \enquote{should} cognitions}
+
+The cognitive-therapy tradition --- Albert Ellis's REBT \cite{ellis-1962,ellis-1994}, Aaron Beck's cognitive therapy \cite{beck-1976,beck-rush-shaw-emery}, David Burns's popularization \cite{burns-feeling-good} --- has long catalogued \enquote{should statements} as a characteristic class of cognitive distortion. \enquote{I \emph{should} be further along in life}; \enquote{he \emph{should} treat me better}; \enquote{this \emph{should} not be happening to me}: such statements convert the world's not-conforming-to-the-script into a moral grievance, and the grievance is typically experienced as anger, guilt, or shame. Ellis distinguished \enquote{musturbation} (his deliberately ugly term) as a fundamental driver of neurotic suffering.
+
+The convergence with the theological diagnosis is striking. Ellis's atheism notwithstanding, REBT identifies precisely what the Christian tradition identifies as the affective signature of $\hat D$: a script-form expectation pressed onto reality, accompanied by moral indignation when reality fails to perform. The cognitive-therapy literature thereby offers an empirically anchored \emph{phenomenology} of the spiritual disorder we have been describing, even as its etiology and remedy stop short of the theological depth required.
+
+\subsection{Self-compassion and reduced \enquote{should}-thinking}
+
+A more recent strand of psychological research --- Kristin Neff's self-compassion program \cite{neff-2003,neff-2011} --- demonstrates that self-compassionate cognitions (common humanity, mindfulness, self-kindness) reduce the frequency and intensity of \enquote{should}-driven self-evaluations and predict better, not worse, motivational and performance outcomes than harsh self-criticism. The Christian re-description of self-compassion as \emph{the recognition that one is a creature loved without prerequisite by the Father} --- not a recipe for self-indulgence but a precondition of receiving grace --- is non-trivial but available, and we will gesture at it in \cref{sec:remedies}.
+
+\begin{proposition}[Convergence and limit]\label{prop:convergence}
+The empirical psychology of expectation (hedonic adaptation, affective forecasting, reference-point dependence, \enquote{should} cognitions) supplies a phenomenological vocabulary that converges with the theological diagnosis. It does not, however, supply a normative criterion for distinguishing $\hat H$ from $\hat D$, because the distinction is finally a question about the \emph{object} of the expectation, not its formal psychological structure. Hedonic adaptation explains why \emph{fulfilled} $\hat D$ does not satisfy; affective forecasting explains why \emph{anticipated} $\hat D$ misforecasts; reference-point theory explains why \emph{measured} outcome registers as loss; cognitive therapy describes the \enquote{should}-cognitions of a $\hat D$. None of these tells us \emph{toward what} expectation should be redirected. The theological tradition does.
+\end{proposition}
+
+\section{Pathology: How Demand-Expectation Displaces Faith and Gratitude}
+\label{sec:pathology}
+
+We can now formulate the central pathology in five distinct but mutually reinforcing modes.
+
+\subsection{It inverts prayer}
+
+In Phil.~4:6, petition and thanksgiving are \emph{conjoined} (\textit{meta\ eucharist\'ias}). When demand-expectation governs prayer, the conjunction is dropped. Prayer becomes negotiation: I present my requests, I monitor God's response, I evaluate his performance against my schedule. Thanksgiving --- which would require me to receive the actual gifts of the actual day --- is structurally inhibited because it would relativize the unmet petition. The believer prays much and gives thanks little. This is the prayer-form of $\hat D$.
+
+\subsection{It redefines God}
+
+When the closed-script $\hat D$ is unmet, the implicit conclusion the heart draws is one of three: God is unfaithful (he reneged on the script), God is absent (he is not here to honor it), or God is weak (he could not). James 1:13--17 explicitly anticipates this misascription: \enquote{Let no man say when he is tempted, I am tempted of God\,\dots\ Every good gift and every perfect gift is from above, and cometh down from the Father of lights, with whom is no variableness, neither shadow of turning.} The misascription, James warns, is precisely backward: the variability is in the heart's expectations, not in the Father's character. Lewis names the same: the danger is not loss of belief but \enquote{coming to believe such dreadful things about Him.}
+
+\subsection{It erodes faith}
+
+Faith is the substance of \emph{things hoped for}, the evidence of \emph{things not seen} (Heb.~11:1). It is constitutively the trust that what is not visibly delivered is nevertheless present in God's hand. Demand-expectation, by contrast, demands visible delivery within an interval $\Delta t$; the unseen is treated, in the demand-script, as already entitled. The structural consequence is that the more vigorously one demands, the less one can believe what is not yet seen --- because demanding has converted the unseen into a debt, and a debt unpaid is not believed in but resented.
+
+\subsection{It depletes gratitude}
+
+Gratitude is the affective response to the actually-received. Demand-expectation, by structurally comparing the actually-received to the imagined-script, ensures that the actually-received is registered (per reference-point theory) as a loss against the script. The imagined gift always exceeds the real gift in the imagination. The result, observable in the chronically expectant, is a remarkable phenomenon: people surrounded by genuine gifts whose chief affect is frustration. The cup is not empty; it is the wrong cup.
+
+\subsection{It produces the cheated-child posture}
+
+Lewis's image is precise: the unmet $\hat D$ produces a \emph{cheated child} posture toward God --- the posture of one who feels he has been promised something the parent now refuses to deliver. The posture is, in its more advanced forms, a covert grievance against God that disguises itself as piety. The believer continues to pray, attend services, read Scripture --- but the prayer has acquired an edge of accusation, the worship a forced quality, and the reading a hunting expedition for vindication of the unmet script. Brennan Manning calls this \enquote{the imposter}; we call it the cheated child.
+
+\begin{proposition}[Five-fold pathology of $\hat D$]\label{prop:pathology}
+The demand-expectation $\hat D$ is pathogenic with respect to the relationship to God in five mutually reinforcing modes:
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Inversion of prayer}: petition without thanksgiving (against Phil.~4:6).
+  \item \textbf{Misascription}: dreadful things believed about God (against James 1:13--17).
+  \item \textbf{Erosion of faith}: the unseen demanded as debt (against Heb.~11:1).
+  \item \textbf{Depletion of gratitude}: the actual gift measured against an imagined one (against 1 Thess.~5:18).
+  \item \textbf{Cheated-child posture}: covert grievance disguised as piety (against Luke 15:25--32, the elder brother).
+\end{enumerate}
+The five modes are not independent: each strengthens the others, producing the spiral familiar to pastoral practice as \enquote{disappointment with God.}
+\end{proposition}
+
+\section{Pastoral Remedies}
+\label{sec:remedies}
+
+The remedy is not the elimination of expectation, which is impossible, but the conversion of $\hat D$ into $\hat H$. The conversion is plural in form. We canvass five practices, in approximately ascending order of cost.
+
+\subsection{The \textit{Deo volente} speech-act}
+
+James 4:13--15 supplies the most concrete speech-act prescription in the NT for the management of expectation:
+
+\begin{scripture}{James 4:13--15, KJV}
+Go to now, ye that say, To day or to morrow we will go into such a city, and continue there a year, and buy and sell, and get gain: Whereas ye know not what shall be on the morrow. For what is your life? It is even a vapour, that appeareth for a little time, and then vanisheth away. For that ye ought to say, If the Lord will, we shall live, and do this, or that.
+\end{scripture}
+
+The Latin tradition crystallized James's prescription as the \emph{Deo volente} (\enquote{God willing,} sometimes \emph{D.V.}) signature appended to plans. The pastoral function of the speech-act is not magical or formulaic; it is to perform, every time it is uttered, a sub-vocal relinquishment of the closed script. \enquote{We will go to the city tomorrow} is an instance of $\hat D$; \enquote{If the Lord will, we will go to the city tomorrow} is an instance of $\hat H$. The two utterances differ by exactly the surrender required to convert the second into the first.
+
+The practice's modern decay is instructive. \emph{D.V.} appeared widely in 18th- and 19th-century English and American letters and is largely vanished from contemporary discourse. The disappearance is not stylistic but theological: a culture that no longer routinely subordinates its plans to providence has lost the linguistic equipment by which providence could discipline its plans.
+
+\subsection{Lament}
+
+The biblical practice of lament --- the third of the Brueggemann triad of orientation, disorientation, and new orientation --- is the church's institutional speech-act for the unmet expectation. The pastoral importance of lament is precisely that it does \emph{not} require the expectation to be revoked or the disappointment to be soothed before God may be addressed. The Psalter's lament psalms (e.g., Pss.~13, 22, 42, 88) take the unmet expectation \emph{into} the prayer rather than out of it.
+
+\enquote{How long, LORD?} (Ps.~13:1) is the lament's signature phrase. The phrase is not pious euphemism; it is direct protest. But the protest is addressed \emph{to} God, not \emph{about} God; the petitioner remains in covenantal relation while voicing the unmet script. Lament is, in this way, the practice that prevents the spiral of \cref{prop:pathology} from becoming permanent: it institutionalizes the expression of unmet $\hat D$ within the relation to God rather than against it.
+
+\subsection{Sabbath as enacted relinquishment}
+
+Sabbath is the OT and Christian institution that, on its theological surface, is rest from labor; on its theological depth, it is the regular enactment of relinquishment of demand. For one day in seven, the believer ceases the productive script and confesses, in his ceasing, that the world's continuing is not in his hands. Walter Brueggemann's \textit{Sabbath as Resistance} (2014) develops this analysis at book length: sabbath, in a culture of demand, is itself a counter-cultural confession of providence.
+
+For the management of expectation specifically, sabbath operates as a weekly inoculation against the spiritual exhaustion of being permanently on script. The believer who keeps sabbath repeatedly performs, in the body and in time, the surrender of the closed-script to the open-form. The body learns what the mind is otherwise unwilling to admit.
+
+\subsection{Eucharistic gratitude}
+
+The Eucharist is the church's central act of gratitude (\textit{eucharistia}, lit.~\enquote{thanksgiving}) and is the institutional form of the Phil.~4:6 prescription. To come to the Lord's Table is, structurally, to receive a gift one has not earned: the Body broken, the Blood poured. The reception of the gift is preceded by confession (the unmet expectation surrendered), accompanied by thanksgiving (the antecedent gifts named), and followed by sending (the new week begun in the order of $\hat H$ rather than $\hat D$). Eucharistic gratitude is, on the historical and pastoral evidence, the single most powerful institutional remedy the church possesses for the spiral of \cref{prop:pathology}.
+
+A devotional practice that has emerged in modern grace-recovery literature, the daily \enquote{gratitude inventory} (e.g., Voskamp, \textit{One Thousand Gifts}, 2010), is a low-formality version of the same practice. Its effectiveness, on both the pastoral and empirical evidence, is substantial.
+
+\subsection{The chastened script}
+
+The most painful and most powerful remedy is the one Lewis describes in \textit{A Grief Observed}: the iconoclastic destruction of one's $\hat D$ by the actual God, and the slow, often years-long re-formation of the heart in the new grammar of $\hat H$. The pastoral office cannot supply this remedy; it can only attend it. What the pastor can supply is companionship, lament-language, sacrament, and the assurance that the destruction in process is not the destruction of the believer's relation to God but the destruction of the idol that had occupied a wrongful corner of it. \enquote{He always knew that my temple was a house of cards}: the lesson is harsh, but the temple was, on Lewis's account, indeed a house of cards.
+
+\begin{proposition}[The remedies as conversion of $\hat D$ into $\hat H$]\label{prop:remedies}
+The pastoral remedies for the pathology of \cref{prop:pathology} can be ordered as the practices by which a closed-script $\hat D$ is, by stages, converted into the open-form $\hat H$:
+\begin{enumerate}[label=(\arabic*)]
+  \item the \emph{Deo volente} speech-act, which subordinates each utterance of plan to providence;
+  \item lament, which addresses the unmet $\hat D$ to God within the covenant rather than against it;
+  \item sabbath, which weekly enacts the relinquishment of script in the body;
+  \item eucharistic gratitude, which institutionalizes the antecedent thanksgiving Phil.~4:6 prescribes;
+  \item the chastened script, which submits to the iconoclastic action of the actual God on one's idols.
+\end{enumerate}
+The ordering is not strictly sequential but cumulative: the believer who practices (1)--(4) is prepared for (5) when (5) comes; the believer who has neglected (1)--(4) is, when (5) comes, often shipwrecked.
+\end{proposition}
+
+\section{Conclusion: From Demand to Entrustment}
+\label{sec:conclusion}
+
+The argument of this paper has been that the unhappiness of the chronically expectant is a theological signature, not an emotional accident; that the signature is the trace of a confusion in the believer's grammar of expectation between hope ($\hat H$, expectation \emph{from} God in the sense of Ps.~62:5) and demand-expectation ($\hat D$, the closed script handed to God for performance); that the long Christian tradition --- in Augustine's \textit{frui}/\textit{uti}, Aquinas's map of \textit{spes}, Luther's \textit{theologia crucis}, Calvin's binding of hope to faith, the Puritan \enquote{weaned heart,} and the modern witnesses --- has the linguistic and pastoral equipment to diagnose the confusion and to remedy it; that the empirical psychology of hedonic adaptation, affective forecasting, reference-point dependence, and \enquote{should}-cognitions corroborates the diagnosis without supplying its norm; and that the remedy is the conversion of $\hat D$ into $\hat H$ through the practices of \textit{Deo volente} speech, lament, sabbath, eucharistic gratitude, and the chastened submission to God's iconoclasm.
+
+The deepest pastoral statement of the matter, in our judgment, is Newton's: \enquote{Everything is needful that he sends; nothing can be needful that he withholds.} The aphorism is not a sedative for grief; it is the bare grammar of providence. The believer who has internalized it has migrated from demand to entrustment. The migration is rarely complete this side of glory and is rarely accomplished without seasons of \textit{anfechtung}; but it is the migration the Christian tradition has called \emph{maturity in Christ}, and it is the migration toward which every word of this paper has aimed.
+
+We close with the threefold prescription of 1 Thessalonians 5:16--18, which functions, in our reading, as the daily affective architecture of $\hat H$: \enquote{Rejoice evermore. Pray without ceasing. In every thing give thanks: for this is the will of God in Christ Jesus concerning you.} The three imperatives are not three distinct disciplines but a single discipline in three modes: rejoicing as the affective form of $\hat H$, praying as its locutionary form, thanksgiving as its receptive form. To live in their conjunction is to have ceased to demand and to have begun, however haltingly, to entrust.
+
+\bigskip\noindent\textit{Soli Deo gloria.}
+
+\phantomsection
+\addcontentsline{toc}{section}{Acknowledgments}
+\section*{Acknowledgments}
+The author thanks the YonedaAI Research Collective for sustained conversation on the theological grammar of expectation, and the long line of pastors and authors --- named and unnamed --- whose iconoclastic fidelity has supplied the substance of which this paper is, at best, a transcription.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{0.25\baselineskip}
+
+\bibitem{carey-1792} William Carey. \enquote{Sermon on Isaiah 54:2--3,} preached at Nottingham, 31 May 1792 (the \enquote{Deathless Sermon}). In Eustace Carey, \textit{Memoir of William Carey, D.D.} (London: Jackson and Walford, 1836), pp.~94--96.
+
+\bibitem{bernard-diligendo} Bernard of Clairvaux. \textit{De diligendo Deo} (\enquote{On Loving God}). Trans. Robert Walton. Kalamazoo: Cistercian Publications, 1973.
+
+\bibitem{owen-indwelling} John Owen. \textit{Indwelling Sin in Believers} (1668). In \textit{Works of John Owen}, vol.~6, ed. William H.~Goold. Edinburgh: Banner of Truth, 1965.
+
+\bibitem{augustine-doctrina} Augustine of Hippo. \textit{De doctrina christiana}. Trans. R.~P.~H.~Green, Oxford: Oxford University Press, 1995.
+
+\bibitem{augustine-confessiones} Augustine of Hippo. \textit{Confessiones}. Trans. Henry Chadwick. Oxford: Oxford University Press, 1991.
+
+\bibitem{augustine-civdei} Augustine of Hippo. \textit{De Civitate Dei}. Trans. Henry Bettenson. London: Penguin Classics, 1972.
+
+\bibitem{aquinas-summa} Thomas Aquinas. \textit{Summa Theologiae} II-II, qq.~17--22. Trans. Fathers of the English Dominican Province. New York: Benziger, 1947.
+
+\bibitem{bernard-cantica} Bernard of Clairvaux. \textit{Sermons on the Song of Songs}. Trans. Kilian Walsh \& Irene Edmonds. Kalamazoo: Cistercian Publications, 1971--80.
+
+\bibitem{luther-heidelberg} Martin Luther. \enquote{Heidelberg Disputation} (1518). In \textit{Luther's Works}, vol.~31, ed. Harold J.~Grimm. Philadelphia: Fortress, 1957.
+
+\bibitem{luther-galatians} Martin Luther. \textit{Lectures on Galatians} (1535). In \textit{Luther's Works}, vols.~26--27, ed. Jaroslav Pelikan. St.~Louis: Concordia, 1963--64.
+
+\bibitem{calvin-institutes} John Calvin. \textit{Institutes of the Christian Religion} (1559 ed.). Trans. Ford Lewis Battles. Philadelphia: Westminster, 1960.
+
+\bibitem{owen-mortification} John Owen. \textit{The Mortification of Sin in Believers} (1656). In \textit{Works of John Owen}, vol.~6, ed. William H.~Goold. Edinburgh: Banner of Truth, 1965.
+
+\bibitem{baxter-rest} Richard Baxter. \textit{The Saints' Everlasting Rest} (1650). London: Banner of Truth reprint, 1979.
+
+\bibitem{rutherford-letters} Samuel Rutherford. \textit{Letters of Samuel Rutherford}. Edinburgh: Banner of Truth, 2006 reprint.
+
+\bibitem{newton-letters} John Newton. \textit{Letters of John Newton}. Edinburgh: Banner of Truth, 2007 reprint.
+
+\bibitem{kierkegaard-sickness} Søren Kierkegaard. \textit{The Sickness Unto Death}. Trans. Howard V.~Hong \& Edna H.~Hong. Princeton: Princeton University Press, 1980.
+
+\bibitem{tozer-pursuit} A.~W.~Tozer. \textit{The Pursuit of God}. Camp Hill, PA: Christian Publications, 1948.
+
+\bibitem{lewis-grief} C.~S.~Lewis. \textit{A Grief Observed}. London: Faber \& Faber, 1961.
+
+\bibitem{lewis-pain} C.~S.~Lewis. \textit{The Problem of Pain}. London: Centenary Press, 1940.
+
+\bibitem{nouwen-inner} Henri J.~M.~Nouwen. \textit{The Inner Voice of Love}. New York: Doubleday, 1996.
+
+\bibitem{nouwen-life} Henri J.~M.~Nouwen. \textit{Life of the Beloved}. New York: Crossroad, 1992.
+
+\bibitem{manning-ragamuffin} Brennan Manning. \textit{The Ragamuffin Gospel}. Sisters, OR: Multnomah, 1990.
+
+\bibitem{keller-walking} Timothy Keller. \textit{Walking with God Through Pain and Suffering}. New York: Dutton, 2013.
+
+\bibitem{keller-counterfeit} Timothy Keller. \textit{Counterfeit Gods}. New York: Dutton, 2009.
+
+\bibitem{voskamp-thousand} Ann Voskamp. \textit{One Thousand Gifts}. Grand Rapids: Zondervan, 2010.
+
+\bibitem{brueggemann-sabbath} Walter Brueggemann. \textit{Sabbath as Resistance: Saying No to the Culture of Now}. Louisville: Westminster John Knox, 2014.
+
+\bibitem{brickman-campbell} Brickman, P., \& Campbell, D.~T. (1971). \enquote{Hedonic relativism and planning the good society.} In M.~H.~Appley (Ed.), \textit{Adaptation-level theory} (pp.~287--305). New York: Academic Press.
+
+\bibitem{brickman-coates-bulman} Brickman, P., Coates, D., \& Janoff-Bulman, R. (1978). \enquote{Lottery winners and accident victims: Is happiness relative?} \textit{Journal of Personality and Social Psychology}, 36(8), 917--927.
+
+\bibitem{lyubomirsky-how} Lyubomirsky, S. (2007). \textit{The How of Happiness}. New York: Penguin.
+
+\bibitem{diener-lucas-scollon} Diener, E., Lucas, R.~E., \& Scollon, C.~N. (2006). \enquote{Beyond the hedonic treadmill: Revising the adaptation theory of well-being.} \textit{American Psychologist}, 61(4), 305--314.
+
+\bibitem{wilson-gilbert-2003} Wilson, T.~D., \& Gilbert, D.~T. (2003). \enquote{Affective forecasting.} In M.~P.~Zanna (Ed.), \textit{Advances in experimental social psychology}, vol.~35 (pp.~345--411). New York: Academic Press.
+
+\bibitem{wilson-gilbert-2005} Wilson, T.~D., \& Gilbert, D.~T. (2005). \enquote{Affective forecasting: Knowing what to want.} \textit{Current Directions in Psychological Science}, 14(3), 131--134.
+
+\bibitem{gilbert-stumbling} Gilbert, D.~T. (2006). \textit{Stumbling on Happiness}. New York: Knopf.
+
+\bibitem{kahneman-tversky-1979} Kahneman, D., \& Tversky, A. (1979). \enquote{Prospect theory: An analysis of decision under risk.} \textit{Econometrica}, 47(2), 263--291.
+
+\bibitem{kahneman-thinking} Kahneman, D. (2011). \textit{Thinking, Fast and Slow}. New York: Farrar, Straus and Giroux.
+
+\bibitem{ellis-1962} Ellis, A. (1962). \textit{Reason and Emotion in Psychotherapy}. New York: Lyle Stuart.
+
+\bibitem{ellis-1994} Ellis, A. (1994). \textit{Reason and Emotion in Psychotherapy} (rev.~ed.). New York: Birch Lane.
+
+\bibitem{beck-1976} Beck, A.~T. (1976). \textit{Cognitive Therapy and the Emotional Disorders}. New York: International Universities Press.
+
+\bibitem{beck-rush-shaw-emery} Beck, A.~T., Rush, A.~J., Shaw, B.~F., \& Emery, G. (1979). \textit{Cognitive Therapy of Depression}. New York: Guilford.
+
+\bibitem{burns-feeling-good} Burns, D.~D. (1980). \textit{Feeling Good: The New Mood Therapy}. New York: William Morrow.
+
+\bibitem{neff-2003} Neff, K.~D. (2003). \enquote{The development and validation of a scale to measure self-compassion.} \textit{Self and Identity}, 2(3), 223--250.
+
+\bibitem{neff-2011} Neff, K.~D. (2011). \textit{Self-Compassion}. New York: William Morrow.
+
+\bibitem{deyoung-glittering} Rebecca Konyndyk DeYoung. \textit{Glittering Vices}. Grand Rapids: Brazos, 2009.
+
+\bibitem{welch-people} Edward T.~Welch. \textit{When People Are Big and God Is Small}. Phillipsburg, NJ: P\&R, 1997.
+
+\bibitem{esv} \textit{The Holy Bible}, English Standard Version. Wheaton: Crossway, 2001.
+
+\bibitem{kjv} \textit{The Holy Bible}, King James Version. Cambridge: Cambridge University Press (standard text).
+
+\end{thebibliography}
+
+\end{document}
